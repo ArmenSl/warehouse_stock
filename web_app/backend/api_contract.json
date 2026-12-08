@@ -1,0 +1,1761 @@
+{
+  "contract_version": 1,
+  "model": "Class_Diagram",
+  "base_url": {
+    "env": "VITE_API_URL",
+    "default": "http://localhost:8000"
+  },
+  "trailing_slash": true,
+  "errors": [
+    {
+      "status": "4xx/5xx raised by a route",
+      "body": {
+        "error": "str",
+        "message": "str | object",
+        "detail": "str | object"
+      }
+    },
+    {
+      "status": "422 request validation",
+      "body": {
+        "detail": "[{loc: (str | int)[], msg: str, type: str}]"
+      }
+    },
+    {
+      "status": "500 unhandled exception",
+      "body": "text: Internal Server Error"
+    }
+  ],
+  "enums": {
+    "MovementDirection": [
+      "IN",
+      "OUT"
+    ]
+  },
+  "links": {},
+  "entities": [
+    {
+      "name": "Product",
+      "path": "/product/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "quantityInStock",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "reorderLevel",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "sku",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "unitPrice",
+          "type": "float",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "warehouse_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "quantityInStock",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "reorderLevel",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "sku",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "unitPrice",
+          "type": "float",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "stockMovements",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "managers",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "warehouse",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [
+        {
+          "name": "warehouse",
+          "type": "Warehouse",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "managers",
+          "type": "Staff",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "stockMovements",
+          "type": "StockMovement",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "staff_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "stockMovements_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "Staff",
+      "path": "/staff/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "fullName",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "username",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "email",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "fullName",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "role",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "username",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "performedMovements",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "products",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "warehouses",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "products",
+          "type": "Product",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "warehouses",
+          "type": "Warehouse",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "performedMovements",
+          "type": "StockMovement",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "product_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "warehouse_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "performedMovements_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    },
+    {
+      "name": "StockMovement",
+      "path": "/stockmovement/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "stockmovement_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "date",
+          "type": "datetime",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "direction",
+          "type": "MovementDirection",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "performedBy_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "product_id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "date",
+          "type": "datetime",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "direction",
+          "type": "MovementDirection",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "performedBy",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "product",
+          "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        }
+      ],
+      "detailed": [
+        {
+          "name": "performedBy",
+          "type": "Staff",
+          "many": false,
+          "nullable": true
+        },
+        {
+          "name": "product",
+          "type": "Product",
+          "many": false,
+          "nullable": true
+        }
+      ],
+      "record_ids": []
+    },
+    {
+      "name": "Warehouse",
+      "path": "/warehouse/",
+      "primary_key": "id",
+      "id_type": "int",
+      "key": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "abstract": false,
+      "read_only": false,
+      "association_class": false,
+      "read": [
+        {
+          "name": "id",
+          "type": "int",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "city",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false
+        }
+      ],
+      "write": [
+        {
+          "name": "city",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "products",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        },
+        {
+          "name": "managers",
+          "type": "int",
+          "many": true,
+          "nullable": true,
+          "required": false
+        }
+      ],
+      "detailed": [
+        {
+          "name": "managers",
+          "type": "Staff",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "products",
+          "type": "Product",
+          "many": true,
+          "nullable": false
+        }
+      ],
+      "record_ids": [
+        {
+          "name": "staff_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        },
+        {
+          "name": "products_ids",
+          "type": "int",
+          "many": true,
+          "nullable": false
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/product/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Product",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/product/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/product/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Product"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/product/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "quantityInStock",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "reorderLevel",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        },
+        {
+          "name": "sku",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "unitPrice",
+          "type": "float",
+          "default": null,
+          "match": "equals"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Product"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/product/{product_id}/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Product",
+        "key": "product"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/product/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Product"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Product",
+        "key": "product"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/product/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Product"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/product/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/product/{product_id}/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Product"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Product",
+        "key": "product"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/product/{product_id}/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Product"
+      }
+    },
+    {
+      "entity": "Product",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/product/{product_id}/managers/{staff_id}/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managers",
+      "target": "Staff"
+    },
+    {
+      "entity": "Product",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/product/{product_id}/managers/{staff_id}/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managers",
+      "target": "Staff"
+    },
+    {
+      "entity": "Product",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/product/{product_id}/managers/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Staff",
+        "key": "managers",
+        "owner_key": "product_id"
+      },
+      "end": "managers",
+      "target": "Staff"
+    },
+    {
+      "entity": "Product",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/product/{product_id}/stockMovements/",
+      "path_params": [
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "StockMovement",
+        "key": "stockMovements",
+        "owner_key": "product_id"
+      },
+      "end": "stockMovements",
+      "target": "StockMovement"
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Staff",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/staff/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/staff/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/staff/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "email",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "fullName",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "role",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "username",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/staff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Staff",
+        "key": "staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/staff/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Staff"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Staff",
+        "key": "staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/staff/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Staff"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/staff/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/staff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Staff"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Staff",
+        "key": "staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Staff"
+      }
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/staff/{staff_id}/products/{product_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "products",
+      "target": "Product"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/products/{product_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "product_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "products",
+      "target": "Product"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/{staff_id}/products/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Product",
+        "key": "products",
+        "owner_key": "staff_id"
+      },
+      "end": "products",
+      "target": "Product"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/staff/{staff_id}/warehouses/{warehouse_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "warehouses",
+      "target": "Warehouse"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/staff/{staff_id}/warehouses/{warehouse_id}/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        },
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "warehouses",
+      "target": "Warehouse"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/{staff_id}/warehouses/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Warehouse",
+        "key": "warehouses",
+        "owner_key": "staff_id"
+      },
+      "end": "warehouses",
+      "target": "Warehouse"
+    },
+    {
+      "entity": "Staff",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/staff/{staff_id}/performedMovements/",
+      "path_params": [
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "StockMovement",
+        "key": "performedMovements",
+        "owner_key": "staff_id"
+      },
+      "end": "performedMovements",
+      "target": "StockMovement"
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/stockmovement/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "StockMovement",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/stockmovement/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/stockmovement/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "StockMovement"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/stockmovement/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "quantity",
+          "type": "int",
+          "default": null,
+          "match": "equals"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "StockMovement"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/stockmovement/{stockmovement_id}/",
+      "path_params": [
+        {
+          "name": "stockmovement_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "StockMovement",
+        "key": "stockmovement"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/stockmovement/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "StockMovement"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "StockMovement"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/stockmovement/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "StockMovement"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/stockmovement/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/stockmovement/{stockmovement_id}/",
+      "path_params": [
+        {
+          "name": "stockmovement_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "StockMovement"
+      },
+      "response": {
+        "kind": "record",
+        "entity": "StockMovement"
+      }
+    },
+    {
+      "entity": "StockMovement",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/stockmovement/{stockmovement_id}/",
+      "path_params": [
+        {
+          "name": "stockmovement_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "StockMovement"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "list",
+      "method": "GET",
+      "path": "/warehouse/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Warehouse",
+        "detailed": "records_detailed"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "count",
+      "method": "GET",
+      "path": "/warehouse/count/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "count"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "page",
+      "method": "GET",
+      "path": "/warehouse/paginated/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "skip",
+          "type": "int",
+          "default": 0
+        },
+        {
+          "name": "limit",
+          "type": "int",
+          "default": 100
+        },
+        {
+          "name": "detailed",
+          "type": "bool",
+          "default": false
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "page",
+        "entity": "Warehouse"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "search",
+      "method": "GET",
+      "path": "/warehouse/search/",
+      "path_params": [],
+      "query": [
+        {
+          "name": "city",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        },
+        {
+          "name": "name",
+          "type": "str",
+          "default": null,
+          "match": "contains"
+        }
+      ],
+      "body": null,
+      "response": {
+        "kind": "records",
+        "entity": "Warehouse"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "get",
+      "method": "GET",
+      "path": "/warehouse/{warehouse_id}/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Warehouse",
+        "key": "warehouse"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "create",
+      "method": "POST",
+      "path": "/warehouse/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Warehouse"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Warehouse",
+        "key": "warehouse"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "bulkCreate",
+      "method": "POST",
+      "path": "/warehouse/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "create_list",
+        "entity": "Warehouse"
+      },
+      "response": {
+        "kind": "bulk_create",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "bulkDelete",
+      "method": "DELETE",
+      "path": "/warehouse/bulk/",
+      "path_params": [],
+      "query": [],
+      "body": {
+        "kind": "id_list",
+        "type": "int"
+      },
+      "response": {
+        "kind": "bulk_delete",
+        "id_type": "int"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "update",
+      "method": "PUT",
+      "path": "/warehouse/{warehouse_id}/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": {
+        "kind": "create",
+        "entity": "Warehouse"
+      },
+      "response": {
+        "kind": "wrapped_record",
+        "entity": "Warehouse",
+        "key": "warehouse"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "crud",
+      "op": "delete",
+      "method": "DELETE",
+      "path": "/warehouse/{warehouse_id}/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "record",
+        "entity": "Warehouse"
+      }
+    },
+    {
+      "entity": "Warehouse",
+      "group": "relation",
+      "op": "add",
+      "method": "POST",
+      "path": "/warehouse/{warehouse_id}/managers/{staff_id}/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managers",
+      "target": "Staff"
+    },
+    {
+      "entity": "Warehouse",
+      "group": "relation",
+      "op": "remove",
+      "method": "DELETE",
+      "path": "/warehouse/{warehouse_id}/managers/{staff_id}/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        },
+        {
+          "name": "staff_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "message"
+      },
+      "end": "managers",
+      "target": "Staff"
+    },
+    {
+      "entity": "Warehouse",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/warehouse/{warehouse_id}/managers/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Staff",
+        "key": "managers",
+        "owner_key": "warehouse_id"
+      },
+      "end": "managers",
+      "target": "Staff"
+    },
+    {
+      "entity": "Warehouse",
+      "group": "relation",
+      "op": "list",
+      "method": "GET",
+      "path": "/warehouse/{warehouse_id}/products/",
+      "path_params": [
+        {
+          "name": "warehouse_id",
+          "type": "int"
+        }
+      ],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "related",
+        "entity": "Product",
+        "key": "products",
+        "owner_key": "warehouse_id"
+      },
+      "end": "products",
+      "target": "Product"
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "root",
+      "method": "GET",
+      "path": "/",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "info"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "health",
+      "method": "GET",
+      "path": "/health",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "health"
+      }
+    },
+    {
+      "entity": null,
+      "group": "system",
+      "op": "statistics",
+      "method": "GET",
+      "path": "/statistics",
+      "path_params": [],
+      "query": [],
+      "body": null,
+      "response": {
+        "kind": "statistics"
+      }
+    }
+  ]
+}

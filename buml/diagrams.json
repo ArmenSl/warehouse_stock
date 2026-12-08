@@ -7,7 +7,7 @@
     "description": "",
     "owner": "BESSER User",
     "createdAt": "2026-12-08T19:53:53.354Z",
-    "currentDiagramType": "ClassDiagram",
+    "currentDiagramType": "GUINoCodeDiagram",
     "currentDiagramIndices": {
       "ClassDiagram": 0,
       "ObjectDiagram": 0,
@@ -22,7 +22,3115 @@
       "NNDiagram": 0,
       "BPMN": 0
     },
-    "diagrams": {},
+    "diagrams": {
+      "ClassDiagram": [
+        {
+          "id": "cd3e8d34-aa40-45b4-98e1-8c3603a08427",
+          "title": "Class Diagram",
+          "model": {
+            "id": "hplngfc6s2",
+            "version": "4.0.0",
+            "title": "WarehouseStockApp",
+            "type": "ClassDiagram",
+            "nodes": [
+              {
+                "id": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a",
+                "width": 220,
+                "height": 115,
+                "type": "class",
+                "position": {
+                  "x": -405,
+                  "y": -305
+                },
+                "data": {
+                  "name": "Warehouse",
+                  "attributes": [
+                    {
+                      "id": "d41a39f4-61f7-46ee-a285-62b93fef2ce5",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "5978bfb1-e669-45a4-8922-2041317bed02",
+                      "name": "city",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 115
+                }
+              },
+              {
+                "id": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                "width": 220,
+                "height": 190,
+                "type": "class",
+                "position": {
+                  "x": -95,
+                  "y": -225
+                },
+                "data": {
+                  "name": "Product",
+                  "attributes": [
+                    {
+                      "id": "a682ca23-9ca9-4132-a82b-b9c481bee740",
+                      "name": "sku",
+                      "attributeType": "str",
+                      "visibility": "public",
+                      "isExternalId": true
+                    },
+                    {
+                      "id": "a385f87b-73ee-4253-945b-a3b9901e29bd",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "e5814510-d5d8-49da-9a2a-c1cabed87c3e",
+                      "name": "unitPrice",
+                      "attributeType": "float",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "530ef71e-b4f5-4efa-913c-9de531ff94b2",
+                      "name": "quantityInStock",
+                      "attributeType": "int",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "717b9229-25fc-4d81-a24e-0507d381345a",
+                      "name": "reorderLevel",
+                      "attributeType": "int",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 190
+                }
+              },
+              {
+                "id": "951d7ba6-3ef3-4b37-b37b-9903314894d1",
+                "width": 250,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": -94,
+                  "y": 186
+                },
+                "data": {
+                  "name": "StockMovement",
+                  "attributes": [
+                    {
+                      "id": "31daf6de-3540-4567-ae18-a5b8b54adfd0",
+                      "name": "date",
+                      "attributeType": "datetime",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "f45a1a61-0325-4de8-98f6-10ee16eeb136",
+                      "name": "quantity",
+                      "attributeType": "int",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "8c5a9cbf-73cf-4c04-8f46-4a8f51b159ab",
+                      "name": "direction",
+                      "attributeType": "MovementDirection",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 250,
+                  "height": 140
+                }
+              },
+              {
+                "id": "c02063fa-779e-421d-9e62-8623c4508dd5",
+                "width": 220,
+                "height": 165,
+                "type": "class",
+                "position": {
+                  "x": -404,
+                  "y": 55
+                },
+                "data": {
+                  "name": "Staff",
+                  "attributes": [
+                    {
+                      "id": "e23a6bff-cdfa-450a-b551-ec21b2f4362c",
+                      "name": "username",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "58fb18cb-85a1-45df-b32f-cf861b745e1f",
+                      "name": "fullName",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "90535529-8560-4e5d-8d62-70999068f50a",
+                      "name": "email",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "1a443496-3a42-4726-a419-ae0377a98458",
+                      "name": "role",
+                      "attributeType": "str",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 165
+                }
+              },
+              {
+                "id": "68835930-e332-49c8-86dd-ec7888bcacd3",
+                "width": 220,
+                "height": 115,
+                "type": "class",
+                "position": {
+                  "x": 206,
+                  "y": -305
+                },
+                "data": {
+                  "name": "MovementDirection",
+                  "attributes": [
+                    {
+                      "id": "7fff2eb7-c317-4591-95c0-48af0449aa03",
+                      "name": "IN",
+                      "attributeType": "",
+                      "visibility": "public"
+                    },
+                    {
+                      "id": "b636d473-a6a3-4fb4-8f06-559b3ccb6137",
+                      "name": "OUT",
+                      "attributeType": "",
+                      "visibility": "public"
+                    }
+                  ],
+                  "methods": [],
+                  "stereotype": "Enumeration"
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 115
+                }
+              }
+            ],
+            "edges": [
+              {
+                "id": "aa072114-db62-4eb0-9eec-f40303524b10",
+                "source": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                "target": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a",
+                "type": "ClassBidirectional",
+                "sourceHandle": "left-top",
+                "targetHandle": "right-bottom",
+                "data": {
+                  "label": "warehouse",
+                  "name": "warehouse",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "products",
+                  "targetRole": "warehouse",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "06e0134f-8fbb-400f-8f87-3886345e3a1a",
+                "source": "951d7ba6-3ef3-4b37-b37b-9903314894d1",
+                "target": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                "type": "ClassBidirectional",
+                "sourceHandle": "top",
+                "targetHandle": "bottom",
+                "data": {
+                  "label": "product",
+                  "name": "product",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "stockMovements",
+                  "targetRole": "product",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "4801e0b6-6a72-44c7-a1e3-4329eadceb96",
+                "source": "951d7ba6-3ef3-4b37-b37b-9903314894d1",
+                "target": "c02063fa-779e-421d-9e62-8623c4508dd5",
+                "type": "ClassBidirectional",
+                "sourceHandle": "left-top",
+                "targetHandle": "right-bottom",
+                "data": {
+                  "label": "performedBy",
+                  "name": "performedBy",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "performedMovements",
+                  "targetRole": "performedBy",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "895afcb2-b88d-4d80-a662-b58a59a2bd45",
+                "source": "c02063fa-779e-421d-9e62-8623c4508dd5",
+                "target": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a",
+                "type": "ClassBidirectional",
+                "sourceHandle": "top",
+                "targetHandle": "bottom",
+                "data": {
+                  "label": "warehouses",
+                  "name": "warehouses",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "managers",
+                  "targetRole": "warehouses",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              },
+              {
+                "id": "a389b076-e6f7-42ca-8b87-29b4cf6926b8",
+                "source": "c02063fa-779e-421d-9e62-8623c4508dd5",
+                "target": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                "type": "ClassBidirectional",
+                "sourceHandle": "top-right",
+                "targetHandle": "bottom-left",
+                "data": {
+                  "label": "products",
+                  "name": "products",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "0..*",
+                  "sourceRole": "managers",
+                  "targetRole": "products",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
+              }
+            ],
+            "assessments": {}
+          },
+          "lastUpdate": "2026-12-08T19:55:04.193Z"
+        }
+      ],
+      "GUINoCodeDiagram": [
+        {
+          "id": "76c38645-2d69-44c1-847f-aad08243c980",
+          "title": "GUI Diagram",
+          "model": {
+            "pages": [
+              {
+                "id": "page-dashboard",
+                "name": "Dashboard",
+                "route_path": "/dashboard",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "StockBoard"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/warehouses",
+                                    "data-navigate-to": "warehouses"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Warehouses"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/products",
+                                    "data-navigate-to": "products"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Products"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/stock-movements",
+                                    "data-navigate-to": "stock-movements"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Stock Movements"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/staff",
+                                    "data-navigate-to": "staff"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Staff"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-banner"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "components": [
+                                        {
+                                          "tagName": "p",
+                                          "attributes": {
+                                            "class": "app-eyebrow"
+                                          },
+                                          "content": "StockBoard / workspace",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "h1",
+                                          "content": "Operational overview",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "p",
+                                          "content": "Keep warehouses, inventory and stock activity in one clear view.",
+                                          "type": "text",
+                                          "editable": true
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/products"
+                                      },
+                                      "content": "Open products \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "ds-btn ds-btn-primary",
+                                        "href": "/products"
+                                      },
+                                      "content": "Manage products",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/stock-movements"
+                                      },
+                                      "content": "Record a movement \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "ds-section"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-grid-3"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-metrics app-metrics--fit-2"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "ds-heading"
+                                          },
+                                          "content": "Warehouses",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "ds-card"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Total warehouses",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a",
+                                                "aggregation": "count"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            },
+                                            {
+                                              "tagName": "a",
+                                              "attributes": {
+                                                "class": "app-link",
+                                                "href": "/warehouses"
+                                              },
+                                              "content": "View warehouses \u2192",
+                                              "type": "text",
+                                              "editable": true
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-metrics app-metrics--fit-2"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "ds-heading"
+                                          },
+                                          "content": "Products",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "ds-card"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "Total products",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                                                "aggregation": "count"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            },
+                                            {
+                                              "tagName": "a",
+                                              "attributes": {
+                                                "class": "app-link",
+                                                "href": "/products"
+                                              },
+                                              "content": "View products \u2192",
+                                              "type": "text",
+                                              "editable": true
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "tagName": "div",
+                                      "attributes": {
+                                        "class": "app-metrics app-metrics--fit-2"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "h2",
+                                          "attributes": {
+                                            "class": "ds-heading"
+                                          },
+                                          "content": "Units on hand",
+                                          "type": "text",
+                                          "editable": true
+                                        },
+                                        {
+                                          "tagName": "div",
+                                          "attributes": {
+                                            "class": "ds-card"
+                                          },
+                                          "components": [
+                                            {
+                                              "type": "metric-card",
+                                              "attributes": {
+                                                "class": "metric-card-component",
+                                                "metric-title": "On-hand stock (units)",
+                                                "value-color": "#2c3e50",
+                                                "value-size": "32",
+                                                "show-trend": "false",
+                                                "positive-color": "#27ae60",
+                                                "negative-color": "#e74c3c",
+                                                "format": "number",
+                                                "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                                                "data-field": "530ef71e-b4f5-4efa-913c-9de531ff94b2",
+                                                "aggregation": "sum"
+                                              },
+                                              "style": {
+                                                "width": "100%",
+                                                "min-height": "140px",
+                                                "margin": "8px 0"
+                                              }
+                                            },
+                                            {
+                                              "tagName": "a",
+                                              "attributes": {
+                                                "class": "app-link",
+                                                "href": "/products"
+                                              },
+                                              "content": "Review inventory \u2192",
+                                              "type": "text",
+                                              "editable": true
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "h2",
+                                      "attributes": {
+                                        "class": "ds-heading"
+                                      },
+                                      "content": "Stock movement by direction",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "p",
+                                      "attributes": {
+                                        "class": "app-note"
+                                      },
+                                      "content": "Compare units received and dispatched across recorded movements.",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "type": "bar-chart",
+                                      "attributes": {
+                                        "class": "bar-chart-component",
+                                        "chart-title": "Units moved by direction",
+                                        "show-grid": "true",
+                                        "show-legend": "true",
+                                        "aggregation": "sum",
+                                        "series": "[{\"name\": \"Quantity\", \"data-source\": \"951d7ba6-3ef3-4b37-b37b-9903314894d1\", \"color\": \"#3498db\", \"data\": [{\"name\": \"IN\", \"value\": 248, \"color\": null}, {\"name\": \"OUT\", \"value\": 137, \"color\": null}], \"label-field\": \"8c5a9cbf-73cf-4c04-8f46-4a8f51b159ab\", \"data-field\": \"f45a1a61-0325-4de8-98f6-10ee16eeb136\"}]",
+                                        "bar-width": "30",
+                                        "orientation": "vertical",
+                                        "stacked": "false"
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "400px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-section-head"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/products"
+                                      },
+                                      "content": "View all products \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Inventory snapshot",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "false",
+                                        "rows-per-page": "5",
+                                        "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                                        "columns": "[{\"field\": \"sku\", \"label\": \"Sku\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantityInStock\", \"label\": \"Quantity in stock\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reorderLevel\", \"label\": \"Reorder level\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-product-dashboard",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-section-head"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/stock-movements"
+                                      },
+                                      "content": "View all movements \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Movement log",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "false",
+                                        "rows-per-page": "5",
+                                        "data-source": "951d7ba6-3ef3-4b37-b37b-9903314894d1",
+                                        "columns": "[{\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantity\", \"label\": \"Quantity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"direction\", \"label\": \"Direction\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-stockmovement-dashboard",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-warehouses",
+                "name": "Warehouses",
+                "route_path": "/warehouses",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "StockBoard"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/warehouses",
+                                    "data-navigate-to": "warehouses"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Warehouses"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/products",
+                                    "data-navigate-to": "products"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Products"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/stock-movements",
+                                    "data-navigate-to": "stock-movements"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Stock Movements"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/staff",
+                                    "data-navigate-to": "staff"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Staff"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-crumb"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "span",
+                                      "content": "/ Warehouses",
+                                      "style": {
+                                        "margin-left": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Locations",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "h1",
+                                  "content": "Warehouses",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Manage the locations that hold your inventory. Select a row to edit its details.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/products"
+                                      },
+                                      "content": "Browse products \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Warehouse directory",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a",
+                                        "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"city\", \"label\": \"City\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-warehouse-warehouses",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-note"
+                                  },
+                                  "content": "Use the table controls to add, edit or remove a warehouse. Review assigned products before removing a location.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-products",
+                "name": "Products",
+                "route_path": "/products",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "StockBoard"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/warehouses",
+                                    "data-navigate-to": "warehouses"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Warehouses"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/products",
+                                    "data-navigate-to": "products"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Products"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/stock-movements",
+                                    "data-navigate-to": "stock-movements"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Stock Movements"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/staff",
+                                    "data-navigate-to": "staff"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Staff"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-crumb"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "span",
+                                      "content": "/ Products",
+                                      "style": {
+                                        "margin-left": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Inventory",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "h1",
+                                  "content": "Products",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Review stock against reorder levels and maintain product details by warehouse.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/stock-movements"
+                                      },
+                                      "content": "See stock movements \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Product inventory",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                                        "columns": "[{\"field\": \"sku\", \"label\": \"Sku\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"unitPrice\", \"label\": \"Unit price\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantityInStock\", \"label\": \"Quantity in stock\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reorderLevel\", \"label\": \"Reorder level\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-product-products",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-callout"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "p",
+                                      "content": "When units on hand reach or fall below the reorder level, the product needs attention. Record receipts and dispatches in Stock Movements.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-stock-movements",
+                "name": "Stock Movements",
+                "route_path": "/stock-movements",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "StockBoard"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/warehouses",
+                                    "data-navigate-to": "warehouses"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Warehouses"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/products",
+                                    "data-navigate-to": "products"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Products"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/stock-movements",
+                                    "data-navigate-to": "stock-movements"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Stock Movements"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/staff",
+                                    "data-navigate-to": "staff"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Staff"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-crumb"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "span",
+                                      "content": "/ Stock Movements",
+                                      "style": {
+                                        "margin-left": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "Activity ledger",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "h1",
+                                  "content": "Stock Movements",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Track each receipt and dispatch alongside its product and the staff member who performed it.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/products"
+                                      },
+                                      "content": "Review product stock \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Movement records",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "951d7ba6-3ef3-4b37-b37b-9903314894d1",
+                                        "columns": "[{\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantity\", \"label\": \"Quantity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"direction\", \"label\": \"Direction\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-stockmovement-stock-movements",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-callout"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "p",
+                                      "content": "IN records received units; OUT records dispatched units. Check available product stock before recording a dispatch.",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              },
+              {
+                "id": "page-staff",
+                "name": "Staff",
+                "route_path": "/staff",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "StockBoard"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/warehouses",
+                                    "data-navigate-to": "warehouses"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Warehouses"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/products",
+                                    "data-navigate-to": "products"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Products"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/stock-movements",
+                                    "data-navigate-to": "stock-movements"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Stock Movements"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/staff",
+                                    "data-navigate-to": "staff"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Staff"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-intro"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-crumb"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "href": "/dashboard"
+                                      },
+                                      "content": "Dashboard",
+                                      "type": "text",
+                                      "editable": true
+                                    },
+                                    {
+                                      "tagName": "span",
+                                      "content": "/ Staff",
+                                      "style": {
+                                        "margin-left": "0.25em"
+                                      },
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-eyebrow"
+                                  },
+                                  "content": "People & access",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "h1",
+                                  "content": "Team & access",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Maintain staff contact details and roles for the people working with inventory.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "app-actions"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "a",
+                                      "attributes": {
+                                        "class": "app-link",
+                                        "href": "/warehouses"
+                                      },
+                                      "content": "View warehouse locations \u2192",
+                                      "type": "text",
+                                      "editable": true
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "app-content"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "table",
+                                      "attributes": {
+                                        "class": "table-component",
+                                        "chart-title": "Staff directory",
+                                        "show-header": "true",
+                                        "striped-rows": "false",
+                                        "show-pagination": "true",
+                                        "action-buttons": "true",
+                                        "rows-per-page": "5",
+                                        "data-source": "c02063fa-779e-421d-9e62-8623c4508dd5",
+                                        "columns": "[{\"field\": \"username\", \"label\": \"Username\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"fullName\", \"label\": \"Full name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"role\", \"label\": \"Role\", \"columnType\": \"field\", \"_expanded\": false}]",
+                                        "id": "table-staff-staff",
+                                        "data-method-buttons": ""
+                                      },
+                                      "style": {
+                                        "width": "100%",
+                                        "min-height": "300px",
+                                        "margin": "12px 0",
+                                        "border-radius": "12px"
+                                      }
+                                    }
+                                  ]
+                                },
+                                {
+                                  "tagName": "p",
+                                  "attributes": {
+                                    "class": "app-note"
+                                  },
+                                  "content": "Select a staff member in the table to update their details. Review movement records before removing an account.",
+                                  "type": "text",
+                                  "editable": true
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ]
+              }
+            ],
+            "styles": [
+              {
+                "selectors": [],
+                "selectorsAdd": "*",
+                "style": {
+                  "box-sizing": "border-box"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ":root",
+                "style": {
+                  "--ds-primary": "#0e5c43",
+                  "--ds-secondary": "#1f2933",
+                  "--ds-accent": "#14b8a6",
+                  "--ds-surface": "#ffffff",
+                  "--ds-background": "#eef1f0",
+                  "--ds-text": "#1f2933",
+                  "--ds-muted": "#5f6c66",
+                  "--ds-border": "#d3d9d6",
+                  "--ds-radius": "4px",
+                  "--ds-shadow": "0 1px 3px rgba(15, 42, 30, 0.12)",
+                  "--ds-space-md": "0.75rem",
+                  "--ds-space-lg": "1rem",
+                  "--ds-font": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "--ds-font-heading": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-page"
+                  }
+                ],
+                "style": {
+                  "margin": "0",
+                  "background-color": "#eef1f0",
+                  "color": "#1f2933",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "0.9375rem",
+                  "font-weight": "400",
+                  "line-height": "1.5",
+                  "min-height": "100vh"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-container"
+                  }
+                ],
+                "style": {
+                  "max-width": "1180px",
+                  "margin": "0 auto",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem",
+                  "width": "100%"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-section"
+                  }
+                ],
+                "style": {
+                  "padding-top": "2.5rem",
+                  "padding-bottom": "2.5rem",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-main > .ds-section",
+                "style": {
+                  "padding-top": "1rem",
+                  "padding-bottom": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-nav"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "justify-content": "space-between",
+                  "gap": "0.75rem",
+                  "padding-top": "0.375rem",
+                  "padding-bottom": "0.375rem",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem",
+                  "background-color": "#ffffff",
+                  "border-bottom": "1px solid #d3d9d6"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-hero"
+                  }
+                ],
+                "style": {
+                  "background": "linear-gradient(135deg, #0e5c43 0%, #1f2933 100%)",
+                  "color": "#ffffff",
+                  "padding-top": "2.5rem",
+                  "padding-bottom": "2.5rem",
+                  "padding-left": "0.75rem",
+                  "padding-right": "0.75rem",
+                  "text-align": "left"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero .ds-heading",
+                "style": {
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-heading"
+                  }
+                ],
+                "style": {
+                  "margin": "0 0 0.375rem 0",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "1.625rem",
+                  "font-weight": "650",
+                  "line-height": "1.15",
+                  "letter-spacing": "-0.02em",
+                  "color": "#1f2933"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-hero h1.ds-heading, .ds-hero .ds-heading",
+                "style": {
+                  "font-size": "2.25rem",
+                  "font-weight": "700",
+                  "letter-spacing": "-0.03em",
+                  "line-height": "1.08",
+                  "max-width": "22ch"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-card"
+                  }
+                ],
+                "style": {
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "padding": "1rem",
+                  "box-shadow": "0 1px 2px rgba(31, 41, 51, 0.05), 0 4px 16px rgba(31, 41, 51, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-card:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(31, 41, 51, 0.06), 0 12px 32px rgba(31, 41, 51, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(2, minmax(0, 1fr))",
+                  "gap": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(3, minmax(0, 1fr))",
+                  "gap": "1rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-2"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-grid-3"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width: 768px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.25rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "padding": "1rem",
+                  "box-shadow": "0 1px 2px rgba(31, 41, 51, 0.05), 0 4px 16px rgba(31, 41, 51, 0.06)",
+                  "transition": "box-shadow .2s ease, transform .2s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-kpi:hover",
+                "style": {
+                  "box-shadow": "0 2px 4px rgba(31, 41, 51, 0.06), 0 12px 32px rgba(31, 41, 51, 0.1)",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-value"
+                  }
+                ],
+                "style": {
+                  "font-family": "ui-monospace, SFMono-Regular, 'SF Mono', Consolas, 'Liberation Mono', Menlo, monospace",
+                  "font-size": "2.25rem",
+                  "font-weight": "700",
+                  "line-height": "1.05",
+                  "letter-spacing": "-0.02em",
+                  "color": "#0e5c43"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-kpi-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.8125rem",
+                  "font-weight": "600",
+                  "letter-spacing": "0.04em",
+                  "text-transform": "uppercase",
+                  "color": "#5f6c66"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table-wrap"
+                  }
+                ],
+                "style": {
+                  "overflow-x": "auto",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-table"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "border-collapse": "collapse",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "overflow": "hidden",
+                  "font-size": "0.9375rem",
+                  "color": "#1f2933"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table th",
+                "style": {
+                  "text-align": "left",
+                  "padding": "0.75rem 1rem",
+                  "background-color": "#eef1f0",
+                  "border-bottom": "2px solid #d3d9d6",
+                  "font-weight": "600",
+                  "font-size": "0.8125rem",
+                  "letter-spacing": "0.02em",
+                  "text-transform": "uppercase",
+                  "color": "#5f6c66"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table td",
+                "style": {
+                  "padding": "0.75rem 1rem",
+                  "border-bottom": "1px solid #d3d9d6"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-table tbody tr:last-child td",
+                "style": {
+                  "border-bottom": "none"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn"
+                  }
+                ],
+                "style": {
+                  "display": "inline-flex",
+                  "align-items": "center",
+                  "justify-content": "center",
+                  "gap": "0.25rem",
+                  "padding": "0.625rem 1.25rem",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "background-color": "#ffffff",
+                  "color": "#1f2933",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "0.9375rem",
+                  "font-weight": "600",
+                  "text-decoration": "none",
+                  "cursor": "pointer",
+                  "transition": "background-color .15s ease, border-color .15s ease, filter .15s ease, transform .15s ease"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn:hover",
+                "style": {
+                  "border-color": "#5f6c66",
+                  "background-color": "#eef1f0"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-btn-primary"
+                  }
+                ],
+                "style": {
+                  "background": "#0e5c43",
+                  "border-color": "#0e5c43",
+                  "color": "#ffffff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-btn-primary:hover",
+                "style": {
+                  "filter": "brightness(1.08)",
+                  "background": "#0e5c43",
+                  "border-color": "#0e5c43",
+                  "transform": "translateY(-1px)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-notice"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "align-items": "center",
+                  "gap": "0.375rem",
+                  "padding": "0.375rem 0.75rem",
+                  "background-color": "rgba(20, 184, 166, 0.12)",
+                  "border-left": "4px solid #14b8a6",
+                  "border-radius": "4px",
+                  "color": "#1f2933",
+                  "font-size": "0.9375rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-badge"
+                  }
+                ],
+                "style": {
+                  "display": "inline-block",
+                  "padding": "0.125rem 0.5rem",
+                  "background-color": "rgba(20, 184, 166, 0.12)",
+                  "border-radius": "999px",
+                  "color": "#14b8a6",
+                  "font-size": "0.8125rem",
+                  "font-weight": "600"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-field"
+                  }
+                ],
+                "style": {
+                  "display": "flex",
+                  "flex-direction": "column",
+                  "gap": "0.25rem",
+                  "margin-bottom": "0.75rem"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-label"
+                  }
+                ],
+                "style": {
+                  "font-size": "0.8125rem",
+                  "font-weight": "600",
+                  "color": "#1f2933"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-input"
+                  }
+                ],
+                "style": {
+                  "width": "100%",
+                  "padding": "0.5rem 0.75rem",
+                  "background-color": "#ffffff",
+                  "border": "1px solid #d3d9d6",
+                  "border-radius": "4px",
+                  "color": "#1f2933",
+                  "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                  "font-size": "0.9375rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".ds-input:focus",
+                "style": {
+                  "outline": "none",
+                  "border-color": "#0e5c43",
+                  "box-shadow": "0 0 0 3px rgba(14, 92, 67, 0.15)"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "ds-footer"
+                  }
+                ],
+                "style": {
+                  "background-color": "#1f2933",
+                  "color": "#ffffff",
+                  "padding": "1.5rem 0.75rem",
+                  "font-size": "0.8125rem"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".assistant-nav-header",
+                "style": {
+                  "background": "#fff",
+                  "border-bottom": "1px solid var(--ds-border)",
+                  "box-shadow": "0 2px 16px rgba(20,39,63,.04)"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro,.app-content,.app-metrics,.app-charts",
+                "style": {
+                  "max-width": "1200px",
+                  "margin": "0 auto",
+                  "padding": "30px 28px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro",
+                "style": {
+                  "padding-top": "48px",
+                  "padding-bottom": "26px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro h1",
+                "style": {
+                  "font-family": "'Fraunces',Georgia,serif",
+                  "font-size": "clamp(2rem,4vw,3.2rem)",
+                  "letter-spacing": "-.04em",
+                  "margin": "0 0 10px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro p,.app-note",
+                "style": {
+                  "color": "var(--ds-muted)",
+                  "line-height": "1.6"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-actions",
+                "style": {
+                  "display": "flex",
+                  "gap": "12px",
+                  "align-items": "center",
+                  "flex-wrap": "wrap",
+                  "margin-top": "22px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-link",
+                "style": {
+                  "color": "var(--ds-primary)",
+                  "font-weight": "700",
+                  "text-decoration": "none"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-link:hover",
+                "style": {
+                  "text-decoration": "underline"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-link:focus-visible,.app-actions a:focus-visible",
+                "style": {
+                  "outline": "3px solid var(--ds-accent)",
+                  "outline-offset": "4px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner",
+                "style": {
+                  "background": "linear-gradient(115deg,#142b43,#245269)",
+                  "color": "#fff",
+                  "border-radius": "22px",
+                  "padding": "32px 38px",
+                  "display": "flex",
+                  "justify-content": "space-between",
+                  "align-items": "center",
+                  "gap": "20px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner h1,.app-banner p",
+                "style": {
+                  "color": "#fff"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner p",
+                "style": {
+                  "opacity": ".83"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner .app-link",
+                "style": {
+                  "color": "#c7f0df"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-eyebrow",
+                "style": {
+                  "text-transform": "uppercase",
+                  "letter-spacing": ".13em",
+                  "font-size": "12px",
+                  "font-weight": "800",
+                  "color": "var(--ds-accent)",
+                  "margin-bottom": "10px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner .app-eyebrow",
+                "style": {
+                  "color": "#9fe2c2"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-metrics",
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "repeat(3,minmax(0,1fr))",
+                  "gap": "16px",
+                  "padding-top": "0"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-metrics .ds-card",
+                "style": {
+                  "min-height": "145px",
+                  "border-top": "3px solid var(--ds-primary)"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-metrics h2",
+                "style": {
+                  "font-size": "14px",
+                  "color": "var(--ds-muted)",
+                  "margin": "0 0 16px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-charts",
+                "style": {
+                  "display": "grid",
+                  "grid-template-columns": "1fr 1fr",
+                  "gap": "18px",
+                  "padding-top": "8px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-content",
+                "style": {
+                  "padding-top": "16px",
+                  "padding-bottom": "38px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-content .ds-card,.app-charts .ds-card",
+                "style": {
+                  "box-shadow": "0 12px 36px rgba(20,39,63,.045)"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-section-head",
+                "style": {
+                  "display": "flex",
+                  "align-items": "baseline",
+                  "justify-content": "space-between",
+                  "gap": "15px",
+                  "margin-bottom": "17px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-section-head h2",
+                "style": {
+                  "margin": "0"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-crumb",
+                "style": {
+                  "font-size": "13px",
+                  "font-weight": "700",
+                  "color": "var(--ds-muted)",
+                  "margin-bottom": "12px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-crumb a",
+                "style": {
+                  "color": "var(--ds-primary)",
+                  "text-decoration": "none"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-callout",
+                "style": {
+                  "background": "#eef6f4",
+                  "border-left": "4px solid #35846a",
+                  "border-radius": "10px",
+                  "padding": "17px 20px",
+                  "margin-top": "18px",
+                  "color": "#254e43"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-callout p",
+                "style": {
+                  "margin": "0"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-note",
+                "style": {
+                  "font-size": "13px",
+                  "margin-top": "14px"
+                }
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-intro,.app-content,.app-metrics,.app-charts",
+                "style": {
+                  "padding-left": "16px",
+                  "padding-right": "16px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-metrics,.app-charts",
+                "style": {
+                  "grid-template-columns": "1fr"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-banner",
+                "style": {
+                  "padding": "26px",
+                  "display": "block"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-section-head",
+                "style": {
+                  "display": "block"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [],
+                "selectorsAdd": ".app-section-head .app-link",
+                "style": {
+                  "display": "inline-block",
+                  "margin-top": "10px"
+                },
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)"
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "app-metrics--fit-2"
+                  }
+                ],
+                "style": {
+                  "grid-template-columns": "repeat(2, minmax(0, 1fr))"
+                }
+              },
+              {
+                "selectors": [
+                  {
+                    "name": "app-metrics--fit-2"
+                  }
+                ],
+                "atRuleType": "media",
+                "mediaText": "(max-width:760px)",
+                "style": {
+                  "grid-template-columns": "1fr"
+                }
+              }
+            ],
+            "assets": [],
+            "symbols": [],
+            "version": "0.21.13"
+          },
+          "lastUpdate": "2026-12-08T19:55:58.789Z",
+          "references": {
+            "ClassDiagram": "cd3e8d34-aa40-45b4-98e1-8c3603a08427"
+          }
+        }
+      ]
+    },
     "settings": {
       "defaultDiagramType": "ClassDiagram",
       "autoSave": true,
@@ -42,10 +3150,230 @@
         "KnowledgeGraphDiagram": true
       },
       "preferredInterface": "agent",
-      "traceabilityEnabled": false
+      "traceabilityEnabled": false,
+      "publishAssistantConversation": true
+    },
+    "assistantConversation": {
+      "turns": [
+        {
+          "role": "user",
+          "content": "A warehouse stock app. Staff manage warehouses (name, city), products (SKU, name, unit price, quantity in stock, reorder level; each product is stored in one warehouse) and stock movements (date, quantity, direction in/out; a movement concerns one product). Web interface with a table screen for each entity.",
+          "at": "2026-12-08T19:54:16.444Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your **WarehouseStockApp** spec is ready \u2014 it captures **Warehouse**, **Product**, **StockMovement**, **Staff**, **MovementDirection**, with 5 relationship(s) linking them.",
+          "at": "2026-12-08T19:55:03.893Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I built **5** screen(s) for your app: **Dashboard**, **Warehouses**, **Products**, **Stock Movements**, **Staff**. Want me to add more screens or change the layout?",
+          "at": "2026-12-08T19:55:58.800Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Your screens are ready. You can now review or refine your model, or continue with generating your web app. What would you like to do?",
+          "at": "2026-12-08T19:55:58.808Z",
+          "model": "gpt-5-mini",
+          "llmUsage": {
+            "model": "gpt-5-mini",
+            "provider": "openai",
+            "inputTokens": 25069,
+            "outputTokens": 10969,
+            "cachedTokens": 0,
+            "costUsd": 0.070821
+          }
+        },
+        {
+          "role": "user",
+          "content": "generate web app",
+          "at": "2026-12-08T19:56:00.082Z"
+        },
+        {
+          "role": "assistant",
+          "content": "BESSER will generate your application from the designed specs using its built-in generators. If some of your requirements are not supported by these generators, BESSER can use an LLM to handle them.\n\nBESSER includes a free model by default, so you can generate at no cost. For higher-quality results, you can [set up your own API key](wme:add-key) and use a stronger provider or model.\n\nDo you want to continue?",
+          "at": "2026-12-08T19:56:05.520Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 5968,
+            "outputTokens": 303,
+            "cachedTokens": 5483,
+            "costUsd": 0.000255
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T19:56:25.539Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Generating your application from your specs\u2026",
+          "at": "2026-12-08T19:56:27.585Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Generated **66** files with BESSER's `generate_web_app` generator. **92%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T20:02:06.557Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent generation finished successfully.",
+          "at": "2026-12-08T20:02:06.577Z"
+        }
+      ],
+      "updatedAt": "2026-12-08T20:02:08.079Z"
+    },
+    "assistantUsage": {
+      "6c75402b-7a4d-4560-96b6-41e1e5b4ca08": {
+        "turns": 2,
+        "inputTokens": 31037,
+        "outputTokens": 11272,
+        "cachedTokens": 5483,
+        "costUsd": 0.071076,
+        "unpricedTurns": 0,
+        "byModel": {
+          "gpt-6-luna": {
+            "turns": 2,
+            "inputTokens": 11626,
+            "outputTokens": 538,
+            "cachedTokens": 5483,
+            "costUsd": 0.000938,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-5-mini": {
+            "turns": 1,
+            "inputTokens": 9486,
+            "outputTokens": 7428,
+            "cachedTokens": 0,
+            "costUsd": 0.017227,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          },
+          "gpt-6-sol": {
+            "turns": 1,
+            "inputTokens": 9925,
+            "outputTokens": 3306,
+            "cachedTokens": 0,
+            "costUsd": 0.05291,
+            "unpricedTurns": 0,
+            "provider": "openai"
+          }
+        },
+        "updatedAt": "2026-12-08T19:56:05.505Z"
+      }
+    },
+    "attribution": {
+      "02198da4-eb1c-4592-bb67-3b3d655a0913": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "06e0134f-8fbb-400f-8f87-3886345e3a1a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "1a443496-3a42-4726-a419-ae0377a98458": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "31daf6de-3540-4567-ae18-a5b8b54adfd0": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "4801e0b6-6a72-44c7-a1e3-4329eadceb96": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "530ef71e-b4f5-4efa-913c-9de531ff94b2": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "58fb18cb-85a1-45df-b32f-cf861b745e1f": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "5978bfb1-e669-45a4-8922-2041317bed02": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "68835930-e332-49c8-86dd-ec7888bcacd3": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "717b9229-25fc-4d81-a24e-0507d381345a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "7fff2eb7-c317-4591-95c0-48af0449aa03": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "895afcb2-b88d-4d80-a662-b58a59a2bd45": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "8c5a9cbf-73cf-4c04-8f46-4a8f51b159ab": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "90535529-8560-4e5d-8d62-70999068f50a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "951d7ba6-3ef3-4b37-b37b-9903314894d1": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "a385f87b-73ee-4253-945b-a3b9901e29bd": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "a389b076-e6f7-42ca-8b87-29b4cf6926b8": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "a682ca23-9ca9-4132-a82b-b9c481bee740": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "aa072114-db62-4eb0-9eec-f40303524b10": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "b636d473-a6a3-4fb4-8f06-559b3ccb6137": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "c02063fa-779e-421d-9e62-8623c4508dd5": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "c870d00f-48dc-46f8-8cdb-7afd6e62f34a": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "d41a39f4-61f7-46ee-a285-62b93fef2ce5": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "e23a6bff-cdfa-450a-b551-ec21b2f4362c": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "e5814510-d5d8-49da-9a2a-c1cabed87c3e": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "f45a1a61-0325-4de8-98f6-10ee16eeb136": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:03:15Z"
+      }
     }
   },
-  "exportedAt": "2026-12-08T19:53:56.073Z",
+  "exportedAt": "2026-12-08T20:03:11.449Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",

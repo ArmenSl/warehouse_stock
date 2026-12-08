@@ -4,7 +4,27 @@
   "projectName": "warehouse_stock",
   "name_is_default": false,
   "model": "buml/diagrams.json",
-  "diagrams": [],
-  "buml_sources_built": false,
-  "buml_export_error": "ValueError"
+  "diagrams": [
+    {
+      "type": "ClassDiagram",
+      "id": "cd3e8d34-aa40-45b4-98e1-8c3603a08427",
+      "title": "Class Diagram",
+      "sha256": "sha256:8e7daffa2165387ae2cfe1423e72f889e780924d69618d434910c8ab84e88e17",
+      "buml_source": "buml/domain_model.py"
+    },
+    {
+      "type": "GUINoCodeDiagram",
+      "id": "76c38645-2d69-44c1-847f-aad08243c980",
+      "title": "GUI Diagram",
+      "sha256": "sha256:db2a093821232b914e8cd5b742f2ac228dc109312e33fca42b499b7e6b18571a",
+      "buml_source": "buml/gui_model.py"
+    }
+  ],
+  "buml_sources_built": true,
+  "run_model": {
+    "run_id": "5104f3f6e35b9ed791137abab547bed4",
+    "source": "editor_export",
+    "matches_run": true,
+    "differing_diagrams": []
+  }
 }
