@@ -1,0 +1,53 @@
+{
+  "project": {
+    "id": "6c75402b-7a4d-4560-96b6-41e1e5b4ca08",
+    "type": "Project",
+    "schemaVersion": 7,
+    "name": "warehouse_stock",
+    "description": "",
+    "owner": "BESSER User",
+    "createdAt": "2026-12-08T19:53:53.354Z",
+    "currentDiagramType": "ClassDiagram",
+    "currentDiagramIndices": {
+      "ClassDiagram": 0,
+      "ObjectDiagram": 0,
+      "StateMachineDiagram": 0,
+      "AgentDiagram": 0,
+      "ComponentDiagram": 0,
+      "DeploymentDiagram": 0,
+      "UserDiagram": 0,
+      "GUINoCodeDiagram": 0,
+      "KnowledgeGraphDiagram": 0,
+      "QuantumCircuitDiagram": 0,
+      "NNDiagram": 0,
+      "BPMN": 0
+    },
+    "diagrams": {},
+    "settings": {
+      "defaultDiagramType": "ClassDiagram",
+      "autoSave": true,
+      "collaborationEnabled": false,
+      "perspectives": {
+        "ClassDiagram": true,
+        "ObjectDiagram": true,
+        "StateMachineDiagram": true,
+        "AgentDiagram": true,
+        "UserDiagram": true,
+        "GUINoCodeDiagram": true,
+        "QuantumCircuitDiagram": true,
+        "NNDiagram": true,
+        "BPMN": true,
+        "ComponentDiagram": true,
+        "DeploymentDiagram": true,
+        "KnowledgeGraphDiagram": true
+      },
+      "preferredInterface": "agent",
+      "traceabilityEnabled": false
+    }
+  },
+  "exportedAt": "2026-12-08T19:53:56.073Z",
+  "version": "2.0.0",
+  "editorVersion": "9.0.0",
+  "besserVersion": "9.0.0",
+  "besserBuild": "1333dcaa08bb49b6aeb8648ebd3b288b76ca6af9"
+}

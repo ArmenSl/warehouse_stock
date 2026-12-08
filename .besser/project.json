@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "projectId": "6c75402b-7a4d-4560-96b6-41e1e5b4ca08",
+  "projectName": "warehouse_stock",
+  "name_is_default": false,
+  "model": "buml/diagrams.json",
+  "diagrams": [],
+  "buml_sources_built": false,
+  "buml_export_error": "ValueError"
+}
