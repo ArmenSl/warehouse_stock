@@ -30,6 +30,21 @@ class WarehouseCreate(BaseModel):
         return v
 
 
+class SupplierCreate(BaseModel):
+    country: str
+    email: str
+    name: str
+    product: Optional[List[int]] = None  # 1:N Relationship
+
+    @field_validator('country', 'email', 'name')
+    @classmethod
+    def validate_Supplier_text_not_blank(cls, v):
+        """A required text attribute must not be empty or only whitespace."""
+        if not v.strip():
+            raise ValueError("must not be empty")
+        return v
+
+
 class StockMovementCreate(BaseModel):
     date: datetime
     direction: MovementDirection
@@ -63,6 +78,7 @@ class ProductCreate(BaseModel):
     sku: str
     unitPrice: float
     stockMovements: Optional[List[int]] = None  # 1:N Relationship
+    supplier: int  # N:1 Relationship (mandatory)
     managers: Optional[List[int]] = None  # N:M Relationship (optional)
     warehouse: int  # N:1 Relationship (mandatory)
 

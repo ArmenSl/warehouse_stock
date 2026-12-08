@@ -270,6 +270,48 @@ export const stockMovementApi = {
     apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/stockmovement/bulk/", { body: ids }),
 };
 
+/** The Supplier routes (/supplier/). */
+export const supplierApi = {
+  /** GET /supplier/ */
+  list: (): Promise<T.Supplier[]> => apiRequest<T.Supplier[]>("GET", "/supplier/"),
+  /** GET /supplier/?detailed=true: each record with its related records. */
+  listDetailed: (): Promise<T.SupplierDetailed[]> =>
+    apiRequest<T.SupplierDetailed[]>("GET", "/supplier/", { query: { detailed: true } }),
+  /** GET /supplier/count/ */
+  count: async (): Promise<number> => (await apiRequest<{ count: number }>("GET", "/supplier/count/")).count,
+  /** GET /supplier/paginated/: `limit` records from `skip` on (defaults 0 and 100). */
+  page: (query: { skip?: number; limit?: number } = {}): Promise<ApiPage<T.Supplier>> =>
+    apiRequest<ApiPage<T.Supplier>>("GET", "/supplier/paginated/", { query: { skip: query.skip, limit: query.limit } }),
+  /** GET /supplier/search/ */
+  search: (filters: T.SupplierSearch): Promise<T.Supplier[]> =>
+    apiRequest<T.Supplier[]>("GET", "/supplier/search/", { query: filters }),
+  /** GET /supplier/{supplier_id}/ */
+  get: async (supplier_id: number): Promise<T.Supplier> =>
+    (await apiRequest<{ supplier: T.Supplier }>("GET", `/supplier/${apiSegment(supplier_id)}/`)).supplier,
+  /** POST /supplier/ */
+  create: async (body: T.SupplierCreate): Promise<T.Supplier> =>
+    (await apiRequest<{ supplier: T.Supplier }>("POST", `/supplier/`, { body })).supplier,
+  /** POST /supplier/bulk/ */
+  bulkCreate: (items: T.SupplierCreate[]): Promise<ApiBulkCreateResult<number>> =>
+    apiRequest<ApiBulkCreateResult<number>>("POST", "/supplier/bulk/", { body: items }),
+  /** PUT /supplier/{supplier_id}/: replaces every field. */
+  update: async (supplier_id: number, body: T.SupplierCreate): Promise<T.Supplier> =>
+    (await apiRequest<{ supplier: T.Supplier }>("PUT", `/supplier/${apiSegment(supplier_id)}/`, { body })).supplier,
+  /** DELETE /supplier/{supplier_id}/: returns the deleted record. */
+  delete: (supplier_id: number): Promise<T.Supplier> =>
+    apiRequest<T.Supplier>("DELETE", `/supplier/${apiSegment(supplier_id)}/`),
+  /** DELETE /supplier/bulk/ */
+  bulkDelete: (ids: number[]): Promise<ApiBulkDeleteResult<number>> =>
+    apiRequest<ApiBulkDeleteResult<number>>("DELETE", "/supplier/bulk/", { body: ids }),
+  relations: {
+    product: {
+      /** GET /supplier/{supplier_id}/product/: the related Product records. */
+      list: async (supplier_id: number): Promise<T.Product[]> =>
+        (await apiRequest<{ product: T.Product[] }>("GET", `/supplier/${apiSegment(supplier_id)}/product/`)).product,
+    },
+  },
+};
+
 /** The Warehouse routes (/warehouse/). */
 export const warehouseApi = {
   /** GET /warehouse/ */

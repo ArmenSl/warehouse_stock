@@ -77,6 +77,16 @@ const StockMovements: React.FC = () => {
             "color": "#5f6c66",
             "borderRadius": "4px"
           }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/staff"); }} href="/staff" {...{"data-navigate-to": "staff"}}>{"Staff"}</a>
+        <a id="link-suppliers" style={{
+            "padding": "8px 16px",
+            "fontSize": "0.9rem",
+            "fontWeight": "500",
+            "textDecoration": "none",
+            "transition": "all 0.2s",
+            "background": "transparent",
+            "color": "#5f6c66",
+            "borderRadius": "4px"
+          }} onClick={(e) => { if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate("/suppliers"); }} href="/suppliers" {...{"data-navigate-to": "suppliers"}}>{"Suppliers"}</a>
       </div>
     </nav>
     <main id="container_main_4" className="assistant-main" style={{"padding": "24px 16px", "margin": "0 auto", "maxWidth": "1200px"}}>
@@ -124,6 +134,30 @@ const StockMovements: React.FC = () => {
                     "IN",
                     "OUT"
                   ],
+                  "required": true
+                },
+                {
+                  "label": "Product",
+                  "column_type": "lookup",
+                  "path": "product",
+                  "field": "product",
+                  "lookup_field": "sku",
+                  "target_field": "id",
+                  "target_type": "int",
+                  "entity": "Product",
+                  "type": "str",
+                  "required": true
+                },
+                {
+                  "label": "Performed by",
+                  "column_type": "lookup",
+                  "path": "performedBy",
+                  "field": "performedBy",
+                  "lookup_field": "email",
+                  "target_field": "id",
+                  "target_type": "int",
+                  "entity": "Staff",
+                  "type": "str",
                   "required": true
                 }
               ],

@@ -6,6 +6,7 @@ import Warehouses from "./pages/Warehouses";
 import Products from "./pages/Products";
 import StockMovements from "./pages/StockMovements";
 import Staff from "./pages/Staff";
+import Suppliers from "./pages/Suppliers";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
             <Route path="/products" element={<Products />} />
             <Route path="/stock-movements" element={<StockMovements />} />
             <Route path="/staff" element={<Staff />} />
+            <Route path="/suppliers" element={<Suppliers />} />
             <Route path="/" element={<Navigate to="/dashboard" replace />} />
             <Route path="*" element={<Navigate to="/dashboard" replace />} />
           </Routes>

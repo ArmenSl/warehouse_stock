@@ -27,6 +27,7 @@ Warehouse = Class(name="Warehouse")
 Product = Class(name="Product")
 StockMovement = Class(name="StockMovement")
 Staff = Class(name="Staff")
+Supplier = Class(name="Supplier")
 
 # Warehouse class attributes and methods
 Warehouse_name: Property = Property(name="name", type=StringType)
@@ -53,6 +54,12 @@ Staff_fullName: Property = Property(name="fullName", type=StringType)
 Staff_email: Property = Property(name="email", type=StringType)
 Staff_role: Property = Property(name="role", type=StringType)
 Staff.attributes={Staff_email, Staff_fullName, Staff_role, Staff_username}
+
+# Supplier class attributes and methods
+Supplier_name: Property = Property(name="name", type=StringType, visibility="private")
+Supplier_email: Property = Property(name="email", type=StringType, visibility="private")
+Supplier_country: Property = Property(name="country", type=StringType, visibility="private")
+Supplier.attributes={Supplier_country, Supplier_email, Supplier_name}
 
 # Relationships
 warehouse: BinaryAssociation = BinaryAssociation(
@@ -90,12 +97,19 @@ products: BinaryAssociation = BinaryAssociation(
         Property(name="products", type=Product, multiplicity=Multiplicity(0, 9999))
     }
 )
+Product_Supplier: BinaryAssociation = BinaryAssociation(
+    name="Product_Supplier",
+    ends={
+        Property(name="product", type=Product, multiplicity=Multiplicity(0, 9999)),
+        Property(name="supplier", type=Supplier, multiplicity=Multiplicity(1, 1))
+    }
+)
 
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Warehouse, Product, StockMovement, Staff, MovementDirection},
-    associations={warehouse, product, performedBy, warehouses, products},
+    types={Warehouse, Product, StockMovement, Staff, Supplier, MovementDirection},
+    associations={warehouse, product, performedBy, warehouses, products, Product_Supplier},
     generalizations=set(),
     metadata=None
 )

@@ -9,6 +9,7 @@ from pydantic_classes import *
 from sql_alchemy import *
 from database import get_db, integrity_error_detail
 from routers import warehouse as warehouse_router
+from routers import supplier as supplier_router
 from routers import stockmovement as stockmovement_router
 from routers import staff as staff_router
 from routers import product as product_router
@@ -27,6 +28,8 @@ app = FastAPI(
         {"name": "System", "description": "System health and statistics"},
         {"name": "Warehouse", "description": "Operations for Warehouse entities"},
         {"name": "Warehouse Relationships", "description": "Manage Warehouse relationships"},
+        {"name": "Supplier", "description": "Operations for Supplier entities"},
+        {"name": "Supplier Relationships", "description": "Manage Supplier relationships"},
         {"name": "StockMovement", "description": "Operations for StockMovement entities"},
         {"name": "StockMovement Relationships", "description": "Manage StockMovement relationships"},
         {"name": "Staff", "description": "Operations for Staff entities"},
@@ -145,6 +148,7 @@ async def http_exception_handler(request: Request, exc: HTTPException):
 ############################################
 
 app.include_router(warehouse_router.router)
+app.include_router(supplier_router.router)
 app.include_router(stockmovement_router.router)
 app.include_router(staff_router.router)
 app.include_router(product_router.router)
@@ -195,6 +199,7 @@ def get_statistics(database: Session = Depends(get_db)):
     """Get database statistics for all entities"""
     stats = {}
     stats["warehouse_count"] = database.query(Warehouse).count()
+    stats["supplier_count"] = database.query(Supplier).count()
     stats["stockmovement_count"] = database.query(StockMovement).count()
     stats["staff_count"] = database.query(Staff).count()
     stats["product_count"] = database.query(Product).count()

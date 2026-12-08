@@ -19,6 +19,7 @@ def get_all_product(detailed: bool = False, database: Session = Depends(get_db))
     if detailed:
         # Eagerly load all relationships to avoid N+1 queries
         query = database.query(Product)
+        query = query.options(joinedload(Product.supplier))
         query = query.options(joinedload(Product.warehouse))
         product_list = query.all()
 
@@ -29,6 +30,13 @@ def get_all_product(detailed: bool = False, database: Session = Depends(get_db))
             item_dict.pop('_sa_instance_state', None)
 
             # Add many-to-one relationships (foreign keys for lookup columns)
+            if db_product.supplier:
+                related_obj = db_product.supplier
+                related_dict = related_obj.__dict__.copy()
+                related_dict.pop('_sa_instance_state', None)
+                item_dict['supplier'] = related_dict
+            else:
+                item_dict['supplier'] = None
             if db_product.warehouse:
                 related_obj = db_product.warehouse
                 related_dict = related_obj.__dict__.copy()
@@ -141,6 +149,12 @@ async def get_product(product_id: int, database: Session = Depends(get_db)) -> P
 @router.post("/product/", response_model=None, tags=["Product"])
 async def create_product(product_data: ProductCreate, database: Session = Depends(get_db)) -> Product:
 
+    if product_data.supplier is not None:
+        related_supplier = database.query(Supplier).filter(Supplier.id == product_data.supplier).first()
+        if not related_supplier:
+            raise HTTPException(status_code=400, detail="Supplier not found")
+    else:
+        raise HTTPException(status_code=400, detail="Supplier ID is required")
     if product_data.warehouse is not None:
         related_warehouse = database.query(Warehouse).filter(Warehouse.id == product_data.warehouse).first()
         if not related_warehouse:
@@ -155,7 +169,7 @@ async def create_product(product_data: ProductCreate, database: Session = Depend
                 raise HTTPException(status_code=404, detail=f"Staff with ID {id} not found")
 
     db_product = Product(
-        name=product_data.name,        quantityInStock=product_data.quantityInStock,        reorderLevel=product_data.reorderLevel,        sku=product_data.sku,        unitPrice=product_data.unitPrice,        warehouse_id=product_data.warehouse        )
+        name=product_data.name,        quantityInStock=product_data.quantityInStock,        reorderLevel=product_data.reorderLevel,        sku=product_data.sku,        unitPrice=product_data.unitPrice,        supplier_id=product_data.supplier,        warehouse_id=product_data.warehouse        )
 
     database.add(db_product)
     database.flush()
@@ -207,11 +221,13 @@ async def bulk_create_product(items: list[ProductCreate], database: Session = De
     for idx, item_data in enumerate(items):
         try:
             # Basic validation for each item
+            if not item_data.supplier:
+                raise ValueError("Supplier ID is required")
             if not item_data.warehouse:
                 raise ValueError("Warehouse ID is required")
 
             db_product = Product(
-                name=item_data.name,                quantityInStock=item_data.quantityInStock,                reorderLevel=item_data.reorderLevel,                sku=item_data.sku,                unitPrice=item_data.unitPrice,                warehouse_id=item_data.warehouse            )
+                name=item_data.name,                quantityInStock=item_data.quantityInStock,                reorderLevel=item_data.reorderLevel,                sku=item_data.sku,                unitPrice=item_data.unitPrice,                supplier_id=item_data.supplier,                warehouse_id=item_data.warehouse            )
             database.add(db_product)
             database.flush()  # Get ID without committing
             created_items.append(db_product.id)
@@ -275,6 +291,11 @@ async def update_product(product_id: int, product_data: ProductCreate, database:
     setattr(db_product, 'reorderLevel', product_data.reorderLevel)
     setattr(db_product, 'sku', product_data.sku)
     setattr(db_product, 'unitPrice', product_data.unitPrice)
+    if product_data.supplier is not None:
+        related_supplier = database.query(Supplier).filter(Supplier.id == product_data.supplier).first()
+        if not related_supplier:
+            raise HTTPException(status_code=400, detail="Supplier not found")
+        setattr(db_product, 'supplier_id', product_data.supplier)
     if product_data.warehouse is not None:
         related_warehouse = database.query(Warehouse).filter(Warehouse.id == product_data.warehouse).first()
         if not related_warehouse:

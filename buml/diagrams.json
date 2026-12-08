@@ -28,7 +28,7 @@
           "id": "cd3e8d34-aa40-45b4-98e1-8c3603a08427",
           "title": "Class Diagram",
           "model": {
-            "id": "hplngfc6s2",
+            "id": "tcyclzf7q2",
             "version": "4.0.0",
             "title": "WarehouseStockApp",
             "type": "ClassDiagram",
@@ -230,6 +230,44 @@
                   "width": 220,
                   "height": 115
                 }
+              },
+              {
+                "id": "class_8i2okzxcv_mxf4tawm_l5y",
+                "width": 220,
+                "height": 140,
+                "type": "class",
+                "position": {
+                  "x": 506,
+                  "y": -305
+                },
+                "data": {
+                  "name": "Supplier",
+                  "attributes": [
+                    {
+                      "id": "attr_l6th2d6q6_mxf4tawm_ebu",
+                      "name": "name",
+                      "attributeType": "str",
+                      "visibility": "private"
+                    },
+                    {
+                      "id": "attr_wf3lfc2hd_mxf4tawm_5qz",
+                      "name": "email",
+                      "attributeType": "str",
+                      "visibility": "private"
+                    },
+                    {
+                      "id": "attr_etdjm8tj3_mxf4tawm_c7q",
+                      "name": "country",
+                      "attributeType": "str",
+                      "visibility": "private"
+                    }
+                  ],
+                  "methods": []
+                },
+                "measured": {
+                  "width": 220,
+                  "height": 140
+                }
               }
             ],
             "edges": [
@@ -332,11 +370,30 @@
                   "sourceNavigable": true,
                   "targetNavigable": true
                 }
+              },
+              {
+                "id": "rel_ldvwylx5h_mxf4tawm_s4j",
+                "source": "02198da4-eb1c-4592-bb67-3b3d655a0913",
+                "target": "class_8i2okzxcv_mxf4tawm_l5y",
+                "type": "ClassBidirectional",
+                "sourceHandle": "left",
+                "targetHandle": "right",
+                "data": {
+                  "name": "",
+                  "sourceMultiplicity": "0..*",
+                  "targetMultiplicity": "1",
+                  "sourceRole": "",
+                  "targetRole": "",
+                  "isManuallyLayouted": false,
+                  "points": [],
+                  "sourceNavigable": true,
+                  "targetNavigable": true
+                }
               }
             ],
             "assessments": {}
           },
-          "lastUpdate": "2026-12-08T19:55:04.193Z"
+          "lastUpdate": "2026-12-08T20:08:25.777Z"
         }
       ],
       "GUINoCodeDiagram": [
@@ -524,6 +581,29 @@
                                     {
                                       "type": "textnode",
                                       "content": "Staff"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/suppliers",
+                                    "data-navigate-to": "suppliers"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Suppliers"
                                     }
                                   ]
                                 }
@@ -1164,6 +1244,29 @@
                                       "content": "Staff"
                                     }
                                   ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/suppliers",
+                                    "data-navigate-to": "suppliers"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Suppliers"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -1492,6 +1595,29 @@
                                     {
                                       "type": "textnode",
                                       "content": "Staff"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/suppliers",
+                                    "data-navigate-to": "suppliers"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Suppliers"
                                     }
                                   ]
                                 }
@@ -1829,6 +1955,29 @@
                                       "content": "Staff"
                                     }
                                   ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/suppliers",
+                                    "data-navigate-to": "suppliers"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Suppliers"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -2164,6 +2313,29 @@
                                       "content": "Staff"
                                     }
                                   ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/suppliers",
+                                    "data-navigate-to": "suppliers"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Suppliers"
+                                    }
+                                  ]
                                 }
                               ]
                             }
@@ -2312,6 +2484,373 @@
                     }
                   }
                 ]
+              },
+              {
+                "name": "Suppliers",
+                "route_path": "/suppliers",
+                "frames": [
+                  {
+                    "component": {
+                      "type": "wrapper",
+                      "style": {
+                        "background-color": "#eef1f0",
+                        "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                        "color": "#1f2933",
+                        "min-height": "100vh"
+                      },
+                      "stylable": [
+                        "background",
+                        "background-color",
+                        "background-image",
+                        "background-repeat",
+                        "background-attachment",
+                        "background-position",
+                        "background-size"
+                      ],
+                      "components": [
+                        {
+                          "tagName": "nav",
+                          "attributes": {
+                            "class": "assistant-nav-header"
+                          },
+                          "style": {
+                            "background-color": "#ffffff",
+                            "padding": "0 32px",
+                            "height": "64px",
+                            "display": "flex",
+                            "justify-content": "space-between",
+                            "align-items": "center",
+                            "font-family": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif",
+                            "box-shadow": "0 1px 3px rgba(0,0,0,0.06)",
+                            "border-bottom": "1px solid #d3d9d6",
+                            "position": "sticky",
+                            "top": "0",
+                            "z-index": "50"
+                          },
+                          "components": [
+                            {
+                              "type": "text",
+                              "style": {
+                                "font-size": "1.25rem",
+                                "font-weight": "700",
+                                "color": "#1f2933",
+                                "letter-spacing": "-0.01em"
+                              },
+                              "components": [
+                                {
+                                  "type": "textnode",
+                                  "content": "StockBoard"
+                                }
+                              ],
+                              "editable": true
+                            },
+                            {
+                              "style": {
+                                "display": "flex",
+                                "gap": "4px",
+                                "align-items": "center"
+                              },
+                              "components": [
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/dashboard",
+                                    "data-navigate-to": "dashboard"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Dashboard"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/warehouses",
+                                    "data-navigate-to": "warehouses"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Warehouses"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/products",
+                                    "data-navigate-to": "products"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Products"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/stock-movements",
+                                    "data-navigate-to": "stock-movements"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Stock Movements"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/staff",
+                                    "data-navigate-to": "staff"
+                                  },
+                                  "style": {
+                                    "color": "#5f6c66",
+                                    "text-decoration": "none",
+                                    "font-weight": "500",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "transparent",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Staff"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "link",
+                                  "attributes": {
+                                    "href": "/suppliers",
+                                    "data-navigate-to": "suppliers"
+                                  },
+                                  "style": {
+                                    "color": "#0e5c43",
+                                    "text-decoration": "none",
+                                    "font-weight": "600",
+                                    "font-size": "0.9rem",
+                                    "padding": "8px 16px",
+                                    "border-radius": "4px",
+                                    "background-color": "rgba(14, 92, 67, 0.1)",
+                                    "transition": "all 0.2s"
+                                  },
+                                  "components": [
+                                    {
+                                      "type": "textnode",
+                                      "content": "Suppliers"
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "tagName": "main",
+                          "attributes": {
+                            "class": "assistant-main"
+                          },
+                          "style": {
+                            "max-width": "1200px",
+                            "margin": "0 auto",
+                            "padding": "24px 16px"
+                          },
+                          "components": [
+                            {
+                              "tagName": "section",
+                              "attributes": {
+                                "class": "ds-section"
+                              },
+                              "components": [
+                                {
+                                  "tagName": "h1",
+                                  "attributes": {
+                                    "class": "ds-heading"
+                                  },
+                                  "content": "Suppliers",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "p",
+                                  "content": "Manage supplier contact details and review the companies supplying your products.",
+                                  "type": "text",
+                                  "editable": true
+                                },
+                                {
+                                  "tagName": "div",
+                                  "attributes": {
+                                    "class": "ds-card"
+                                  },
+                                  "components": [
+                                    {
+                                      "tagName": "table",
+                                      "attributes": {
+                                        "class": "ds-table"
+                                      },
+                                      "components": [
+                                        {
+                                          "tagName": "thead",
+                                          "components": [
+                                            {
+                                              "tagName": "tr",
+                                              "components": [
+                                                {
+                                                  "tagName": "th",
+                                                  "content": "name"
+                                                },
+                                                {
+                                                  "tagName": "th",
+                                                  "content": "email"
+                                                },
+                                                {
+                                                  "tagName": "th",
+                                                  "content": "country"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        {
+                                          "tagName": "tbody",
+                                          "components": [
+                                            {
+                                              "tagName": "tr",
+                                              "components": [
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "Northstar Supply"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "orders@northstarsupply.example"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "Canada"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "tagName": "tr",
+                                              "components": [
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "Harbor Trade Co."
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "hello@harbortrade.example"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "United States"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "tagName": "tr",
+                                              "components": [
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "Alpine Goods"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "contact@alpinegoods.example"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "Switzerland"
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "tagName": "tr",
+                                              "components": [
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "Cedar Wholesale"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "sales@cedarwholesale.example"
+                                                },
+                                                {
+                                                  "tagName": "td",
+                                                  "content": "United Kingdom"
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ],
+                      "head": {
+                        "type": "head"
+                      },
+                      "docEl": {
+                        "tagName": "html"
+                      }
+                    }
+                  }
+                ],
+                "id": "page-suppliers"
               }
             ],
             "styles": [
@@ -3124,7 +3663,7 @@
             "symbols": [],
             "version": "0.21.13"
           },
-          "lastUpdate": "2026-12-08T19:55:58.789Z",
+          "lastUpdate": "2026-12-08T20:08:32.735Z",
           "references": {
             "ClassDiagram": "cd3e8d34-aa40-45b4-98e1-8c3603a08427"
           }
@@ -3222,25 +3761,88 @@
           "role": "assistant",
           "content": "Spec-Driven Agent generation finished successfully.",
           "at": "2026-12-08T20:02:06.577Z"
+        },
+        {
+          "role": "user",
+          "content": "Change the model: add a class Supplier (name, email, country). Each product has exactly one supplier; a supplier supplies many products. Add a Suppliers table screen.",
+          "at": "2026-12-08T20:08:11.793Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applied 2 changes:\n- Added the **Supplier** class with attributes: `name`, `email`, `country`.\n- Added relationship to **Product \u2192 Supplier**.",
+          "at": "2026-12-08T20:08:25.484Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Added a new page named **Suppliers**.",
+          "at": "2026-12-08T20:08:32.743Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 21011,
+            "outputTokens": 1251,
+            "cachedTokens": 5483,
+            "costUsd": 0.002233
+          }
+        },
+        {
+          "role": "user",
+          "content": "Update the generated app with these model changes.",
+          "at": "2026-12-08T20:09:32.524Z"
+        },
+        {
+          "role": "assistant",
+          "content": "I'll update your existing app to make that change. It uses the free model by default \u2014 [set up your own API key](wme:add-key) for higher quality.\n\nDo you want to continue?",
+          "at": "2026-12-08T20:09:36.811Z",
+          "model": "gpt-6-luna",
+          "llmUsage": {
+            "model": "gpt-6-luna",
+            "provider": "openai",
+            "inputTokens": 6053,
+            "outputTokens": 305,
+            "cachedTokens": 5483,
+            "costUsd": 0.000264
+          }
+        },
+        {
+          "role": "user",
+          "content": "continue with the generation",
+          "at": "2026-12-08T20:09:58.484Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Applying your requested changes to your application\u2026",
+          "at": "2026-12-08T20:09:58.650Z"
+        },
+        {
+          "role": "assistant",
+          "content": "\u2705 Updated **16** files of your application. **84%** of files were unchanged from the scaffold in this run. This measures file provenance, not correctness or requirements coverage. Top level: `README.md`, `web_app`. Use the **Download** button on the run card to save it.",
+          "at": "2026-12-08T20:20:56.537Z"
+        },
+        {
+          "role": "assistant",
+          "content": "Spec-Driven Agent finished updating your application.",
+          "at": "2026-12-08T20:20:56.562Z"
         }
       ],
-      "updatedAt": "2026-12-08T20:02:08.079Z"
+      "updatedAt": "2026-12-08T20:20:58.564Z"
     },
     "assistantUsage": {
       "6c75402b-7a4d-4560-96b6-41e1e5b4ca08": {
-        "turns": 2,
-        "inputTokens": 31037,
-        "outputTokens": 11272,
-        "cachedTokens": 5483,
-        "costUsd": 0.071076,
+        "turns": 4,
+        "inputTokens": 58101,
+        "outputTokens": 12828,
+        "cachedTokens": 16449,
+        "costUsd": 0.073573,
         "unpricedTurns": 0,
         "byModel": {
           "gpt-6-luna": {
-            "turns": 2,
-            "inputTokens": 11626,
-            "outputTokens": 538,
-            "cachedTokens": 5483,
-            "costUsd": 0.000938,
+            "turns": 4,
+            "inputTokens": 38690,
+            "outputTokens": 2094,
+            "cachedTokens": 16449,
+            "costUsd": 0.003435,
             "unpricedTurns": 0,
             "provider": "openai"
           },
@@ -3263,7 +3865,7 @@
             "provider": "openai"
           }
         },
-        "updatedAt": "2026-12-08T19:56:05.505Z"
+        "updatedAt": "2026-12-08T20:09:36.800Z"
       }
     },
     "attribution": {
@@ -3343,6 +3945,18 @@
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T20:03:15Z"
       },
+      "attr_etdjm8tj3_mxf4tawm_c7q": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:23:01Z"
+      },
+      "attr_l6th2d6q6_mxf4tawm_ebu": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:23:01Z"
+      },
+      "attr_wf3lfc2hd_mxf4tawm_5qz": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:23:01Z"
+      },
       "b636d473-a6a3-4fb4-8f06-559b3ccb6137": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T20:03:15Z"
@@ -3354,6 +3968,10 @@
       "c870d00f-48dc-46f8-8cdb-7afd6e62f34a": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "class_8i2okzxcv_mxf4tawm_l5y": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:23:01Z"
       },
       "d41a39f4-61f7-46ee-a285-62b93fef2ce5": {
         "addedBy": "ArmenSl",
@@ -3370,10 +3988,14 @@
       "f45a1a61-0325-4de8-98f6-10ee16eeb136": {
         "addedBy": "ArmenSl",
         "addedAt": "2026-12-08T20:03:15Z"
+      },
+      "rel_ldvwylx5h_mxf4tawm_s4j": {
+        "addedBy": "ArmenSl",
+        "addedAt": "2026-12-08T20:23:01Z"
       }
     }
   },
-  "exportedAt": "2026-12-08T20:03:11.449Z",
+  "exportedAt": "2026-12-08T20:22:57.151Z",
   "version": "2.0.0",
   "editorVersion": "9.0.0",
   "besserVersion": "9.0.0",

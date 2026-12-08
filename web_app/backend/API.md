@@ -18,9 +18,9 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 ## Product
 
 - Primary key `id` (int); path parameter `product_id` (int).
-- Record (what reads return): `id` int, `name` str, `quantityInStock` int, `reorderLevel` int, `sku` str, `unitPrice` float, `warehouse_id` int
-- `ProductCreate` (POST and PUT body; PUT replaces every field): `name` (str, required), `quantityInStock` (int, required), `reorderLevel` (int, required), `sku` (str, required), `unitPrice` (float, required), `stockMovements` (int[], optional, nullable), `managers` (int[], optional, nullable), `warehouse` (int, required)
-- `?detailed=true` adds: `warehouse` Warehouse | null, `managers` Staff[], `stockMovements` StockMovement[]
+- Record (what reads return): `id` int, `name` str, `quantityInStock` int, `reorderLevel` int, `sku` str, `unitPrice` float, `supplier_id` int, `warehouse_id` int
+- `ProductCreate` (POST and PUT body; PUT replaces every field): `name` (str, required), `quantityInStock` (int, required), `reorderLevel` (int, required), `sku` (str, required), `unitPrice` (float, required), `supplier` (int, required), `stockMovements` (int[], optional, nullable), `managers` (int[], optional, nullable), `warehouse` (int, required)
+- `?detailed=true` adds: `supplier` Supplier | null, `warehouse` Warehouse | null, `managers` Staff[], `stockMovements` StockMovement[]
 
 - `GET /product/`; query `detailed` bool = false -> `Product[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
 - `GET /product/count/` -> `{"count": int}`
@@ -79,6 +79,25 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 - `DELETE /stockmovement/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
 - `PUT /stockmovement/{stockmovement_id}/`; body `StockMovementCreate` -> `StockMovement` record
 - `DELETE /stockmovement/{stockmovement_id}/` -> `StockMovement` record
+
+## Supplier
+
+- Primary key `id` (int); path parameter `supplier_id` (int).
+- Record (what reads return): `id` int, `country` str, `email` str, `name` str
+- `SupplierCreate` (POST and PUT body; PUT replaces every field): `country` (str, required), `email` (str, required), `name` (str, required), `product` (int[], optional, nullable)
+- `?detailed=true` adds: `product` Product[]
+
+- `GET /supplier/`; query `detailed` bool = false -> `Supplier[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)
+- `GET /supplier/count/` -> `{"count": int}`
+- `GET /supplier/paginated/`; query `skip` int = 0, `limit` int = 100, `detailed` bool = false -> `{"total": int, "skip": int, "limit": int, "data": Supplier[]}`; with `detailed=true` and relations each item of `data` is shaped like GET by id
+- `GET /supplier/search/`; query `country` str (substring match), `email` str (substring match), `name` str (substring match) -> `Supplier[]` (a JSON array)
+- `GET /supplier/{supplier_id}/` -> `{"supplier": Supplier, "product_ids": int[]}` (the record is under `"supplier"`)
+- `POST /supplier/`; body `SupplierCreate` -> `{"supplier": Supplier, "product_ids": int[]}` (the record is under `"supplier"`)
+- `POST /supplier/bulk/`; body `SupplierCreate[]` (a JSON array) -> `{"created_count": int, "created_ids": int[], "message": str}`
+- `DELETE /supplier/bulk/`; body `int[]` (a JSON array of ids) -> `{"deleted_count": int, "not_found": int[], "message": str}`
+- `PUT /supplier/{supplier_id}/`; body `SupplierCreate` -> `{"supplier": Supplier, "product_ids": int[]}` (the record is under `"supplier"`)
+- `DELETE /supplier/{supplier_id}/` -> `Supplier` record
+- `GET /supplier/{supplier_id}/product/` -> `{"supplier_id": id, "product_count": int, "product": Product[]}`
 
 ## Warehouse
 

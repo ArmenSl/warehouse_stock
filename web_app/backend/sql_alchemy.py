@@ -86,6 +86,13 @@ class Warehouse(Base):
     name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
     city: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
 
+class Supplier(Base):
+    __tablename__ = "supplier"
+    id: Mapped_[int] = mapped_column(primary_key=True)
+    name: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    email: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+    country: Mapped_[str] = mapped_column(Text_().with_variant(String_(4000), "oracle"))
+
 class StockMovement(Base):
     __tablename__ = "stockmovement"
     id: Mapped_[int] = mapped_column(primary_key=True)
@@ -111,12 +118,16 @@ class Product(Base):
     unitPrice: Mapped_[float] = mapped_column(Float_)
     quantityInStock: Mapped_[int] = mapped_column(Integer_)
     reorderLevel: Mapped_[int] = mapped_column(Integer_)
+    supplier_id: Mapped_[int] = mapped_column(ForeignKey_("supplier.id"))
     warehouse_id: Mapped_[int] = mapped_column(ForeignKey_("warehouse.id"))
 
 
 #--- Relationships of the warehouse table
 Warehouse.managers: Mapped_[List_["Staff"]] = relationship("Staff", secondary=warehouses, back_populates="warehouses")
 Warehouse.products: Mapped_[List_["Product"]] = relationship("Product", back_populates="warehouse", foreign_keys=[Product.warehouse_id])
+
+#--- Relationships of the supplier table
+Supplier.product: Mapped_[List_["Product"]] = relationship("Product", back_populates="supplier", foreign_keys=[Product.supplier_id])
 
 #--- Relationships of the stockmovement table
 
@@ -132,6 +143,8 @@ Staff.warehouses: Mapped_[List_["Warehouse"]] = relationship("Warehouse", second
 #--- Relationships of the product table
 Product.managers: Mapped_[List_["Staff"]] = relationship("Staff", secondary=products, back_populates="products")
 Product.stockMovements: Mapped_[List_["StockMovement"]] = relationship("StockMovement", back_populates="product", foreign_keys=[StockMovement.product_id])
+
+Product.supplier: Mapped_["Supplier"] = relationship("Supplier", back_populates="product", uselist=False, foreign_keys=[Product.supplier_id])
 
 Product.warehouse: Mapped_["Warehouse"] = relationship("Warehouse", back_populates="products", uselist=False, foreign_keys=[Product.warehouse_id])
 

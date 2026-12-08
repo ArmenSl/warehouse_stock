@@ -16,6 +16,7 @@ export interface Product {
   reorderLevel: number;
   sku: string;
   unitPrice: number;
+  supplier_id: number;
   warehouse_id: number;
 }
 
@@ -26,6 +27,7 @@ export interface ProductCreate {
   reorderLevel: number;
   sku: string;
   unitPrice: number;
+  supplier: number;
   stockMovements?: number[] | null;
   managers?: number[] | null;
   warehouse: number;
@@ -33,6 +35,7 @@ export interface ProductCreate {
 
 /** Product with its related records (GET /product/?detailed=true). */
 export interface ProductDetailed extends Product {
+  supplier: Supplier | null;
   warehouse: Warehouse | null;
   managers: Staff[];
   stockMovements: StockMovement[];
@@ -110,6 +113,34 @@ export interface StockMovementDetailed extends StockMovement {
 /** Filters of GET /stockmovement/search/: text matches a substring, any other value exactly. */
 export interface StockMovementSearch {
   quantity?: number;
+}
+
+/** Supplier as every read returns it. */
+export interface Supplier {
+  id: number;
+  country: string;
+  email: string;
+  name: string;
+}
+
+/** The body that creates or updates Supplier (PUT replaces every field). */
+export interface SupplierCreate {
+  country: string;
+  email: string;
+  name: string;
+  product?: number[] | null;
+}
+
+/** Supplier with its related records (GET /supplier/?detailed=true). */
+export interface SupplierDetailed extends Supplier {
+  product: Product[];
+}
+
+/** Filters of GET /supplier/search/: text matches a substring, any other value exactly. */
+export interface SupplierSearch {
+  country?: string;
+  email?: string;
+  name?: string;
 }
 
 /** Warehouse as every read returns it. */

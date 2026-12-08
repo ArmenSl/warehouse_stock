@@ -27,6 +27,7 @@ Warehouse = Class(name="Warehouse")
 Product = Class(name="Product")
 StockMovement = Class(name="StockMovement")
 Staff = Class(name="Staff")
+Supplier = Class(name="Supplier")
 
 # Warehouse class attributes and methods
 Warehouse_name: Property = Property(name="name", type=StringType)
@@ -53,6 +54,12 @@ Staff_fullName: Property = Property(name="fullName", type=StringType)
 Staff_email: Property = Property(name="email", type=StringType)
 Staff_role: Property = Property(name="role", type=StringType)
 Staff.attributes={Staff_email, Staff_fullName, Staff_role, Staff_username}
+
+# Supplier class attributes and methods
+Supplier_name: Property = Property(name="name", type=StringType, visibility="private")
+Supplier_email: Property = Property(name="email", type=StringType, visibility="private")
+Supplier_country: Property = Property(name="country", type=StringType, visibility="private")
+Supplier.attributes={Supplier_country, Supplier_email, Supplier_name}
 
 # Relationships
 warehouse: BinaryAssociation = BinaryAssociation(
@@ -90,12 +97,19 @@ products: BinaryAssociation = BinaryAssociation(
         Property(name="products", type=Product, multiplicity=Multiplicity(0, 9999))
     }
 )
+Product_Supplier: BinaryAssociation = BinaryAssociation(
+    name="Product_Supplier",
+    ends={
+        Property(name="product", type=Product, multiplicity=Multiplicity(0, 9999)),
+        Property(name="supplier", type=Supplier, multiplicity=Multiplicity(1, 1))
+    }
+)
 
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Warehouse, Product, StockMovement, Staff, MovementDirection},
-    associations={warehouse, product, performedBy, warehouses, products},
+    types={Warehouse, Product, StockMovement, Staff, Supplier, MovementDirection},
+    associations={warehouse, product, performedBy, warehouses, products, Product_Supplier},
     generalizations=set(),
     metadata=None
 )
@@ -196,10 +210,20 @@ link_5 = Link(
     display_order=4,
     custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
 )
+link_6 = Link(
+    name="link_6",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+)
 component = ViewContainer(
     name="Component",
     description=" component",
-    view_elements={link, link_2, link_3, link_4, link_5},
+    view_elements={link, link_2, link_3, link_4, link_5, link_6},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -707,8 +731,8 @@ text_2 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
     display_order=0
 )
-link_6 = Link(
-    name="link_6",
+link_7 = Link(
+    name="link_7",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -717,8 +741,8 @@ link_6 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_7 = Link(
-    name="link_7",
+link_8 = Link(
+    name="link_8",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
@@ -727,8 +751,8 @@ link_7 = Link(
     display_order=1,
     custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
 )
-link_8 = Link(
-    name="link_8",
+link_9 = Link(
+    name="link_9",
     description="Link element",
     label="Products",
     url="/products",
@@ -737,8 +761,8 @@ link_8 = Link(
     display_order=2,
     custom_attributes={"href": "/products", "data-navigate-to": "products"}
 )
-link_9 = Link(
-    name="link_9",
+link_10 = Link(
+    name="link_10",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
@@ -747,8 +771,8 @@ link_9 = Link(
     display_order=3,
     custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
 )
-link_10 = Link(
-    name="link_10",
+link_11 = Link(
+    name="link_11",
     description="Link element",
     label="Staff",
     url="/staff",
@@ -757,10 +781,20 @@ link_10 = Link(
     display_order=4,
     custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
 )
+link_12 = Link(
+    name="link_12",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+)
 component_2 = ViewContainer(
     name="Component_2",
     description=" component",
-    view_elements={link_6, link_7, link_8, link_9, link_10},
+    view_elements={link_7, link_8, link_9, link_10, link_11, link_12},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -931,8 +965,8 @@ text_3 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
     display_order=0
 )
-link_11 = Link(
-    name="link_11",
+link_13 = Link(
+    name="link_13",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -941,8 +975,8 @@ link_11 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_12 = Link(
-    name="link_12",
+link_14 = Link(
+    name="link_14",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
@@ -951,8 +985,8 @@ link_12 = Link(
     display_order=1,
     custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
 )
-link_13 = Link(
-    name="link_13",
+link_15 = Link(
+    name="link_15",
     description="Link element",
     label="Products",
     url="/products",
@@ -961,8 +995,8 @@ link_13 = Link(
     display_order=2,
     custom_attributes={"href": "/products", "data-navigate-to": "products"}
 )
-link_14 = Link(
-    name="link_14",
+link_16 = Link(
+    name="link_16",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
@@ -971,8 +1005,8 @@ link_14 = Link(
     display_order=3,
     custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
 )
-link_15 = Link(
-    name="link_15",
+link_17 = Link(
+    name="link_17",
     description="Link element",
     label="Staff",
     url="/staff",
@@ -981,10 +1015,20 @@ link_15 = Link(
     display_order=4,
     custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
 )
+link_18 = Link(
+    name="link_18",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+)
 component_3 = ViewContainer(
     name="Component_3",
     description=" component",
-    view_elements={link_11, link_12, link_13, link_14, link_15},
+    view_elements={link_13, link_14, link_15, link_16, link_17, link_18},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -1166,8 +1210,8 @@ text_4 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
     display_order=0
 )
-link_16 = Link(
-    name="link_16",
+link_19 = Link(
+    name="link_19",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -1176,8 +1220,8 @@ link_16 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_17 = Link(
-    name="link_17",
+link_20 = Link(
+    name="link_20",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
@@ -1186,8 +1230,8 @@ link_17 = Link(
     display_order=1,
     custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
 )
-link_18 = Link(
-    name="link_18",
+link_21 = Link(
+    name="link_21",
     description="Link element",
     label="Products",
     url="/products",
@@ -1196,8 +1240,8 @@ link_18 = Link(
     display_order=2,
     custom_attributes={"href": "/products", "data-navigate-to": "products"}
 )
-link_19 = Link(
-    name="link_19",
+link_22 = Link(
+    name="link_22",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
@@ -1206,8 +1250,8 @@ link_19 = Link(
     display_order=3,
     custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
 )
-link_20 = Link(
-    name="link_20",
+link_23 = Link(
+    name="link_23",
     description="Link element",
     label="Staff",
     url="/staff",
@@ -1216,10 +1260,20 @@ link_20 = Link(
     display_order=4,
     custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
 )
+link_24 = Link(
+    name="link_24",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+)
 component_4 = ViewContainer(
     name="Component_4",
     description=" component",
-    view_elements={link_16, link_17, link_18, link_19, link_20},
+    view_elements={link_19, link_20, link_21, link_22, link_23, link_24},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -1399,8 +1453,8 @@ text_5 = Text(
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
     display_order=0
 )
-link_21 = Link(
-    name="link_21",
+link_25 = Link(
+    name="link_25",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
@@ -1409,8 +1463,8 @@ link_21 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
 )
-link_22 = Link(
-    name="link_22",
+link_26 = Link(
+    name="link_26",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
@@ -1419,8 +1473,8 @@ link_22 = Link(
     display_order=1,
     custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
 )
-link_23 = Link(
-    name="link_23",
+link_27 = Link(
+    name="link_27",
     description="Link element",
     label="Products",
     url="/products",
@@ -1429,8 +1483,8 @@ link_23 = Link(
     display_order=2,
     custom_attributes={"href": "/products", "data-navigate-to": "products"}
 )
-link_24 = Link(
-    name="link_24",
+link_28 = Link(
+    name="link_28",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
@@ -1439,8 +1493,8 @@ link_24 = Link(
     display_order=3,
     custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
 )
-link_25 = Link(
-    name="link_25",
+link_29 = Link(
+    name="link_29",
     description="Link element",
     label="Staff",
     url="/staff",
@@ -1449,10 +1503,20 @@ link_25 = Link(
     display_order=4,
     custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
 )
+link_30 = Link(
+    name="link_30",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+)
 component_5 = ViewContainer(
     name="Component_5",
     description=" component",
-    view_elements={link_21, link_22, link_23, link_24, link_25},
+    view_elements={link_25, link_26, link_27, link_28, link_29, link_30},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
     display_order=1
 )
@@ -1609,9 +1673,320 @@ main_5 = ViewContainer(
 )
 wrapper_5.view_elements = {nav_5, main_5}
 
+
+# Screen: wrapper_6
+wrapper_6 = Screen(name="wrapper_6", description="Suppliers", view_elements=set(), route_path="/suppliers", screen_size="Medium")
+wrapper_6_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+wrapper_6_styling_pos = Position()
+wrapper_6_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+wrapper_6_styling = Styling(size=wrapper_6_styling_size, position=wrapper_6_styling_pos, color=wrapper_6_styling_color)
+wrapper_6.styling = wrapper_6_styling
+wrapper_6.component_id = "page-suppliers"
+text_6 = Text(
+    name="text_6",
+    content="StockBoard",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
+    display_order=0
+)
+link_31 = Link(
+    name="link_31",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+)
+link_32 = Link(
+    name="link_32",
+    description="Link element",
+    label="Warehouses",
+    url="/warehouses",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
+)
+link_33 = Link(
+    name="link_33",
+    description="Link element",
+    label="Products",
+    url="/products",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/products", "data-navigate-to": "products"}
+)
+link_34 = Link(
+    name="link_34",
+    description="Link element",
+    label="Stock Movements",
+    url="/stock-movements",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
+)
+link_35 = Link(
+    name="link_35",
+    description="Link element",
+    label="Staff",
+    url="/staff",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
+)
+link_36 = Link(
+    name="link_36",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+)
+component_6 = ViewContainer(
+    name="Component_6",
+    description=" component",
+    view_elements={link_31, link_32, link_33, link_34, link_35, link_36},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    display_order=1
+)
+component_6_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+component_6.layout = component_6_layout
+nav_6 = ViewContainer(
+    name="nav_6",
+    description="nav container",
+    view_elements={text_6, component_6},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="container_nav_6",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"]
+)
+nav_6_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+nav_6.layout = nav_6_layout
+h1_6 = Text(
+    name="h1_6",
+    content="Suppliers",
+    description="Text element",
+    tag_name="h1",
+    display_order=0,
+    css_classes=["ds-heading"]
+)
+p_16 = Text(
+    name="p_16",
+    content="Manage supplier contact details and review the companies supplying your products.",
+    description="Text element",
+    tag_name="p",
+    display_order=1
+)
+th = Text(
+    name="th",
+    content="name",
+    description="Text element",
+    tag_name="th",
+    display_order=0
+)
+th_2 = Text(
+    name="th_2",
+    content="email",
+    description="Text element",
+    tag_name="th",
+    display_order=1
+)
+th_3 = Text(
+    name="th_3",
+    content="country",
+    description="Text element",
+    tag_name="th",
+    display_order=2
+)
+tr = ViewContainer(
+    name="tr",
+    description="tr container",
+    view_elements={th, th_2, th_3},
+    component_id="container_tr",
+    tag_name="tr",
+    display_order=0
+)
+thead = ViewContainer(
+    name="thead",
+    description="thead container",
+    view_elements={tr},
+    component_id="container_thead",
+    tag_name="thead",
+    display_order=0
+)
+td = Text(
+    name="td",
+    content="Northstar Supply",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_2 = Text(
+    name="td_2",
+    content="orders@northstarsupply.example",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_3 = Text(
+    name="td_3",
+    content="Canada",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+tr_2 = ViewContainer(
+    name="tr_2",
+    description="tr container",
+    view_elements={td, td_2, td_3},
+    component_id="container_tr_2",
+    tag_name="tr",
+    display_order=0
+)
+td_4 = Text(
+    name="td_4",
+    content="Harbor Trade Co.",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_5 = Text(
+    name="td_5",
+    content="hello@harbortrade.example",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_6 = Text(
+    name="td_6",
+    content="United States",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+tr_3 = ViewContainer(
+    name="tr_3",
+    description="tr container",
+    view_elements={td_4, td_5, td_6},
+    component_id="container_tr_3",
+    tag_name="tr",
+    display_order=1
+)
+td_7 = Text(
+    name="td_7",
+    content="Alpine Goods",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_8 = Text(
+    name="td_8",
+    content="contact@alpinegoods.example",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_9 = Text(
+    name="td_9",
+    content="Switzerland",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+tr_4 = ViewContainer(
+    name="tr_4",
+    description="tr container",
+    view_elements={td_7, td_8, td_9},
+    component_id="container_tr_4",
+    tag_name="tr",
+    display_order=2
+)
+td_10 = Text(
+    name="td_10",
+    content="Cedar Wholesale",
+    description="Text element",
+    tag_name="td",
+    display_order=0
+)
+td_11 = Text(
+    name="td_11",
+    content="sales@cedarwholesale.example",
+    description="Text element",
+    tag_name="td",
+    display_order=1
+)
+td_12 = Text(
+    name="td_12",
+    content="United Kingdom",
+    description="Text element",
+    tag_name="td",
+    display_order=2
+)
+tr_5 = ViewContainer(
+    name="tr_5",
+    description="tr container",
+    view_elements={td_10, td_11, td_12},
+    component_id="container_tr_5",
+    tag_name="tr",
+    display_order=3
+)
+tbody = ViewContainer(
+    name="tbody",
+    description="tbody container",
+    view_elements={tr_2, tr_3, tr_4, tr_5},
+    component_id="container_tbody",
+    tag_name="tbody",
+    display_order=1
+)
+table = ViewContainer(
+    name="table",
+    description="table component",
+    view_elements={thead, tbody},
+    tag_name="table",
+    display_order=0,
+    css_classes=["ds-table"]
+)
+div_30 = ViewContainer(
+    name="div_30",
+    description="div container",
+    view_elements={table},
+    component_id="container_div_30",
+    tag_name="div",
+    display_order=2,
+    css_classes=["ds-card"]
+)
+section_14 = ViewContainer(
+    name="section_14",
+    description="section container",
+    view_elements={h1_6, p_16, div_30},
+    component_id="container_section_14",
+    tag_name="section",
+    display_order=0,
+    css_classes=["ds-section"]
+)
+main_6 = ViewContainer(
+    name="main_6",
+    description="main container",
+    view_elements={section_14},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="container_main_6",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"]
+)
+wrapper_6.view_elements = {nav_6, main_6}
+
 gui_module = Module(
     name="GUI_Module",
-    screens={wrapper, wrapper_2, wrapper_3, wrapper_4, wrapper_5}
+    screens={wrapper, wrapper_2, wrapper_3, wrapper_4, wrapper_5, wrapper_6}
 )
 
 # GUI Model
