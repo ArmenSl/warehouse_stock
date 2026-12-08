@@ -250,6 +250,45 @@ const Products: React.FC = () => {
               ]
             }} dataBinding={{"entity": "Product", "endpoint": "/product/", "row_key_fields": ["id"]}} />
         </div>
+        <div id="container_div_low_stock" className="ds-card">
+          <TableBlock id="table-product-low-stock" className="table-component" title="At or below reorder level" options={{
+              "showHeader": true,
+              "stripedRows": false,
+              "showPagination": true,
+              "rowsPerPage": 5,
+              "emptyText": "No products are at or below their reorder level.",
+              "columns": [
+                {
+                  "label": "Sku",
+                  "column_type": "field",
+                  "field": "sku",
+                  "type": "str",
+                  "required": true
+                },
+                {
+                  "label": "Name",
+                  "column_type": "field",
+                  "field": "name",
+                  "type": "str",
+                  "required": true
+                },
+                {
+                  "label": "Quantity in stock",
+                  "column_type": "field",
+                  "field": "quantityInStock",
+                  "type": "int",
+                  "required": true
+                },
+                {
+                  "label": "Reorder level",
+                  "column_type": "field",
+                  "field": "reorderLevel",
+                  "type": "int",
+                  "required": true
+                }
+              ]
+            }} dataBinding={{"entity": "Product", "endpoint": "/product/low-stock", "row_key_fields": ["id"]}} />
+        </div>
         <div id="container_div_22" className="app-callout">
           <p id="p_9">{"When units on hand reach or fall below the reorder level, the product needs attention. Record receipts and dispatches in Stock Movements."}</p>
         </div>

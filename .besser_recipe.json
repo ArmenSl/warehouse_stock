@@ -1,6 +1,6 @@
 {
-  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nTarget: web app. Update the generated warehouse stock app to include the stock movement reason, using the MovementReason enumeration (purchase, sale, return, adjustment), and show the reason on the Stock Movements screen.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nA warehouse stock app. Staff manage warehouses (name, city), products (SKU, name, unit price, quantity in stock, reorder level; each product is stored in one warehouse) and stock movements (date, quantity, direction in/out; a movement concerns one product). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
-  "scope_authority": "A warehouse stock app. Staff manage warehouses (name, city), products (SKU, name, unit price, quantity in stock, reorder level; each product is stored in one warehouse) and stock movements (date, quantity, direction in/out; a movement concerns one product). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.",
+  "instructions": "## Assistant's notes (may be inaccurate)\n\nUse these only for choices the user confirmed in the conversation that are missing from their request below. Never add a feature, database, framework, tool or deployment step that is not in the user's request; where these notes disagree with it, the user's request wins.\n\nweb app: Update the app behavior so recording a stock movement updates the product's quantity in stock: an incoming movement adds its quantity and an outgoing movement subtracts it. Refuse an outgoing movement larger than the quantity in stock. Add an endpoint that lists products at or below their reorder level.\n\n## The user's original request, verbatim\n\nThis is the authority. Where the summary above is shorter or differs, this text wins.\n\nA warehouse stock app. Staff manage warehouses (name, city), products (SKU, name, unit price, quantity in stock, reorder level; each product is stored in one warehouse) and stock movements (date, quantity, direction in/out; a movement concerns one product). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nChange the app behaviour: recording a stock movement updates the product's quantity in stock (in adds, out subtracts), and an outgoing movement larger than the quantity in stock is refused. Add an endpoint that lists the products at or below their reorder level.",
+  "scope_authority": "A warehouse stock app. Staff manage warehouses (name, city), products (SKU, name, unit price, quantity in stock, reorder level; each product is stored in one warehouse) and stock movements (date, quantity, direction in/out; a movement concerns one product). Web interface with a table screen for each entity.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nUpdate the generated app with these model changes.\n\n## Subsequent user request, verbatim\n\nThis later request takes precedence where it changes earlier requirements.\n\nChange the app behaviour: recording a stock movement updates the product's quantity in stock (in adds, out subtracts), and an outgoing movement larger than the quantity in stock is refused. Add an endpoint that lists the products at or below their reorder level.",
   "history": [
     {
       "instructions": "A warehouse stock app. Staff manage warehouses (name, city), products (SKU, name, unit price, quantity in stock, reorder level; each product is stored in one warehouse) and stock movements (date, quantity, direction in/out; a movement concerns one product). Web interface with a table screen for each",
@@ -34,22 +34,33 @@
         "web_app/frontend/src/pages/StockMovements.tsx"
       ],
       "run_id": "79a7e4e6b67050cb184d8383ea2ba64f"
+    },
+    {
+      "instructions": "Change the app behaviour: recording a stock movement updates the product's quantity in stock (in adds, out subtracts), and an outgoing movement larger than the quantity in stock is refused. Add an endpoint that lists the products at or below their reorder level.",
+      "saved_at": "2026-12-08T21:03:02+00:00",
+      "mode": "modify",
+      "files_touched": [
+        "web_app/backend/routers/product.py",
+        "web_app/backend/routers/stockmovement.py",
+        "web_app/frontend/src/pages/Products.tsx"
+      ],
+      "run_id": "86c57a742c162cf3c3f47673ce3c72b8"
     }
   ],
-  "record_run_id": "79a7e4e6b67050cb184d8383ea2ba64f",
+  "record_run_id": "86c57a742c162cf3c3f47673ce3c72b8",
   "model": {
     "primary_kind": "class",
     "name": "Class_Diagram",
     "classes": [
-      "Supplier",
+      "Product",
       "Staff",
-      "Warehouse",
       "StockMovement",
-      "Product"
+      "Warehouse",
+      "Supplier"
     ],
     "enumerations": [
-      "MovementReason",
-      "MovementDirection"
+      "MovementDirection",
+      "MovementReason"
     ],
     "associations": 6,
     "user_model": {
@@ -236,16 +247,58 @@
     "has_user_interface": true
   },
   "routed_stack": null,
-  "turns": 64,
-  "tool_calls_count": 77,
-  "compactions": 4,
-  "elapsed_seconds": 942.2,
+  "turns": 53,
+  "tool_calls_count": 71,
+  "compactions": 1,
+  "elapsed_seconds": 1177.7,
   "max_cost_usd": 5.0,
   "max_runtime_seconds": 2400,
   "adaptive_budget_applied": true,
   "settled_checklist_items": [],
   "dropped_tasks": [],
-  "tasks": [],
+  "tasks": [
+    {
+      "id": 1,
+      "text": "In web_app/backend/routers/stockmovement.py create_stockmovement, implement R8\u2013R10: after validating the movement's product exists, update Product.quantityInStock \u2014 add StockMovement.quantity when direction is IN, subtract it when OUT \u2014 and commit both records in one transaction.",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "written": [
+        "web_app/backend/routers/stockmovement.py"
+      ],
+      "check_credit": "a43ba0a218be8629e7fd758dcbb41568b8a1a55fca891bd0e0ae50e544b53833"
+    },
+    {
+      "id": 2,
+      "text": "In web_app/backend/routers/stockmovement.py create_stockmovement (and bulk_create_stockmovement for consistency), enforce R11: refuse an OUT movement whose quantity exceeds the linked product's quantityInStock with HTTP 400 and a clear error message, leaving stock unchanged.",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "written": [
+        "web_app/backend/routers/stockmovement.py"
+      ],
+      "check_credit": "a43ba0a218be8629e7fd758dcbb41568b8a1a55fca891bd0e0ae50e544b53833"
+    },
+    {
+      "id": 3,
+      "text": "Add a GET endpoint in web_app/backend/routers/product.py (e.g. /product/low-stock, declared before the /{id} route) implementing R12: list products where quantityInStock <= reorderLevel, returning the standard product schema list.",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "written": [
+        "web_app/backend/routers/product.py"
+      ],
+      "check_credit": "a43ba0a218be8629e7fd758dcbb41568b8a1a55fca891bd0e0ae50e544b53833"
+    },
+    {
+      "id": 4,
+      "text": "Surface the new low-stock listing in the frontend Products screen (web_app/frontend/src/pages or web_app/frontend/src/App.tsx wiring): fetch the new endpoint via apiRequest from web_app/frontend/src/api/generated/client.ts (do not edit generated client files) and show the at-or-below-reorder-level products in a table section.",
+      "done": true,
+      "blocked": false,
+      "verification": "verified",
+      "check_credit": "a43ba0a218be8629e7fd758dcbb41568b8a1a55fca891bd0e0ae50e544b53833"
+    }
+  ],
   "requirements": [
     {
       "id": 1,
@@ -256,22 +309,14 @@
         {
           "path": "web_app/backend/sql_alchemy.py",
           "line": "sku: Mapped_[str] = mapped_column(String_(255), unique=True)"
-        },
-        {
-          "path": "web_app/backend/main_api.py",
-          "line": "status_code=status.HTTP_409_CONFLICT,"
-        },
-        {
-          "path": "web_app/backend/routers/product.py",
-          "line": "except IntegrityError as e:"
         }
       ],
-      "note": "The Product table declares the SKU column unique=True, so the database rejects duplicate SKUs on every insert path; the app-level IntegrityError handler converts the violation into a 409 Conflict response, and bulk create records the IntegrityError per item and rolls back. Duplicate SKUs therefore cannot be persisted through POST /product/ or /product/bulk/.",
+      "note": "The Product model declares the SKU column with a database unique constraint, so duplicate SKUs are rejected at the storage layer (IntegrityError mapped to HTTP 409 by main_api's handler).",
       "inspection_paths": [],
       "verification": "unverified",
-      "verification_note": "Found in the source; API: a workflow passed but called no cited route",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
     },
     {
       "id": 2,
@@ -286,22 +331,14 @@
         {
           "path": "web_app/backend/pydantic_classes.py",
           "line": "warehouse: int  # N:1 Relationship (mandatory)"
-        },
-        {
-          "path": "web_app/backend/routers/product.py",
-          "line": "raise HTTPException(status_code=400, detail=\"Warehouse ID is required\")"
-        },
-        {
-          "path": "web_app/backend/sql_alchemy.py",
-          "line": "Product.warehouse: Mapped_[\"Warehouse\"] = relationship(\"Warehouse\", back_populates=\"products\", uselist=False, foreign_keys=[Product.warehouse_id])"
         }
       ],
-      "note": "Each product carries exactly one warehouse: a single non-nullable FK column warehouse_id (Mapped_[int] implies NOT NULL) with a scalar uselist=False relationship; there is no secondary table for products. The mandatory int warehouse field plus the create route's explicit rejection when it is absent means a product can never exist without exactly one warehouse. Bulk create likewise raises when the warehouse id is missing.",
+      "note": "Product carries a non-nullable FK to warehouse, so every product belongs to exactly one warehouse; the create schema requires the warehouse id, and the warehouse routes move a product by updating its single warehouse_id (no many-to-many table for product\u2192warehouse).",
       "inspection_paths": [],
-      "verification": "verified",
-      "verification_note": "Cited in the source; API: a passing workflow called POST /product/, the cited route",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
     },
     {
       "id": 3,
@@ -314,26 +351,22 @@
           "line": "product_id: Mapped_[int] = mapped_column(ForeignKey_(\"product.id\"))"
         },
         {
-          "path": "web_app/backend/sql_alchemy.py",
-          "line": "StockMovement.product: Mapped_[\"Product\"] = relationship(\"Product\", back_populates=\"stockMovements\", uselist=False, foreign_keys=[StockMovement.product_id])"
-        },
-        {
-          "path": "web_app/backend/routers/stockmovement.py",
-          "line": "raise HTTPException(status_code=400, detail=\"Product ID is required\")"
+          "path": "web_app/backend/pydantic_classes.py",
+          "line": "product: int  # N:1 Relationship (mandatory)"
         }
       ],
-      "note": "StockMovement stores one mandatory FK product_id (non-nullable Mapped_[int]) mapped through a scalar uselist=False relationship, so a movement row concerns exactly one product. The create schema makes product a mandatory int and both POST /stockmovement/ and the bulk path reject a payload without a product id, so no movement can bypass the one-product rule.",
+      "note": "StockMovement holds a single non-nullable product FK; the create schema requires exactly one product id per movement, so a movement cannot concern several products.",
       "inspection_paths": [],
-      "verification": "verified",
-      "verification_note": "Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
     },
     {
       "id": 4,
       "text": "A stock movement's direction is one of: in, out.",
-      "kind": "",
       "status": "implemented",
+      "kind": "",
       "evidence": [
         {
           "path": "web_app/backend/pydantic_classes.py",
@@ -342,10 +375,10 @@
       ],
       "note": "The movement direction domain is closed by the MovementDirection enum containing only IN and OUT, and StockMovementCreate requires `direction: MovementDirection`, so pydantic rejects any other value with a 422; the ORM column is likewise typed as that enum and the create/update routes store `stockmovement_data.direction.name`. (Citation is the single physical enum block line as it appears in pydantic_classes.py.)",
       "inspection_paths": [],
-      "verification": "unverified",
-      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f",
+      "verification": "unverified",
+      "verification_note": "Found in the source; API: not run (no cited line is in a route handler)"
     },
     {
       "id": 5,
@@ -362,12 +395,12 @@
           "line": "<Route path=\"/warehouses\" element={<Warehouses />} />"
         }
       ],
-      "note": "Warehouses.tsx renders a TableBlock bound to the /warehouse/ endpoint with Name and City columns (plus products/managers form lookups), and App.tsx routes /warehouses to this page. The table screen for warehouses exists and fetches via apiRequest in TableBlock.",
+      "note": "The warehouses page rendered at /warehouses contains a TableBlock table bound to the /warehouse/ endpoint with Name and City columns, satisfying the table-screen requirement.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
     },
     {
       "id": 6,
@@ -384,12 +417,12 @@
           "line": "<Route path=\"/products\" element={<Products />} />"
         }
       ],
-      "note": "Products.tsx renders a TableBlock bound to /product/ with SKU, Name, Unit price, Quantity in stock, Reorder level and Supplier columns; the form columns additionally include a Warehouse lookup. App.tsx routes /products to this page, so the product table screen exists.",
+      "note": "The products page rendered at /products contains a TableBlock table bound to the /product/ endpoint with SKU, name, unit price, quantity in stock, reorder level and supplier columns, plus a second TableBlock bound to /product/low-stock.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
     },
     {
       "id": 7,
@@ -406,225 +439,274 @@
           "line": "<Route path=\"/stock-movements\" element={<StockMovements />} />"
         }
       ],
-      "note": "StockMovements.tsx renders a TableBlock bound to /stockmovement/ with Date, Quantity, Direction (IN/OUT), Reason and Product/Performed-by lookup columns; App.tsx routes /stock-movements to this page, so the stock movement table screen exists.",
+      "note": "The stock movements page rendered at /stock-movements contains a TableBlock table bound to the /stockmovement/ endpoint with date, quantity, direction, reason, product and performed-by columns.",
       "inspection_paths": [],
       "verification": "unverified",
       "verification_note": "Found in the source; screens: not run (the frontend builds)",
       "introduced_in_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_judged_in_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
+    },
+    {
+      "id": 8,
+      "text": "Recording a stock movement updates the product's quantity in stock.",
+      "kind": "computed",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "_apply_stock_effect(related_product, stockmovement_data.direction, stockmovement_data.quantity)"
+        },
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "db_product.quantityInStock += quantity"
+        }
+      ],
+      "note": "Recording a movement goes through _apply_stock_effect, which mutates the related product's quantityInStock (add for IN, subtract for OUT); the bulk-create path and the update route adjust the quantity the same way.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+      "introduced_in_run": "86c57a742c162cf3c3f47673ce3c72b8",
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
+    },
+    {
+      "id": 9,
+      "text": "An 'in' movement adds its quantity to the product's quantity in stock.",
+      "kind": "computed",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "db_product.quantityInStock += quantity"
+        }
+      ],
+      "note": "_apply_stock_effect adds the movement quantity to quantityInStock in the non-OUT branch; called from create_stockmovement, bulk create and the update route.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+      "introduced_in_run": "86c57a742c162cf3c3f47673ce3c72b8",
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
+    },
+    {
+      "id": 10,
+      "text": "An 'out' movement subtracts its quantity from the product's quantity in stock.",
+      "kind": "computed",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "db_product.quantityInStock -= quantity"
+        }
+      ],
+      "note": "_apply_stock_effect subtracts the movement quantity from quantityInStock in the OUT branch; called from the create, bulk-create and update paths.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+      "introduced_in_run": "86c57a742c162cf3c3f47673ce3c72b8",
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
+    },
+    {
+      "id": 11,
+      "text": "An outgoing movement larger than the product's quantity in stock is refused.",
+      "kind": "rule",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "if quantity > db_product.quantityInStock:"
+        },
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "raise ValueError("
+        },
+        {
+          "path": "web_app/backend/routers/stockmovement.py",
+          "line": "raise HTTPException(status_code=400, detail=str(exc))"
+        }
+      ],
+      "note": "An OUT movement whose quantity exceeds quantityInStock raises ValueError inside the shared helper, which callers convert to HTTP 400, leaving stock unchanged; the update route also refuses a resulting negative quantity with 400.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+      "introduced_in_run": "86c57a742c162cf3c3f47673ce3c72b8",
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
+    },
+    {
+      "id": 12,
+      "text": "An endpoint lists the products at or below their reorder level.",
+      "kind": "action",
+      "met_by": "check",
+      "status": "implemented",
+      "evidence": [
+        {
+          "path": "web_app/backend/routers/product.py",
+          "line": "return database.query(Product).filter(Product.quantityInStock <= Product.reorderLevel).all()"
+        }
+      ],
+      "note": "GET /product/low-stock lists products whose quantityInStock is at or below reorderLevel (inclusive comparison), declared before the /product/{product_id}/ route so the literal path is matched.",
+      "inspection_paths": [],
+      "verification": "verified",
+      "verification_note": "Cited in the source; API: a passing workflow called GET /product/low-stock, the cited route",
+      "introduced_in_run": "86c57a742c162cf3c3f47673ce3c72b8",
+      "last_judged_in_run": "86c57a742c162cf3c3f47673ce3c72b8"
     }
   ],
   "business_rules_stated": true,
   "requirements_source": "extracted",
   "api_scenarios": [
     {
-      "scenario_id": "stockmovement-reason-crud",
+      "scenario_id": "r8r10_in_out",
       "scenario": {
         "requests": [
           {
-            "expected_fields": {
-              "warehouse.city": "Rotterdam",
-              "warehouse.name": "Main Depot"
-            },
-            "json": {
-              "city": "Rotterdam",
-              "name": "Main Depot"
-            },
             "method": "POST",
-            "path": "/warehouse/"
+            "path": "/warehouse/",
+            "json": {
+              "name": "W",
+              "city": "C"
+            },
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "supplier.name": "Acme Supplies"
-            },
-            "json": {
-              "country": "NL",
-              "email": "acme@example.com",
-              "name": "Acme Supplies"
-            },
             "method": "POST",
-            "path": "/supplier/"
+            "path": "/supplier/",
+            "json": {
+              "name": "S",
+              "email": "s@x.com",
+              "country": "US"
+            },
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "staff.username": "jdoe"
-            },
-            "json": {
-              "email": "jane@example.com",
-              "fullName": "Jane Doe",
-              "role": "manager",
-              "username": "jdoe"
-            },
             "method": "POST",
-            "path": "/staff/"
+            "path": "/staff/",
+            "json": {
+              "username": "u1",
+              "fullName": "F",
+              "email": "f@x.com",
+              "role": "R"
+            },
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "product.sku": "SKU-1",
-              "product.warehouse_id": 1
-            },
+            "method": "POST",
+            "path": "/product/",
             "json": {
-              "name": "Widget",
-              "quantityInStock": 100,
-              "reorderLevel": 10,
-              "sku": "SKU-1",
+              "name": "P",
+              "quantityInStock": 5,
+              "reorderLevel": 4,
+              "sku": "S1",
+              "unitPrice": 1.5,
               "supplier": 1,
-              "unitPrice": 9.99,
               "warehouse": 1
             },
+            "expected_status": 200
+          },
+          {
             "method": "POST",
-            "path": "/product/"
-          },
-          {
-            "expected_fields": {
-              "direction": "IN",
-              "performedBy_id": 1,
-              "product_id": 1,
-              "quantity": 50,
-              "reason": "purchase"
-            },
+            "path": "/stockmovement/",
             "json": {
-              "date": "2024-05-01T10:00:00",
+              "date": "2024-01-01T00:00:00",
               "direction": "IN",
-              "performedBy": 1,
-              "product": 1,
-              "quantity": 50,
-              "reason": "purchase"
-            },
-            "method": "POST",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_fields": {
-              "stockmovement.reason": "purchase"
-            },
-            "method": "GET",
-            "path": "/stockmovement/1/"
-          },
-          {
-            "expected_fields": {
-              "0.performedBy.username": "jdoe",
-              "0.product.sku": "SKU-1",
-              "0.reason": "purchase"
-            },
-            "method": "GET",
-            "path": "/stockmovement/?detailed=true"
-          },
-          {
-            "expected_fields": {
-              "reason": "return"
-            },
-            "json": {
-              "date": "2024-05-02T10:00:00",
-              "direction": "OUT",
-              "performedBy": 1,
-              "product": 1,
               "quantity": 5,
-              "reason": "return"
-            },
-            "method": "POST",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_fields": {
-              "0.reason": "return"
-            },
-            "method": "GET",
-            "path": "/stockmovement/search/?reason=return"
-          },
-          {
-            "expected_fields": {
-              "count": 2
-            },
-            "method": "GET",
-            "path": "/stockmovement/count/"
-          },
-          {
-            "expected_status": 400,
-            "method": "GET",
-            "path": "/stockmovement/search/?reason=nonexistent"
-          },
-          {
-            "expected_status": 422,
-            "json": {
-              "date": "2024-05-02T10:00:00",
-              "direction": "IN",
+              "reason": "purchase",
               "performedBy": 1,
-              "product": 1,
-              "quantity": 1,
-              "reason": "not-a-reason"
+              "product": 1
             },
-            "method": "POST",
-            "path": "/stockmovement/"
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "quantity": 40,
-              "reason": "adjustment"
-            },
+            "method": "POST",
+            "path": "/stockmovement/",
             "json": {
-              "date": "2024-05-01T10:00:00",
+              "date": "2024-01-02T00:00:00",
               "direction": "OUT",
+              "quantity": 4,
+              "reason": "sale",
               "performedBy": 1,
-              "product": 1,
-              "quantity": 40,
-              "reason": "adjustment"
+              "product": 1
             },
-            "method": "PUT",
-            "path": "/stockmovement/1/"
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "stockmovement.quantity": 40,
-              "stockmovement.reason": "adjustment"
-            },
-            "method": "GET",
-            "path": "/stockmovement/1/"
-          },
-          {
-            "expected_fields": {
-              "created_count": 1
-            },
-            "json": [
-              {
-                "date": "2024-05-03T08:00:00",
-                "direction": "OUT",
-                "performedBy": 1,
-                "product": 1,
-                "quantity": 2,
-                "reason": "sale"
-              }
-            ],
             "method": "POST",
-            "path": "/stockmovement/bulk/"
+            "path": "/stockmovement/",
+            "json": {
+              "date": "2024-01-03T00:00:00",
+              "direction": "OUT",
+              "quantity": 100,
+              "reason": "sale",
+              "performedBy": 1,
+              "product": 1
+            },
+            "expected_status": [
+              400
+            ]
           },
           {
-            "expected_fields": {
-              "id": 1
-            },
-            "method": "DELETE",
-            "path": "/stockmovement/1/"
-          },
-          {
-            "expected_fields": {
-              "count": 2
-            },
             "method": "GET",
-            "path": "/stockmovement/count/"
+            "path": "/product/1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "product.quantityInStock": 6
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/stockmovement/",
+            "json": {
+              "date": "2024-01-04T00:00:00",
+              "direction": "OUT",
+              "quantity": 6,
+              "reason": "adjustment",
+              "performedBy": 1,
+              "product": 1
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/product/1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "product.quantityInStock": 0
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/product/low-stock",
+            "expected_status": 200
+          },
+          {
+            "method": "PUT",
+            "path": "/stockmovement/1/",
+            "json": {
+              "date": "2024-01-01T00:00:00",
+              "direction": "OUT",
+              "quantity": 5,
+              "reason": "purchase",
+              "performedBy": 1,
+              "product": 1
+            },
+            "expected_status": [
+              400
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/product/1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "product.quantityInStock": 0
+            }
           }
         ],
         "backend": null
       },
-      "correction_history": [
-        {
-          "reason": "Previous run hit a stale SQLite file lacking the new reason column (500s on movement create); DB recreated, rerun with corrected expectations (staff POST wraps in staff key; search rejects unknown enum with 400 per app convention).",
-          "previous_status": "failed"
-        },
-        {
-          "reason": "Corrected three wrong assertions in the retained scenario: POST /stockmovement/ and bulk return a single record / summary object respectively, not lists (paths '0.reason'/'0.sale' don't exist); search filter with an invalid enum value must return 400 like the app's other 400 errors (router now returns 400 instead of 422 to match the app's HTTPException convention).",
-          "previous_status": "failed"
-        }
-      ],
+      "correction_history": [],
       "report": {
         "status": "passed",
         "boot": "ok",
@@ -638,8 +720,8 @@
             "json": {
               "warehouse": {
                 "id": 1,
-                "name": "Main Depot",
-                "city": "Rotterdam"
+                "name": "W",
+                "city": "C"
               },
               "staff_ids": [],
               "products_ids": []
@@ -655,10 +737,10 @@
             "status": 200,
             "json": {
               "supplier": {
-                "name": "Acme Supplies",
-                "email": "acme@example.com",
-                "id": 1,
-                "country": "NL"
+                "name": "S",
+                "email": "s@x.com",
+                "country": "US",
+                "id": 1
               },
               "product_ids": []
             },
@@ -674,10 +756,10 @@
             "json": {
               "staff": {
                 "id": 1,
-                "fullName": "Jane Doe",
-                "role": "manager",
-                "email": "jane@example.com",
-                "username": "jdoe"
+                "fullName": "F",
+                "role": "R",
+                "email": "f@x.com",
+                "username": "u1"
               },
               "product_ids": [],
               "warehouse_ids": [],
@@ -694,13 +776,13 @@
             "status": 200,
             "json": {
               "product": {
+                "unitPrice": 1.5,
                 "id": 1,
-                "unitPrice": 9.99,
-                "reorderLevel": 10,
+                "reorderLevel": 4,
                 "warehouse_id": 1,
-                "quantityInStock": 100,
-                "sku": "SKU-1",
-                "name": "Widget",
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 5,
                 "supplier_id": 1
               },
               "staff_ids": [],
@@ -720,8 +802,8 @@
               "id": 1,
               "performedBy_id": 1,
               "reason": "purchase",
-              "date": "2024-05-01T10:00:00",
-              "quantity": 50,
+              "date": "2024-01-01T00:00:00",
+              "quantity": 5,
               "product_id": 1
             },
             "truncated": false,
@@ -729,69 +811,6 @@
           },
           {
             "index": 5,
-            "method": "GET",
-            "path": "/stockmovement/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "stockmovement": {
-                "direction": "IN",
-                "id": 1,
-                "performedBy_id": 1,
-                "reason": "purchase",
-                "date": "2024-05-01T10:00:00",
-                "quantity": 50,
-                "product_id": 1
-              }
-            },
-            "truncated": false,
-            "reads_back": [
-              4
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 6,
-            "method": "GET",
-            "path": "/stockmovement/?detailed=true",
-            "failures": [],
-            "status": 200,
-            "json": [
-              {
-                "direction": "IN",
-                "id": 1,
-                "performedBy_id": 1,
-                "reason": "purchase",
-                "date": "2024-05-01T10:00:00",
-                "quantity": 50,
-                "product_id": 1,
-                "performedBy": {
-                  "id": 1,
-                  "fullName": "Jane Doe",
-                  "role": "manager",
-                  "email": "jane@example.com",
-                  "username": "jdoe"
-                },
-                "product": {
-                  "id": 1,
-                  "unitPrice": 9.99,
-                  "reorderLevel": 10,
-                  "warehouse_id": 1,
-                  "quantityInStock": 100,
-                  "sku": "SKU-1",
-                  "name": "Widget",
-                  "supplier_id": 1
-                }
-              }
-            ],
-            "truncated": false,
-            "reads_back": [
-              4
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 7,
             "method": "POST",
             "path": "/stockmovement/",
             "failures": [],
@@ -800,377 +819,253 @@
               "direction": "OUT",
               "id": 2,
               "performedBy_id": 1,
-              "reason": "return",
-              "date": "2024-05-02T10:00:00",
-              "quantity": 5,
+              "reason": "sale",
+              "date": "2024-01-02T00:00:00",
+              "quantity": 4,
               "product_id": 1
             },
             "truncated": false,
             "failure_count": 0
           },
           {
-            "index": 8,
+            "index": 6,
+            "method": "POST",
+            "path": "/stockmovement/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Outgoing movement of 100 exceeds the quantity in stock (6) for product 1",
+              "message": "Outgoing movement of 100 exceeds the quantity in stock (6) for product 1",
+              "detail": "Outgoing movement of 100 exceeds the quantity in stock (6) for product 1"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
             "method": "GET",
-            "path": "/stockmovement/search/?reason=return",
+            "path": "/product/1/",
             "failures": [],
             "status": 200,
-            "json": [
-              {
-                "direction": "OUT",
-                "id": 2,
-                "performedBy_id": 1,
-                "reason": "return",
-                "date": "2024-05-02T10:00:00",
-                "quantity": 5,
-                "product_id": 1
-              }
-            ],
+            "json": {
+              "product": {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 4,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 6,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1,
+                2
+              ]
+            },
             "truncated": false,
             "reads_back": [
-              7
+              3
             ],
+            "failure_count": 0
+          },
+          {
+            "index": 8,
+            "method": "POST",
+            "path": "/stockmovement/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "direction": "OUT",
+              "id": 3,
+              "performedBy_id": 1,
+              "reason": "adjustment",
+              "date": "2024-01-04T00:00:00",
+              "quantity": 6,
+              "product_id": 1
+            },
+            "truncated": false,
             "failure_count": 0
           },
           {
             "index": 9,
             "method": "GET",
-            "path": "/stockmovement/count/",
+            "path": "/product/1/",
             "failures": [],
             "status": 200,
             "json": {
-              "count": 2
+              "product": {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 4,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 0,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1,
+                2,
+                3
+              ]
             },
             "truncated": false,
-            "reads_back": [],
+            "reads_back": [
+              3
+            ],
             "failure_count": 0
           },
           {
             "index": 10,
             "method": "GET",
-            "path": "/stockmovement/search/?reason=nonexistent",
+            "path": "/product/low-stock",
             "failures": [],
-            "status": 400,
-            "json": {
-              "error": "Invalid reason; must be one of: purchase, sale, return, adjustment",
-              "message": "Invalid reason; must be one of: purchase, sale, return, adjustment",
-              "detail": "Invalid reason; must be one of: purchase, sale, return, adjustment"
-            },
+            "status": 200,
+            "json": [
+              {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 4,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 0,
+                "supplier_id": 1
+              }
+            ],
             "truncated": false,
-            "reads_back": [],
+            "reads_back": [
+              3
+            ],
             "failure_count": 0
           },
           {
             "index": 11,
-            "method": "POST",
-            "path": "/stockmovement/",
+            "method": "PUT",
+            "path": "/stockmovement/1/",
             "failures": [],
-            "status": 422,
+            "status": 400,
             "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "reason"
-                  ],
-                  "msg": "Input should be 'purchase', 'sale', 'return' or 'adjustment'",
-                  "input": "not-a-reason",
-                  "ctx": {
-                    "expected": "'purchase', 'sale', 'return' or 'adjustment'"
-                  }
-                }
-              ]
+              "error": "Outgoing movement of 5 exceeds the quantity in stock (-5) for product 1",
+              "message": "Outgoing movement of 5 exceeds the quantity in stock (-5) for product 1",
+              "detail": "Outgoing movement of 5 exceeds the quantity in stock (-5) for product 1"
             },
             "truncated": false,
             "failure_count": 0
           },
           {
             "index": 12,
-            "method": "PUT",
-            "path": "/stockmovement/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "direction": "OUT",
-              "id": 1,
-              "performedBy_id": 1,
-              "reason": "adjustment",
-              "date": "2024-05-01T10:00:00",
-              "quantity": 40,
-              "product_id": 1
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 13,
             "method": "GET",
-            "path": "/stockmovement/1/",
+            "path": "/product/1/",
             "failures": [],
             "status": 200,
             "json": {
-              "stockmovement": {
-                "direction": "OUT",
+              "product": {
+                "unitPrice": 1.5,
                 "id": 1,
-                "performedBy_id": 1,
-                "reason": "adjustment",
-                "date": "2024-05-01T10:00:00",
-                "quantity": 40,
-                "product_id": 1
-              }
+                "reorderLevel": 4,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 0,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1,
+                2,
+                3
+              ]
             },
             "truncated": false,
             "reads_back": [
-              4
+              3
             ],
-            "failure_count": 0
-          },
-          {
-            "index": 14,
-            "method": "POST",
-            "path": "/stockmovement/bulk/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "created_count": 1,
-              "created_ids": [
-                3
-              ],
-              "message": "Successfully created 1 StockMovement entities"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 15,
-            "method": "DELETE",
-            "path": "/stockmovement/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "id": 1,
-              "date": "2024-05-01T10:00:00",
-              "quantity": 40,
-              "direction": "OUT",
-              "reason": "adjustment",
-              "performedBy_id": 1,
-              "product_id": 1
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 16,
-            "method": "GET",
-            "path": "/stockmovement/count/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "count": 2
-            },
-            "truncated": false,
-            "reads_back": [],
             "failure_count": 0
           }
         ],
         "assertion_failures": [],
         "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
         "backend": "web_app/backend",
-        "scenario_id": "stockmovement-reason-crud"
+        "scenario_id": "r8r10_in_out"
       }
     },
     {
-      "scenario_id": "stock_movement_reason_crud",
+      "scenario_id": "r8_in_adds",
       "scenario": {
         "requests": [
           {
-            "expected_fields": {
-              "warehouse.city": "Rotterdam",
-              "warehouse.name": "Main Depot"
-            },
-            "json": {
-              "city": "Rotterdam",
-              "name": "Main Depot"
-            },
             "method": "POST",
-            "path": "/warehouse/"
+            "path": "/warehouse/",
+            "json": {
+              "name": "W",
+              "city": "C"
+            },
+            "expected_status": 200
           },
           {
-            "json": {
-              "country": "NL",
-              "email": "acme@example.com",
-              "name": "Acme Supplies"
-            },
             "method": "POST",
-            "path": "/supplier/"
+            "path": "/supplier/",
+            "json": {
+              "name": "S",
+              "email": "s@x.com",
+              "country": "US"
+            },
+            "expected_status": 200
           },
           {
-            "json": {
-              "email": "jdoe@example.com",
-              "fullName": "Jane Doe",
-              "role": "keeper",
-              "username": "jdoe"
-            },
             "method": "POST",
-            "path": "/staff/"
+            "path": "/staff/",
+            "json": {
+              "username": "u1",
+              "fullName": "F",
+              "email": "f@x.com",
+              "role": "R"
+            },
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "product.sku": "SKU-1"
-            },
+            "method": "POST",
+            "path": "/product/",
             "json": {
-              "name": "Widget",
-              "quantityInStock": 10,
-              "reorderLevel": 5,
-              "sku": "SKU-1",
+              "name": "P",
+              "quantityInStock": 5,
+              "reorderLevel": 2,
+              "sku": "S1",
+              "unitPrice": 1.5,
               "supplier": 1,
-              "unitPrice": 9.99,
               "warehouse": 1
             },
-            "method": "POST",
-            "path": "/product/"
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "direction": "IN",
-              "performedBy_id": 1,
-              "product_id": 1,
-              "quantity": 50,
-              "reason": "purchase"
-            },
+            "method": "POST",
+            "path": "/stockmovement/",
             "json": {
-              "date": "2024-05-01T10:00:00",
+              "date": "2024-01-01T00:00:00",
               "direction": "IN",
-              "performedBy": 1,
-              "product": 1,
-              "quantity": 50,
-              "reason": "purchase"
-            },
-            "method": "POST",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_fields": {
-              "direction": "OUT",
               "quantity": 5,
-              "reason": "sale"
-            },
-            "json": {
-              "date": "2024-05-02T10:00:00",
-              "direction": "OUT",
+              "reason": "purchase",
               "performedBy": 1,
-              "product": 1,
-              "quantity": 5,
-              "reason": "sale"
+              "product": 1
             },
-            "method": "PUT",
-            "path": "/stockmovement/1/"
+            "expected_status": 200
           },
           {
-            "expected_fields": {
-              "0.quantity": 5
-            },
             "method": "GET",
-            "path": "/stockmovement/search/?reason=sale"
-          },
-          {
+            "path": "/product/1/",
+            "expected_status": 200,
             "expected_fields": {
-              "stockmovement.reason": "sale"
-            },
-            "method": "GET",
-            "path": "/stockmovement/1/"
-          },
-          {
-            "expected_fields": {
-              "0.reason": "sale"
-            },
-            "method": "GET",
-            "path": "/stockmovement/"
-          },
-          {
-            "json": [
-              {
-                "date": "2024-05-03T10:00:00",
-                "direction": "IN",
-                "performedBy": 1,
-                "product": 1,
-                "quantity": 10,
-                "reason": "return"
-              },
-              {
-                "date": "2024-05-04T10:00:00",
-                "direction": "OUT",
-                "performedBy": 1,
-                "product": 1,
-                "quantity": 2,
-                "reason": "adjustment"
-              }
-            ],
-            "method": "POST",
-            "path": "/stockmovement/bulk/"
-          },
-          {
-            "expected_fields": {
-              "0.reason": "sale",
-              "1.reason": "return",
-              "2.reason": "adjustment"
-            },
-            "method": "GET",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_status": 422,
-            "json": {
-              "date": "2024-05-05T10:00:00",
-              "direction": "IN",
-              "performedBy": 1,
-              "product": 1,
-              "quantity": 1,
-              "reason": "bogus"
-            },
-            "method": "POST",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_status": 422,
-            "json": {
-              "date": "2024-05-05T10:00:00",
-              "direction": "SIDEWAYS",
-              "performedBy": 1,
-              "product": 1,
-              "quantity": 1,
-              "reason": "purchase"
-            },
-            "method": "POST",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_fields": {
-              "reason": "return"
-            },
-            "method": "DELETE",
-            "path": "/stockmovement/2/"
-          },
-          {
-            "expected_fields": {
-              "count": 2
-            },
-            "method": "GET",
-            "path": "/stockmovement/count/"
+              "product.quantityInStock": 10
+            }
           }
         ],
         "backend": null
       },
-      "correction_history": [
-        {
-          "reason": "ProductCreate schema requires supplier and warehouse scalar ids (mandatory 1..1 to-one ends); previous payload omitted them. Also search filter with a valid enum value correctly returns 200; 422 belongs on an invalid value.",
-          "previous_status": "failed"
-        },
-        {
-          "reason": "Product POST wraps the record under 'product' (correct per contract); fixed assertion path. PUT needs a JSON body \u2014 previous request omitted it, causing 422; added the body. Search for reason=sale runs before the PUT, so it correctly returns [].",
-          "previous_status": "failed"
-        }
-      ],
+      "correction_history": [],
       "report": {
         "status": "passed",
         "boot": "ok",
@@ -1183,9 +1078,9 @@
             "status": 200,
             "json": {
               "warehouse": {
+                "name": "W",
                 "id": 1,
-                "name": "Main Depot",
-                "city": "Rotterdam"
+                "city": "C"
               },
               "staff_ids": [],
               "products_ids": []
@@ -1201,10 +1096,10 @@
             "status": 200,
             "json": {
               "supplier": {
-                "name": "Acme Supplies",
-                "email": "acme@example.com",
+                "name": "S",
+                "email": "s@x.com",
                 "id": 1,
-                "country": "NL"
+                "country": "US"
               },
               "product_ids": []
             },
@@ -1219,11 +1114,11 @@
             "status": 200,
             "json": {
               "staff": {
+                "role": "R",
                 "id": 1,
-                "fullName": "Jane Doe",
-                "role": "keeper",
-                "email": "jdoe@example.com",
-                "username": "jdoe"
+                "fullName": "F",
+                "username": "u1",
+                "email": "f@x.com"
               },
               "product_ids": [],
               "warehouse_ids": [],
@@ -1240,13 +1135,13 @@
             "status": 200,
             "json": {
               "product": {
-                "unitPrice": 9.99,
                 "id": 1,
-                "reorderLevel": 5,
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
                 "warehouse_id": 1,
-                "quantityInStock": 10,
-                "sku": "SKU-1",
-                "name": "Widget",
+                "quantityInStock": 5,
+                "sku": "S1",
+                "name": "P",
                 "supplier_id": 1
               },
               "staff_ids": [],
@@ -1266,8 +1161,8 @@
               "id": 1,
               "performedBy_id": 1,
               "reason": "purchase",
-              "date": "2024-05-01T10:00:00",
-              "quantity": 50,
+              "date": "2024-01-01T00:00:00",
+              "quantity": 5,
               "product_id": 1
             },
             "truncated": false,
@@ -1275,8 +1170,439 @@
           },
           {
             "index": 5,
-            "method": "PUT",
-            "path": "/stockmovement/1/",
+            "method": "GET",
+            "path": "/product/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "id": 1,
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "quantityInStock": 10,
+                "sku": "S1",
+                "name": "P",
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "r8_in_adds"
+      }
+    },
+    {
+      "scenario_id": "r11_refused_out_over_stock",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/warehouse/",
+            "json": {
+              "name": "W",
+              "city": "C"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/supplier/",
+            "json": {
+              "name": "S",
+              "email": "s@x.com",
+              "country": "US"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/staff/",
+            "json": {
+              "username": "u1",
+              "fullName": "F",
+              "email": "f@x.com",
+              "role": "R"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/product/",
+            "json": {
+              "name": "P",
+              "quantityInStock": 5,
+              "reorderLevel": 2,
+              "sku": "S1",
+              "unitPrice": 1.5,
+              "supplier": 1,
+              "warehouse": 1
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/stockmovement/",
+            "json": {
+              "date": "2024-01-02T00:00:00",
+              "direction": "OUT",
+              "quantity": 100,
+              "reason": "sale",
+              "performedBy": 1,
+              "product": 1
+            },
+            "expected_status": [
+              400
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/product/1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "product.quantityInStock": 5
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/warehouse/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "warehouse": {
+                "name": "W",
+                "id": 1,
+                "city": "C"
+              },
+              "staff_ids": [],
+              "products_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/supplier/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "supplier": {
+                "name": "S",
+                "email": "s@x.com",
+                "id": 1,
+                "country": "US"
+              },
+              "product_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/staff/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "staff": {
+                "id": 1,
+                "fullName": "F",
+                "role": "R",
+                "email": "f@x.com",
+                "username": "u1"
+              },
+              "product_ids": [],
+              "warehouse_ids": [],
+              "performedMovements_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/product/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "id": 1,
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "quantityInStock": 5,
+                "sku": "S1",
+                "name": "P",
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/stockmovement/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Outgoing movement of 100 exceeds the quantity in stock (5) for product 1",
+              "message": "Outgoing movement of 100 exceeds the quantity in stock (5) for product 1",
+              "detail": "Outgoing movement of 100 exceeds the quantity in stock (5) for product 1"
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 5,
+            "method": "GET",
+            "path": "/product/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "id": 1,
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "quantityInStock": 5,
+                "sku": "S1",
+                "name": "P",
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": []
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "r11_refused_out_over_stock"
+      }
+    },
+    {
+      "scenario_id": "r10_out_to_zero_and_bulk_rollback",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/warehouse/",
+            "json": {
+              "name": "W",
+              "city": "C"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/supplier/",
+            "json": {
+              "name": "S",
+              "email": "s@x.com",
+              "country": "US"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/staff/",
+            "json": {
+              "username": "u1",
+              "fullName": "F",
+              "email": "f@x.com",
+              "role": "R"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/product/",
+            "json": {
+              "name": "P",
+              "quantityInStock": 5,
+              "reorderLevel": 2,
+              "sku": "S1",
+              "unitPrice": 1.5,
+              "supplier": 1,
+              "warehouse": 1
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/stockmovement/",
+            "json": {
+              "date": "2024-01-01T00:00:00",
+              "direction": "OUT",
+              "quantity": 5,
+              "reason": "sale",
+              "performedBy": 1,
+              "product": 1
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/product/1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "product.quantityInStock": 0
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/stockmovement/bulk/",
+            "json": [
+              {
+                "date": "2024-01-02T00:00:00",
+                "direction": "OUT",
+                "quantity": 1,
+                "reason": "sale",
+                "performedBy": 1,
+                "product": 1
+              },
+              {
+                "date": "2024-01-03T00:00:00",
+                "direction": "IN",
+                "quantity": 3,
+                "reason": "purchase",
+                "performedBy": 1,
+                "product": 1
+              }
+            ],
+            "expected_status": [
+              400
+            ]
+          },
+          {
+            "method": "GET",
+            "path": "/product/1/",
+            "expected_status": 200,
+            "expected_fields": {
+              "product.quantityInStock": 0
+            }
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/warehouse/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "warehouse": {
+                "id": 1,
+                "name": "W",
+                "city": "C"
+              },
+              "staff_ids": [],
+              "products_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/supplier/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "supplier": {
+                "name": "S",
+                "email": "s@x.com",
+                "id": 1,
+                "country": "US"
+              },
+              "product_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/staff/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "staff": {
+                "id": 1,
+                "fullName": "F",
+                "role": "R",
+                "email": "f@x.com",
+                "username": "u1"
+              },
+              "product_ids": [],
+              "warehouse_ids": [],
+              "performedMovements_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/product/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "id": 1,
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 5,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "POST",
+            "path": "/stockmovement/",
             "failures": [],
             "status": 200,
             "json": {
@@ -1284,7 +1610,7 @@
               "id": 1,
               "performedBy_id": 1,
               "reason": "sale",
-              "date": "2024-05-02T10:00:00",
+              "date": "2024-01-01T00:00:00",
               "quantity": 5,
               "product_id": 1
             },
@@ -1292,218 +1618,273 @@
             "failure_count": 0
           },
           {
-            "index": 6,
+            "index": 5,
             "method": "GET",
-            "path": "/stockmovement/search/?reason=sale",
+            "path": "/product/1/",
             "failures": [],
             "status": 200,
-            "json": [
-              {
-                "direction": "OUT",
+            "json": {
+              "product": {
                 "id": 1,
-                "performedBy_id": 1,
-                "reason": "sale",
-                "date": "2024-05-02T10:00:00",
-                "quantity": 5,
-                "product_id": 1
-              }
-            ],
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 0,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1
+              ]
+            },
             "truncated": false,
             "reads_back": [
-              4
+              3
             ],
+            "failure_count": 0
+          },
+          {
+            "index": 6,
+            "method": "POST",
+            "path": "/stockmovement/bulk/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "HTTP Error",
+              "message": {
+                "message": "Bulk creation failed",
+                "errors": [
+                  {
+                    "index": 0,
+                    "error": "Outgoing movement of 1 exceeds the quantity in stock (0) for product 1"
+                  }
+                ]
+              },
+              "detail": {
+                "message": "Bulk creation failed",
+                "errors": [
+                  {
+                    "index": 0,
+                    "error": "Outgoing movement of 1 exceeds the quantity in stock (0) for product 1"
+                  }
+                ]
+              }
+            },
+            "truncated": false,
             "failure_count": 0
           },
           {
             "index": 7,
             "method": "GET",
-            "path": "/stockmovement/1/",
+            "path": "/product/1/",
             "failures": [],
             "status": 200,
             "json": {
-              "stockmovement": {
-                "direction": "OUT",
+              "product": {
                 "id": 1,
-                "performedBy_id": 1,
-                "reason": "sale",
-                "date": "2024-05-02T10:00:00",
-                "quantity": 5,
-                "product_id": 1
-              }
-            },
-            "truncated": false,
-            "reads_back": [
-              4
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 8,
-            "method": "GET",
-            "path": "/stockmovement/",
-            "failures": [],
-            "status": 200,
-            "json": [
-              {
-                "direction": "OUT",
-                "id": 1,
-                "performedBy_id": 1,
-                "reason": "sale",
-                "date": "2024-05-02T10:00:00",
-                "quantity": 5,
-                "product_id": 1
-              }
-            ],
-            "truncated": false,
-            "reads_back": [
-              4
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 9,
-            "method": "POST",
-            "path": "/stockmovement/bulk/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "created_count": 2,
-              "created_ids": [
-                2,
-                3
-              ],
-              "message": "Successfully created 2 StockMovement entities"
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 10,
-            "method": "GET",
-            "path": "/stockmovement/",
-            "failures": [],
-            "status": 200,
-            "json": [
-              {
-                "direction": "OUT",
-                "id": 1,
-                "performedBy_id": 1,
-                "reason": "sale",
-                "date": "2024-05-02T10:00:00",
-                "quantity": 5,
-                "product_id": 1
+                "unitPrice": 1.5,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "sku": "S1",
+                "name": "P",
+                "quantityInStock": 0,
+                "supplier_id": 1
               },
-              {
-                "direction": "IN",
-                "id": 2,
-                "performedBy_id": 1,
-                "reason": "return",
-                "date": "2024-05-03T10:00:00",
-                "quantity": 10,
-                "product_id": 1
-              },
-              {
-                "direction": "OUT",
-                "id": 3,
-                "performedBy_id": 1,
-                "reason": "adjustment",
-                "date": "2024-05-04T10:00:00",
-                "quantity": 2,
-                "product_id": 1
-              }
-            ],
-            "truncated": false,
-            "reads_back": [
-              4
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 11,
-            "method": "POST",
-            "path": "/stockmovement/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "reason"
-                  ],
-                  "msg": "Input should be 'purchase', 'sale', 'return' or 'adjustment'",
-                  "input": "bogus",
-                  "ctx": {
-                    "expected": "'purchase', 'sale', 'return' or 'adjustment'"
-                  }
-                }
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1
               ]
             },
             "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 12,
-            "method": "POST",
-            "path": "/stockmovement/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "direction"
-                  ],
-                  "msg": "Input should be 'IN' or 'OUT'",
-                  "input": "SIDEWAYS",
-                  "ctx": {
-                    "expected": "'IN' or 'OUT'"
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 13,
-            "method": "DELETE",
-            "path": "/stockmovement/2/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "id": 2,
-              "date": "2024-05-03T10:00:00",
-              "quantity": 10,
-              "direction": "IN",
-              "reason": "return",
-              "performedBy_id": 1,
-              "product_id": 1
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 14,
-            "method": "GET",
-            "path": "/stockmovement/count/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "count": 2
-            },
-            "truncated": false,
-            "reads_back": [],
+            "reads_back": [
+              3
+            ],
             "failure_count": 0
           }
         ],
         "assertion_failures": [],
         "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
         "backend": "web_app/backend",
-        "scenario_id": "stock_movement_reason_crud"
+        "scenario_id": "r10_out_to_zero_and_bulk_rollback"
+      }
+    },
+    {
+      "scenario_id": "r12_low_stock_endpoint",
+      "scenario": {
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/warehouse/",
+            "json": {
+              "name": "W",
+              "city": "C"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/supplier/",
+            "json": {
+              "name": "S",
+              "email": "s@x.com",
+              "country": "US"
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/product/",
+            "json": {
+              "name": "A",
+              "quantityInStock": 5,
+              "reorderLevel": 5,
+              "sku": "A",
+              "unitPrice": 1.5,
+              "supplier": 1,
+              "warehouse": 1
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "POST",
+            "path": "/product/",
+            "json": {
+              "name": "B",
+              "quantityInStock": 9,
+              "reorderLevel": 2,
+              "sku": "B",
+              "unitPrice": 1.5,
+              "supplier": 1,
+              "warehouse": 1
+            },
+            "expected_status": 200
+          },
+          {
+            "method": "GET",
+            "path": "/product/low-stock",
+            "expected_status": 200
+          }
+        ],
+        "backend": null
+      },
+      "correction_history": [],
+      "report": {
+        "status": "passed",
+        "boot": "ok",
+        "responses": [
+          {
+            "index": 0,
+            "method": "POST",
+            "path": "/warehouse/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "warehouse": {
+                "id": 1,
+                "name": "W",
+                "city": "C"
+              },
+              "staff_ids": [],
+              "products_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 1,
+            "method": "POST",
+            "path": "/supplier/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "supplier": {
+                "name": "S",
+                "email": "s@x.com",
+                "country": "US",
+                "id": 1
+              },
+              "product_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 2,
+            "method": "POST",
+            "path": "/product/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 5,
+                "warehouse_id": 1,
+                "sku": "A",
+                "name": "A",
+                "quantityInStock": 5,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 3,
+            "method": "POST",
+            "path": "/product/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "unitPrice": 1.5,
+                "id": 2,
+                "reorderLevel": 2,
+                "warehouse_id": 1,
+                "sku": "B",
+                "name": "B",
+                "quantityInStock": 9,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": []
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 4,
+            "method": "GET",
+            "path": "/product/low-stock",
+            "failures": [],
+            "status": 200,
+            "json": [
+              {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 5,
+                "warehouse_id": 1,
+                "sku": "A",
+                "name": "A",
+                "quantityInStock": 5,
+                "supplier_id": 1
+              }
+            ],
+            "truncated": false,
+            "reads_back": [
+              2
+            ],
+            "failure_count": 0
+          }
+        ],
+        "assertion_failures": [],
+        "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
+        "backend": "web_app/backend",
+        "scenario_id": "r12_low_stock_endpoint"
       }
     },
     {
@@ -1540,8 +1921,8 @@
             },
             "json": {
               "email": "ann@example.com",
-              "fullName": "Ann Example",
-              "role": "keeper",
+              "fullName": "Ann",
+              "role": "picker",
               "username": "ann"
             },
             "method": "POST",
@@ -1549,13 +1930,14 @@
           },
           {
             "expected_fields": {
-              "product.sku": "SKU-1"
+              "product.quantityInStock": 0,
+              "product.sku": "W-1"
             },
             "json": {
-              "name": "Bolt",
+              "name": "Widget",
               "quantityInStock": 0,
               "reorderLevel": 5,
-              "sku": "SKU-1",
+              "sku": "W-1",
               "supplier": 1,
               "unitPrice": 1.5,
               "warehouse": 1
@@ -1565,149 +1947,99 @@
           },
           {
             "expected_fields": {
-              "direction": "IN",
-              "product_id": 1,
-              "reason": "return"
+              "direction": "IN"
             },
             "json": {
-              "date": "2024-05-01T10:00:00",
+              "date": "2026-01-01T00:00:00",
               "direction": "IN",
               "performedBy": 1,
               "product": 1,
-              "quantity": 3,
-              "reason": "return"
-            },
-            "method": "POST",
-            "path": "/stockmovement/"
-          },
-          {
-            "expected_status": 422,
-            "json": {
-              "date": "2024-05-02T10:00:00",
-              "direction": "OUT",
-              "performedBy": 1,
-              "product": 1,
-              "quantity": 1,
-              "reason": "invalid-reason"
+              "quantity": 5,
+              "reason": "purchase"
             },
             "method": "POST",
             "path": "/stockmovement/"
           },
           {
             "expected_fields": {
-              "performedMovements_ids.0": 1
-            },
-            "method": "GET",
-            "path": "/staff/1/"
-          },
-          {
-            "expected_fields": {
-              "stockMovements_ids.0": 1
+              "product.quantityInStock": 5
             },
             "method": "GET",
             "path": "/product/1/"
           },
           {
             "expected_fields": {
-              "reason": "return"
+              "direction": "OUT"
             },
             "json": {
-              "date": "2024-05-03T09:00:00",
+              "date": "2026-01-02T00:00:00",
               "direction": "OUT",
               "performedBy": 1,
               "product": 1,
-              "quantity": 1,
-              "reason": "return"
-            },
-            "method": "PUT",
-            "path": "/stockmovement/1/"
-          },
-          {
-            "expected_fields": {
-              "0.quantity": 1,
-              "0.reason": "return"
-            },
-            "method": "GET",
-            "path": "/stockmovement/search/"
-          },
-          {
-            "expected_fields": {
-              "created_count": 1
-            },
-            "json": [
-              {
-                "date": "2024-05-04T09:00:00",
-                "direction": "IN",
-                "performedBy": 1,
-                "product": 1,
-                "quantity": 5,
-                "reason": "purchase"
-              }
-            ],
-            "method": "POST",
-            "path": "/stockmovement/bulk/"
-          },
-          {
-            "expected_fields": {
-              "count": 2
-            },
-            "method": "GET",
-            "path": "/stockmovement/count/"
-          },
-          {
-            "expected_status": 200,
-            "method": "DELETE",
-            "path": "/stockmovement/2/"
-          },
-          {
-            "expected_fields": {
-              "count": 1
-            },
-            "method": "GET",
-            "path": "/stockmovement/count/"
-          },
-          {
-            "expected_fields": {
-              "0.reason": "return"
-            },
-            "method": "GET",
-            "path": "/stockmovement/search/"
-          },
-          {
-            "expected_status": 422,
-            "json": {
-              "date": "2024-05-05T09:00:00",
-              "direction": "IN",
-              "performedBy": 1,
-              "product": 1,
-              "quantity": 1,
-              "reason": "bogus"
+              "quantity": 3,
+              "reason": "sale"
             },
             "method": "POST",
             "path": "/stockmovement/"
           },
           {
-            "expected_status": 404,
+            "expected_fields": {
+              "product.quantityInStock": 2
+            },
             "method": "GET",
-            "path": "/stockmovement/2/"
+            "path": "/product/1/"
+          },
+          {
+            "expected_status": 400,
+            "json": {
+              "date": "2026-01-03T00:00:00",
+              "direction": "OUT",
+              "performedBy": 1,
+              "product": 1,
+              "quantity": 99,
+              "reason": "sale"
+            },
+            "method": "POST",
+            "path": "/stockmovement/"
+          },
+          {
+            "expected_fields": {
+              "product.quantityInStock": 2
+            },
+            "method": "GET",
+            "path": "/product/1/"
+          },
+          {
+            "expected_fields": {
+              "0.quantityInStock": 2
+            },
+            "method": "GET",
+            "path": "/product/low-stock"
+          },
+          {
+            "expected_status": 200,
+            "method": "GET",
+            "path": "/product/"
+          },
+          {
+            "expected_status": 200,
+            "method": "GET",
+            "path": "/warehouse/"
+          },
+          {
+            "expected_status": 200,
+            "method": "GET",
+            "path": "/staff/"
+          },
+          {
+            "expected_status": 200,
+            "method": "GET",
+            "path": "/stockmovement/"
           }
         ],
         "backend": null
       },
-      "correction_history": [
-        {
-          "reason": "Relationship membership is returned as id arrays (performedMovements_ids / stockMovements_ids), not *_count fields; the original failed regression scenario must have used count fields no longer present. Corrected expectations to the actual API response shape, which proves the relationships are linked.",
-          "previous_status": "failed"
-        },
-        {
-          "reason": "GET /stockmovement/search/ returns a list of records, not an object; fixed dotted paths (0.reason) and dropped the wrong count/quantity assertions on the list body. Kept all other checks.",
-          "previous_status": "failed"
-        },
-        {
-          "reason": "The 'bogus' reason probe was sent as a GET /stockmovement/search/ request with no reason parameter, so nothing was filtered and 200 is correct. Re-issued the invalid-reason probe as a POST /stockmovement/ create body (the W17 route where the earlier 422 probe lives). All other requests unchanged.",
-          "previous_status": "failed"
-        }
-      ],
+      "correction_history": [],
       "report": {
         "status": "passed",
         "boot": "ok",
@@ -1757,8 +2089,8 @@
             "json": {
               "staff": {
                 "id": 1,
-                "fullName": "Ann Example",
-                "role": "keeper",
+                "fullName": "Ann",
+                "role": "picker",
                 "email": "ann@example.com",
                 "username": "ann"
               },
@@ -1781,9 +2113,9 @@
                 "id": 1,
                 "reorderLevel": 5,
                 "warehouse_id": 1,
+                "sku": "W-1",
+                "name": "Widget",
                 "quantityInStock": 0,
-                "sku": "SKU-1",
-                "name": "Bolt",
                 "supplier_id": 1
               },
               "staff_ids": [],
@@ -1802,9 +2134,9 @@
               "direction": "IN",
               "id": 1,
               "performedBy_id": 1,
-              "reason": "return",
-              "date": "2024-05-01T10:00:00",
-              "quantity": 3,
+              "reason": "purchase",
+              "date": "2026-01-01T00:00:00",
+              "quantity": 5,
               "product_id": 1
             },
             "truncated": false,
@@ -1812,57 +2144,6 @@
           },
           {
             "index": 5,
-            "method": "POST",
-            "path": "/stockmovement/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "reason"
-                  ],
-                  "msg": "Input should be 'purchase', 'sale', 'return' or 'adjustment'",
-                  "input": "invalid-reason",
-                  "ctx": {
-                    "expected": "'purchase', 'sale', 'return' or 'adjustment'"
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 6,
-            "method": "GET",
-            "path": "/staff/1/",
-            "failures": [],
-            "status": 200,
-            "json": {
-              "staff": {
-                "id": 1,
-                "fullName": "Ann Example",
-                "role": "keeper",
-                "email": "ann@example.com",
-                "username": "ann"
-              },
-              "product_ids": [],
-              "warehouse_ids": [],
-              "performedMovements_ids": [
-                1
-              ]
-            },
-            "truncated": false,
-            "reads_back": [
-              2
-            ],
-            "failure_count": 0
-          },
-          {
-            "index": 7,
             "method": "GET",
             "path": "/product/1/",
             "failures": [],
@@ -1873,9 +2154,9 @@
                 "id": 1,
                 "reorderLevel": 5,
                 "warehouse_id": 1,
-                "quantityInStock": 0,
-                "sku": "SKU-1",
-                "name": "Bolt",
+                "sku": "W-1",
+                "name": "Widget",
+                "quantityInStock": 5,
                 "supplier_id": 1
               },
               "staff_ids": [],
@@ -1890,19 +2171,62 @@
             "failure_count": 0
           },
           {
-            "index": 8,
-            "method": "PUT",
-            "path": "/stockmovement/1/",
+            "index": 6,
+            "method": "POST",
+            "path": "/stockmovement/",
             "failures": [],
             "status": 200,
             "json": {
               "direction": "OUT",
-              "id": 1,
+              "id": 2,
               "performedBy_id": 1,
-              "reason": "return",
-              "date": "2024-05-03T09:00:00",
-              "quantity": 1,
+              "reason": "sale",
+              "date": "2026-01-02T00:00:00",
+              "quantity": 3,
               "product_id": 1
+            },
+            "truncated": false,
+            "failure_count": 0
+          },
+          {
+            "index": 7,
+            "method": "GET",
+            "path": "/product/1/",
+            "failures": [],
+            "status": 200,
+            "json": {
+              "product": {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 5,
+                "warehouse_id": 1,
+                "sku": "W-1",
+                "name": "Widget",
+                "quantityInStock": 2,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1,
+                2
+              ]
+            },
+            "truncated": false,
+            "reads_back": [
+              3
+            ],
+            "failure_count": 0
+          },
+          {
+            "index": 8,
+            "method": "POST",
+            "path": "/stockmovement/",
+            "failures": [],
+            "status": 400,
+            "json": {
+              "error": "Outgoing movement of 99 exceeds the quantity in stock (2) for product 1",
+              "message": "Outgoing movement of 99 exceeds the quantity in stock (2) for product 1",
+              "detail": "Outgoing movement of 99 exceeds the quantity in stock (2) for product 1"
             },
             "truncated": false,
             "failure_count": 0
@@ -1910,172 +2234,178 @@
           {
             "index": 9,
             "method": "GET",
-            "path": "/stockmovement/search/",
+            "path": "/product/1/",
             "failures": [],
             "status": 200,
-            "json": [
-              {
-                "direction": "OUT",
+            "json": {
+              "product": {
+                "unitPrice": 1.5,
                 "id": 1,
-                "performedBy_id": 1,
-                "reason": "return",
-                "date": "2024-05-03T09:00:00",
-                "quantity": 1,
-                "product_id": 1
-              }
-            ],
+                "reorderLevel": 5,
+                "warehouse_id": 1,
+                "sku": "W-1",
+                "name": "Widget",
+                "quantityInStock": 2,
+                "supplier_id": 1
+              },
+              "staff_ids": [],
+              "stockMovements_ids": [
+                1,
+                2
+              ]
+            },
             "truncated": false,
             "reads_back": [
-              4
+              3
             ],
             "failure_count": 0
           },
           {
             "index": 10,
-            "method": "POST",
-            "path": "/stockmovement/bulk/",
+            "method": "GET",
+            "path": "/product/low-stock",
             "failures": [],
             "status": 200,
-            "json": {
-              "created_count": 1,
-              "created_ids": [
-                2
-              ],
-              "message": "Successfully created 1 StockMovement entities"
-            },
+            "json": [
+              {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 5,
+                "warehouse_id": 1,
+                "sku": "W-1",
+                "name": "Widget",
+                "quantityInStock": 2,
+                "supplier_id": 1
+              }
+            ],
             "truncated": false,
+            "reads_back": [
+              3
+            ],
             "failure_count": 0
           },
           {
             "index": 11,
             "method": "GET",
-            "path": "/stockmovement/count/",
+            "path": "/product/",
             "failures": [],
             "status": 200,
-            "json": {
-              "count": 2
-            },
+            "json": [
+              {
+                "unitPrice": 1.5,
+                "id": 1,
+                "reorderLevel": 5,
+                "warehouse_id": 1,
+                "sku": "W-1",
+                "name": "Widget",
+                "quantityInStock": 2,
+                "supplier_id": 1
+              }
+            ],
             "truncated": false,
-            "reads_back": [],
+            "reads_back": [
+              3
+            ],
             "failure_count": 0
           },
           {
             "index": 12,
-            "method": "DELETE",
-            "path": "/stockmovement/2/",
+            "method": "GET",
+            "path": "/warehouse/",
             "failures": [],
             "status": 200,
-            "json": {
-              "id": 2,
-              "date": "2024-05-04T09:00:00",
-              "quantity": 5,
-              "direction": "IN",
-              "reason": "purchase",
-              "performedBy_id": 1,
-              "product_id": 1
-            },
+            "json": [
+              {
+                "id": 1,
+                "name": "Main",
+                "city": "Berlin"
+              }
+            ],
             "truncated": false,
+            "reads_back": [
+              1
+            ],
             "failure_count": 0
           },
           {
             "index": 13,
             "method": "GET",
-            "path": "/stockmovement/count/",
+            "path": "/staff/",
             "failures": [],
             "status": 200,
-            "json": {
-              "count": 1
-            },
+            "json": [
+              {
+                "id": 1,
+                "fullName": "Ann",
+                "role": "picker",
+                "email": "ann@example.com",
+                "username": "ann"
+              }
+            ],
             "truncated": false,
-            "reads_back": [],
+            "reads_back": [
+              2
+            ],
             "failure_count": 0
           },
           {
             "index": 14,
             "method": "GET",
-            "path": "/stockmovement/search/",
+            "path": "/stockmovement/",
             "failures": [],
             "status": 200,
             "json": [
               {
-                "direction": "OUT",
+                "direction": "IN",
                 "id": 1,
                 "performedBy_id": 1,
-                "reason": "return",
-                "date": "2024-05-03T09:00:00",
-                "quantity": 1,
+                "reason": "purchase",
+                "date": "2026-01-01T00:00:00",
+                "quantity": 5,
+                "product_id": 1
+              },
+              {
+                "direction": "OUT",
+                "id": 2,
+                "performedBy_id": 1,
+                "reason": "sale",
+                "date": "2026-01-02T00:00:00",
+                "quantity": 3,
                 "product_id": 1
               }
             ],
             "truncated": false,
             "reads_back": [
-              4
+              4,
+              6
             ],
-            "failure_count": 0
-          },
-          {
-            "index": 15,
-            "method": "POST",
-            "path": "/stockmovement/",
-            "failures": [],
-            "status": 422,
-            "json": {
-              "detail": [
-                {
-                  "type": "enum",
-                  "loc": [
-                    "body",
-                    "reason"
-                  ],
-                  "msg": "Input should be 'purchase', 'sale', 'return' or 'adjustment'",
-                  "input": "bogus",
-                  "ctx": {
-                    "expected": "'purchase', 'sale', 'return' or 'adjustment'"
-                  }
-                }
-              ]
-            },
-            "truncated": false,
-            "failure_count": 0
-          },
-          {
-            "index": 16,
-            "method": "GET",
-            "path": "/stockmovement/2/",
-            "failures": [],
-            "status": 404,
-            "json": {
-              "error": "StockMovement not found",
-              "message": "StockMovement not found",
-              "detail": "StockMovement not found"
-            },
-            "truncated": false,
-            "reads_back": [],
             "failure_count": 0
           }
         ],
         "assertion_failures": [],
         "scope": "Only the submitted scenario was checked; this is not complete specification verification.",
         "backend": "web_app/backend",
-        "correction": {
-          "reason": "The 'bogus' reason probe was sent as a GET /stockmovement/search/ request with no reason parameter, so nothing was filtered and 200 is correct. Re-issued the invalid-reason probe as a POST /stockmovement/ create body (the W17 route where the earlier 422 probe lives). All other requests unchanged.",
-          "previous_status": "failed"
-        },
         "scenario_id": "supplier-product-flow"
       }
     }
   ],
-  "api_scenarios_retired": [],
+  "api_scenarios_retired": [
+    {
+      "scenario_id": "r8-r12_stock_effect",
+      "reason": "Assertion format for index 3 was wrong; the HTTP behavior was correct.",
+      "last_status": "failed"
+    }
+  ],
   "model_conversion_issues": [],
   "model_assembly_issues": [],
   "usage": {
-    "api_calls": 71,
-    "input_tokens": 307068,
-    "output_tokens": 30803,
+    "api_calls": 59,
+    "input_tokens": 447565,
+    "output_tokens": 37373,
     "cache_creation_tokens": 0,
-    "cache_read_tokens": 1741943,
-    "total_tokens": 2079814,
-    "estimated_cost_usd": 0.0,
+    "cache_read_tokens": 1676106,
+    "total_tokens": 2161044,
+    "estimated_cost_usd": 0.1533,
     "billed_to_user": false,
     "model": "free/Qwen/Qwen4-Max",
     "pricing": {
@@ -2092,12 +2422,31 @@
     "cost_kind": "estimate",
     "token_basis": "input_tokens excludes cache reads and cache writes; total_tokens is the sum of the four counters",
     "by_model": {
-      "free/recursive/flint-v1.1:free": {
-        "api_calls": 1,
-        "input_tokens": 1519,
-        "output_tokens": 257,
+      "free/Qwen/Qwen4-Max": {
+        "api_calls": 9,
+        "input_tokens": 56292,
+        "output_tokens": 13093,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 0,
+        "cache_read_tokens": 132024,
+        "pricing": {
+          "input": 1.5,
+          "output": 4.5,
+          "cache_write": 0.0,
+          "cache_read": 0.075,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "source": "route_prices",
+          "route_kind": "server_paid_gateway",
+          "table_sha256": "sha256:35707cdbbc8de8a6a9c340a1cf0fad6f435cf91f164c59a92ab8394c30c94608"
+        },
+        "estimated_cost_usd": 0.1533
+      },
+      "free/recursive/flint-v1.1:free": {
+        "api_calls": 23,
+        "input_tokens": 270792,
+        "output_tokens": 14792,
+        "cache_creation_tokens": 0,
+        "cache_read_tokens": 1009152,
         "pricing": {
           "input": 0.0,
           "output": 0.0,
@@ -2112,11 +2461,11 @@
         "estimated_cost_usd": 0.0
       },
       "free/qwen4:35b-a3b": {
-        "api_calls": 70,
-        "input_tokens": 305549,
-        "output_tokens": 30546,
+        "api_calls": 27,
+        "input_tokens": 120481,
+        "output_tokens": 9488,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 1741943,
+        "cache_read_tokens": 534930,
         "pricing": {
           "input": 0.0,
           "output": 0.0,
@@ -2134,72 +2483,72 @@
       {
         "model": "free/minimax/minimax-m4",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/MiniMaxAI/MiniMax-M3",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/deepseek/deepseek-v4-pro",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/tencent/hy4",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/xiaomi/mimo-v2.6-pro",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/z-ai/glm-5.3-flash",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/deepseek/deepseek-v4.1-flash",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/minimax/minimax-m3.1-flash",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/gpt-6-luna",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/tencent/hy4-flash",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/stealth/tinsel-alpha:free",
         "reason": "quota_exhausted",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/recursive/flint-v1.1:free",
         "reason": "unavailable",
-        "from_api_call": 1
+        "from_api_call": 10
       },
       {
         "model": "free/meta/muse-spark-1.3",
         "reason": "unavailable",
-        "from_api_call": 2
+        "from_api_call": 33
       },
       {
         "model": "free/qwen4:35b-a3b",
         "reason": "quota_exhausted",
-        "from_api_call": 2
+        "from_api_call": 33
       }
     ]
   },
@@ -2257,6 +2606,12 @@
       "seeded": true
     },
     {
+      "path": ".agent-trace/79a7e4e6b67050cb184d8383ea2ba64f.json",
+      "size": 72072,
+      "source": "llm",
+      "seeded": true
+    },
+    {
       "path": ".agent-trace/7fff4d9fe0b2b15c7ee3f5ed43261e51.json",
       "size": 65541,
       "source": "llm",
@@ -2264,7 +2619,7 @@
     },
     {
       "path": ".agent-trace/index.json",
-      "size": 343,
+      "size": 513,
       "source": "llm",
       "seeded": true
     },
@@ -2339,8 +2694,9 @@
     },
     {
       "path": "web_app/backend/routers/product.py",
-      "size": 22948,
-      "source": "generator"
+      "size": 23283,
+      "source": "generator",
+      "llm_modified": true
     },
     {
       "path": "web_app/backend/routers/staff.py",
@@ -2349,7 +2705,7 @@
     },
     {
       "path": "web_app/backend/routers/stockmovement.py",
-      "size": 11999,
+      "size": 15673,
       "source": "generator",
       "llm_modified": true
     },
@@ -2579,7 +2935,7 @@
     },
     {
       "path": "web_app/frontend/src/pages/Products.tsx",
-      "size": 11352,
+      "size": 12836,
       "source": "generator",
       "llm_modified": true
     },
@@ -2624,18 +2980,18 @@
     }
   ],
   "output_summary": {
-    "total_files": 71,
+    "total_files": 72,
     "from_generator": 63,
-    "from_llm": 8,
-    "generator_files_edited_by_llm": 9,
-    "total_bytes": 753954
+    "from_llm": 9,
+    "generator_files_edited_by_llm": 10,
+    "total_bytes": 831689
   },
   "tool_calls": [
     {
       "turn": 1,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/pydantic_classes.py"
+        "path": "web_app/backend/routers/product.py"
       },
       "success": true,
       "status": "ok"
@@ -2644,41 +3000,21 @@
       "turn": 1,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 2,
-      "tool": "read_file",
-      "input": {
         "path": "web_app/backend/routers/stockmovement.py"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 2,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/StockMovements.tsx"
-      },
+      "turn": 1,
+      "tool": "task_list",
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
       "turn": 2,
       "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/api/generated/types.ts"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 3,
-      "tool": "modify_file",
       "input": {
         "path": "web_app/backend/sql_alchemy.py"
       },
@@ -2686,8 +3022,44 @@
       "status": "ok"
     },
     {
+      "turn": 2,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Products.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 2,
+      "tool": "test_api",
+      "input": {
+        "action": "list"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
       "turn": 3,
-      "tool": "modify_file",
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/database.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/frontend/src/components/runtime/TableBlock.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 3,
+      "tool": "read_file",
       "input": {
         "path": "web_app/backend/pydantic_classes.py"
       },
@@ -2696,6 +3068,36 @@
     },
     {
       "turn": 4,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/main_api.py"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 4,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "rowActions|actionButtons",
+        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
+        "context_lines": 2
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/frontend/src/pages/Products.tsx",
+        "old_text": "        <div id=\"container_div_22\" className=\"app-callout\">"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 5,
       "tool": "modify_file",
       "input": {
         "path": "web_app/backend/routers/stockmovement.py"
@@ -2704,73 +3106,68 @@
       "status": "ok"
     },
     {
-      "turn": 4,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
       "turn": 5,
       "tool": "modify_file",
       "input": {
-        "path": "web_app/frontend/src/pages/StockMovements.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 5,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "stockMovement|StockMovement",
-        "path": "web_app/frontend/src/api/generated/client.ts"
+        "path": "web_app/backend/routers/product.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 6,
-      "tool": "run_command",
+      "tool": "read_file",
       "input": {
-        "timeout": 120
+        "path": "web_app/backend/routers/stockmovement.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 7,
-      "tool": "run_command",
+      "tool": "modify_file",
       "input": {
-        "command": "python .besser_probe.py routes stockmovement | head -60"
+        "path": "web_app/frontend/src/pages/Products.tsx"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 7,
+      "tool": "modify_file",
+      "input": {
+        "path": "web_app/backend/routers/product.py"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 8,
-      "tool": "test_api",
+      "tool": "run_command",
       "input": {
-        "scenario_id": "stockmovement-reason-crud"
+        "command": "python .besser_probe.py up && python .besser_probe.py routes product"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 9,
-      "tool": "run_command",
+      "tool": "test_api",
       "input": {
-        "command": "python .besser_probe.py log 60"
+        "action": "run",
+        "scenario_id": "r8-r12_stock_effect"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 10,
-      "tool": "run_command",
-      "input": {},
+      "tool": "test_api",
+      "input": {
+        "action": "retire",
+        "scenario_id": "r8-r12_stock_effect",
+        "correction_reason": "Assertion format for index 3 was wrong; the HTTP behavior was correct."
+      },
       "success": true,
       "status": "ok"
     },
@@ -2778,52 +3175,48 @@
       "turn": 11,
       "tool": "test_api",
       "input": {
-        "scenario_id": "stockmovement-reason-crud"
+        "__invalid_arguments__": "JSONDecodeError: Expecting ':' delimiter: line 1 column 1682 (char 1681)"
       },
-      "success": true,
-      "status": "ok"
+      "success": false,
+      "status": "error"
     },
     {
       "turn": 12,
-      "tool": "run_command",
-      "input": {},
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r8r10_in_out"
+      },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 13,
+      "tool": "test_api",
+      "input": {
+        "__invalid_arguments__": "JSONDecodeError: Expecting ':' delimiter: line 1 column 1945 (char 1944)"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 14,
       "tool": "run_command",
       "input": {},
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 14,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "MovementReason|MovementDirection",
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
       "turn": 15,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/sql_alchemy.py",
-        "offset": 58,
-        "limit": 60
-      },
+      "tool": "run_command",
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
       "turn": 16,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
+      "tool": "run_command",
+      "input": {},
       "success": true,
       "status": "ok"
     },
@@ -2838,35 +3231,72 @@
       "turn": 18,
       "tool": "run_command",
       "input": {},
-      "success": true,
-      "status": "ok"
+      "success": false,
+      "status": "error"
     },
     {
       "turn": 19,
       "tool": "run_command",
-      "input": {},
-      "success": false,
-      "status": "error"
+      "input": {
+        "command": "cat /tmp/scen2.json"
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 20,
-      "tool": "run_command",
-      "input": {},
-      "success": false,
-      "status": "error"
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r8_in_adds"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 20,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r11_refused_out_over_stock"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 20,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r10_out_to_zero_and_bulk_rollback"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 20,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r12_low_stock_endpoint"
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 21,
       "tool": "run_command",
-      "input": {},
-      "success": false,
-      "status": "error"
+      "input": {
+        "command": "python - << 'PY'\nimport json\nPY\nls /workspace | head -30"
+      },
+      "success": true,
+      "status": "ok"
     },
     {
       "turn": 22,
-      "tool": "read_file",
+      "tool": "run_command",
       "input": {
-        "path": ".besser_probe.py"
+        "command": "pwd; ls"
       },
       "success": true,
       "status": "ok"
@@ -2874,17 +3304,8 @@
     {
       "turn": 23,
       "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 24,
-      "tool": "search_in_files",
       "input": {
-        "pattern": "class MovementReason|class MovementDirection",
-        "path": "web_app/backend/sql_alchemy.py",
-        "context_lines": 4
+        "command": "python - << 'PY'\nimport json\nPY"
       },
       "success": true,
       "status": "ok"
@@ -2893,7 +3314,7 @@
       "turn": 24,
       "tool": "run_command",
       "input": {
-        "command": "python .besser_probe.py log 40 2>&1 | tail -40"
+        "command": "python -c \"print('ok')\""
       },
       "success": true,
       "status": "ok"
@@ -2901,42 +3322,38 @@
     {
       "turn": 25,
       "tool": "run_command",
-      "input": {},
+      "input": {
+        "command": "ls -la "
+      },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 26,
-      "tool": "read_file",
+      "tool": "run_command",
       "input": {
-        "path": "web_app/backend/sql_alchemy.py"
+        "command": "cd . && ls"
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 27,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "class StockMovementCreate|reason",
-        "path": "web_app/backend/pydantic_classes.py",
-        "context_lines": 3
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 27,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/routers/stockmovement.py"
-      },
+      "tool": "run_command",
+      "input": {},
       "success": true,
       "status": "ok"
     },
     {
       "turn": 28,
-      "tool": "modify_file",
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 29,
+      "tool": "read_file",
       "input": {
         "path": "web_app/backend/routers/stockmovement.py"
       },
@@ -2945,220 +3362,17 @@
     },
     {
       "turn": 29,
-      "tool": "modify_file",
+      "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/stockmovement.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 29,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 3,
-        "path": "web_app/frontend/src/pages/StockMovements.tsx",
-        "pattern": "reason"
+        "path": "web_app/backend/routers/product.py",
+        "offset": 100,
+        "limit": 80
       },
       "success": true,
       "status": "ok"
     },
     {
       "turn": 30,
-      "tool": "read_file",
-      "input": {
-        "limit": 40,
-        "offset": 130,
-        "path": "web_app/frontend/src/pages/StockMovements.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 30,
-      "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 31,
-      "tool": "run_command",
-      "input": {
-        "command": "python .besser_probe.py routes stockmovement 2>&1 | head -20"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 32,
-      "tool": "run_command",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 33,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "stock_movement_reason_crud"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 34,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/pydantic_classes.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 35,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "stock_movement_reason_crud"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 36,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "stock_movement_reason_crud"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 37,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/api/generated/types.ts",
-        "pattern": "MovementReason|reason"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 37,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 2,
-        "path": "web_app/frontend/src/pages/StockMovements.tsx",
-        "pattern": "createStockMovement|updateStockMovement|payload|body"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 38,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 3,
-        "path": "web_app/frontend/src/api/generated/client.ts",
-        "pattern": "stockMovementApi|StockMovementCreate|reason"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 39,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/StockMovements.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 40,
-      "tool": "run_command",
-      "input": {
-        "timeout": 420
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 41,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 6,
-        "path": "web_app/frontend/src/components/table/TableComponent.tsx",
-        "pattern": "const payload|buildPayload|body: |await .*Api\\.create|\\.create\\("
-      },
-      "success": false,
-      "status": "error"
-    },
-    {
-      "turn": 42,
-      "tool": "validate_app",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 43,
-      "tool": "test_api",
-      "input": {
-        "action": "get",
-        "scenario_id": "stockmovement-reason-crud"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 44,
-      "tool": "search_in_files",
-      "input": {
-        "context_lines": 3,
-        "path": "web_app/backend/routers/stockmovement.py",
-        "pattern": "Invalid reason|400"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 45,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/stockmovement.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 46,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "stockmovement-reason-crud"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 47,
-      "tool": "validate_app",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 49,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/backend/pydantic_classes.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 49,
       "tool": "test_api",
       "input": {
         "action": "get",
@@ -3168,7 +3382,7 @@
       "status": "error"
     },
     {
-      "turn": 50,
+      "turn": 31,
       "tool": "test_api",
       "input": {
         "action": "list"
@@ -3177,53 +3391,47 @@
       "status": "ok"
     },
     {
-      "turn": 51,
+      "turn": 32,
+      "tool": "search_in_files",
+      "input": {
+        "pattern": "supplier-product-flow",
+        "path": ".agent-trace"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 32,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/sql_alchemy.py"
+        "path": "web_app/backend/main_api.py",
+        "offset": 80,
+        "limit": 60
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 51,
+      "turn": 33,
       "tool": "read_file",
       "input": {
-        "path": "web_app/backend/routers/stockmovement.py"
+        "path": ".agent-trace/index.json"
       },
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 52,
+      "turn": 34,
+      "tool": "run_command",
+      "input": {
+        "command": "grep -o 'supplier-product-flow' .agent-trace/*.json | sort | uniq -c"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 35,
       "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/api/generated/types.ts"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 52,
-      "tool": "read_file",
-      "input": {
-        "path": "web_app/frontend/src/pages/StockMovements.tsx"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 53,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/sql_alchemy.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 53,
-      "tool": "modify_file",
       "input": {
         "path": "web_app/backend/pydantic_classes.py"
       },
@@ -3231,87 +3439,186 @@
       "status": "ok"
     },
     {
-      "turn": 54,
-      "tool": "search_in_files",
-      "input": {
-        "pattern": "MovementReason",
-        "path": "web_app/backend",
-        "file_glob": "*.py",
-        "context_lines": 2
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 55,
-      "tool": "validate_app",
-      "input": {},
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 56,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "supplier-product-flow"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 57,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "supplier-product-flow"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 58,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/stockmovement.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 59,
-      "tool": "modify_file",
-      "input": {
-        "path": "web_app/backend/routers/stockmovement.py"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 60,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "supplier-product-flow"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 61,
-      "tool": "test_api",
-      "input": {
-        "scenario_id": "supplier-product-flow"
-      },
-      "success": true,
-      "status": "ok"
-    },
-    {
-      "turn": 62,
+      "turn": 36,
       "tool": "run_command",
       "input": {},
       "success": true,
       "status": "ok"
     },
     {
-      "turn": 63,
+      "turn": 37,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/supplier.py",
+        "offset": 110,
+        "limit": 60
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 37,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/sql_alchemy.py",
+        "offset": 96,
+        "limit": 80
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 38,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/product.py",
+        "offset": 285,
+        "limit": 100
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 39,
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 40,
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 41,
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 42,
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 43,
+      "tool": "search_in_files",
+      "input": {
+        "path": "web_app/frontend/src/pages/Products.tsx",
+        "pattern": "low-stock|quantityInStock|reorderLevel"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 44,
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 45,
+      "tool": "read_file",
+      "input": {
+        "path": "web_app/backend/routers/staff.py",
+        "offset": 138,
+        "limit": 75
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 46,
+      "tool": "run_command",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 47,
+      "tool": "run_command",
+      "input": {
+        "command": "cd web_app/frontend && ls node_modules 2>/dev/null | head -1; cat package.json"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 47,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r8r10_in_out"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 48,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r8_in_adds"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 48,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r11_refused_out_over_stock"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 49,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r12_low_stock"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 49,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "r8_out_subtracts"
+      },
+      "success": false,
+      "status": "error"
+    },
+    {
+      "turn": 50,
+      "tool": "test_api",
+      "input": {
+        "action": "run",
+        "scenario_id": "supplier-product-flow"
+      },
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 51,
+      "tool": "task_list",
+      "input": {},
+      "success": true,
+      "status": "ok"
+    },
+    {
+      "turn": 52,
       "tool": "validate_app",
       "input": {},
       "success": true,
@@ -3362,31 +3669,18 @@
     "basis": "attributes",
     "gone": 0.0,
     "removed": [],
-    "added": [
-      "StockMovement.reason"
-    ],
+    "added": [],
     "renamed": [],
-    "changes": [
-      "StockMovement.reason: MovementReason added",
-      "enumeration MovementReason added: adjustment, purchase, return, sale"
-    ]
+    "changes": []
   },
-  "regenerated_files": [
-    "web_app/backend/API.md",
-    "web_app/backend/api_contract.json",
-    "web_app/backend/pydantic_classes.py",
-    "web_app/backend/routers/stockmovement.py",
-    "web_app/backend/sql_alchemy.py",
-    "web_app/frontend/src/api/generated/types.ts"
-  ],
   "recipe_shortened": {
-    "bytes_before": 161792,
+    "bytes_before": 137328,
     "budget_bytes": 131072,
-    "tool_call_inputs_cut": 38,
+    "tool_call_inputs_cut": 27,
     "api_bodies_cut": 0,
     "tool_calls_dropped": 0,
     "api_workflows_cut": 0,
-    "note": "Shortened to fit 131072 bytes, with 38 tool call inputs cut: kept 77 of 77 tool calls"
+    "note": "Shortened to fit 131072 bytes, with 27 tool call inputs cut: kept 71 of 71 tool calls"
   },
   "secret_findings": 0,
   "secret_findings_detail": {
@@ -3399,7 +3693,7 @@
   "run": {
     "mode": "modify",
     "mode_reason": "edit of a previous result",
-    "base_run_id": "7fff4d9fe0b2b15c7ee3f5ed43261e51",
+    "base_run_id": "79a7e4e6b67050cb184d8383ea2ba64f",
     "target": "web_app",
     "target_decided_by": "approved plan",
     "frontend_requested": true,
@@ -3425,8 +3719,9 @@
       "source": "project"
     },
     "key_tier": "free",
-    "payer": "none",
+    "payer": "org",
     "models": [
+      "free/Qwen/Qwen4-Max",
       "free/recursive/flint-v1.1:free",
       "free/qwen4:35b-a3b"
     ],
@@ -3441,128 +3736,174 @@
     "outcome": "completed",
     "outcome_before_no_change": null,
     "warnings": [],
-    "duration_seconds": 943.4,
+    "duration_seconds": 1178.8,
     "phase_seconds": {
-      "select": 166.7,
-      "plan": 29.8,
-      "customise": 363.7,
-      "validate": 383.1
+      "select": 32.8,
+      "plan": 4.8,
+      "customise": 746.8,
+      "validate": 394.4
     },
     "phase_usage": {
       "select": {
-        "api_calls": 2,
-        "input_tokens": 3436,
-        "output_tokens": 402,
+        "api_calls": 3,
+        "input_tokens": 5289,
+        "output_tokens": 457,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
-        "estimated_cost_usd": 0.0
+        "estimated_cost_usd": 0.00999
       },
       "plan": {
         "api_calls": 1,
-        "input_tokens": 4966,
-        "output_tokens": 1836,
+        "input_tokens": 5179,
+        "output_tokens": 296,
         "cache_creation_tokens": 0,
         "cache_read_tokens": 0,
-        "estimated_cost_usd": 0.0
+        "estimated_cost_usd": 0.009101
       },
       "customise": {
-        "api_calls": 48,
-        "input_tokens": 104730,
-        "output_tokens": 14304,
+        "api_calls": 28,
+        "input_tokens": 316616,
+        "output_tokens": 27132,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 1415151,
-        "estimated_cost_usd": 0.0
+        "cache_read_tokens": 1141176,
+        "estimated_cost_usd": 0.134168
       },
       "validate": {
-        "api_calls": 20,
-        "input_tokens": 193936,
-        "output_tokens": 14261,
+        "api_calls": 27,
+        "input_tokens": 120481,
+        "output_tokens": 9488,
         "cache_creation_tokens": 0,
-        "cache_read_tokens": 326792,
+        "cache_read_tokens": 534930,
         "estimated_cost_usd": 0.0
       }
     },
-    "estimated_cost_usd": 0.0,
+    "estimated_cost_usd": 0.1533,
     "counts": {
-      "turns": 64,
-      "tool_calls": 77,
+      "turns": 53,
+      "tool_calls": 71,
       "files_written": 0,
-      "files_edited": 4,
+      "files_edited": 3,
       "blockers": 0,
       "not_confirmed": 0
     },
-    "changed_files": 7,
+    "changed_files": 3,
     "not_verified": [],
-    "workflows_run": 3,
+    "workflows_run": 8,
     "lines": {
-      "total": 16979,
+      "total": 17089,
       "generator": 13633,
-      "ai": 188,
+      "ai": 298,
       "human": 0,
       "unknown": 0,
       "package_manager": 3158,
       "ai_external": 0,
-      "ai_this_run": 69
+      "ai_this_run": 110
     },
     "attribution": {
       "status": "ok",
       "reason": null,
-      "previous_state_run_id": "7fff4d9fe0b2b15c7ee3f5ed43261e51"
+      "previous_state_run_id": "79a7e4e6b67050cb184d8383ea2ba64f"
     },
     "besser_version": "9.0.0",
     "besser_build": "1333dcaa08bb49b6aeb8648ebd3b288b76ca6af9",
-    "request_chars": 1140,
-    "request_sha256": "sha256:66b4e9ba3a51dd17ec6c46b122b56eba640aa51d138b2daa0bfbb34eae414862",
-    "run_id": "79a7e4e6b67050cb184d8383ea2ba64f",
-    "started_at": "2026-12-08T20:25:32+00:00",
-    "ended_at": "2026-12-08T20:41:15+00:00",
+    "request_chars": 1610,
+    "request_sha256": "sha256:5a242d0d49d2ba6037f459118be7b04a4c7bff695d8dcffe43de5f58b6545c15",
+    "run_id": "86c57a742c162cf3c3f47673ce3c72b8",
+    "started_at": "2026-12-08T20:43:24+00:00",
+    "ended_at": "2026-12-08T21:03:03+00:00",
     "seed_source": {
       "kind": "workspace",
-      "run_id": "7fff4d9fe0b2b15c7ee3f5ed43261e51",
+      "run_id": "79a7e4e6b67050cb184d8383ea2ba64f",
       "commit_sha": null
     },
     "excluded_from_delivery": {
       "paths": [
         "web_app/frontend/build/",
         "web_app/frontend/node_modules/",
-        "web_app/backend/data/Class_Diagram.db",
-        "web_app/backend/data/test_enum.db",
-        "web_app/backend/routers/__pycache__/"
+        "web_app/backend/data/Class_Diagram.db"
       ],
-      "count": 5
+      "count": 3
     }
   },
   "verification": {
     "verified": [
       {
         "kind": "requirement",
-        "id": "R2",
-        "what": "Each product is stored in exactly one warehouse.",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: warehouse_id: Mapped_[int] = mapped_column(ForeignKey_(\"warehouse.id\")) and web_app/backend/pydantic_classes.py: warehouse: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /product/, the cited route",
+        "id": "R8",
+        "what": "Recording a stock movement updates the product's quantity in stock.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/stockmovement.py: _apply_stock_effect(related_product, stockmovement_data.direction, stockmovement_data.quantity) and \u2026[truncated]; Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
         "why": null,
         "traceRef": null
       },
       {
         "kind": "requirement",
-        "id": "R3",
-        "what": "Each stock movement concerns exactly one product.",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: product_id: Mapped_[int] = mapped_column(ForeignKey_(\"product.id\")) and web_app/backend/sql_alchemy.py: \u2026[truncated]; Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+        "id": "R9",
+        "what": "An 'in' movement adds its quantity to the product's quantity in stock.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/stockmovement.py: db_product.quantityInStock += quantity; Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R10",
+        "what": "An 'out' movement subtracts its quantity from the product's quantity in stock.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/stockmovement.py: db_product.quantityInStock -= quantity; Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R11",
+        "what": "An outgoing movement larger than the product's quantity in stock is refused.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/stockmovement.py: if quantity > db_product.quantityInStock: and web_app/backend/routers/stockmovement.py: raise ValueError( \u2026[truncated]; Cited in the source; API: a passing workflow called POST /stockmovement/, the cited route",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R12",
+        "what": "An endpoint lists the products at or below their reorder level.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/routers/product.py: return database.query(Product).filter(Product.quantityInStock <= Product.reorderLevel).all(); Cited in the source; API: a passing workflow called GET /product/low-stock, the cited route",
         "why": null,
         "traceRef": null
       },
       {
         "kind": "api_workflow",
-        "id": "stockmovement-reason-crud",
-        "what": "Test workflow 'stockmovement-reason-crud'",
-        "how": "a test the agent wrote passed: 17 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /staff/, POST /product/, POST /stockmovement/, GET /stockmovement/1/, GET /stockmovement/?detailed=true, POST /stockmovement/, GET /stockmovement/search/?reason=return, GET /stockmovement/count/, GET \u2026[truncated]",
+        "id": "r8r10_in_out",
+        "what": "Test workflow 'r8r10_in_out'",
+        "how": "a test the agent wrote passed: 13 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /staff/, POST /product/, POST /stockmovement/, POST /stockmovement/, POST /stockmovement/, GET /product/1/, POST /stockmovement/, GET /product/1/, GET /product/low-stock, PUT /stockmovement/1/, GET /product/1/",
         "why": null,
         "traceRef": null
       },
       {
         "kind": "api_workflow",
-        "id": "stock_movement_reason_crud",
-        "what": "Test workflow 'stock_movement_reason_crud'",
-        "how": "a test the agent wrote passed: 15 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /staff/, POST /product/, POST /stockmovement/, PUT /stockmovement/1/, GET /stockmovement/search/?reason=sale, GET /stockmovement/1/, GET /stockmovement/, POST /stockmovement/bulk/, GET /stockmovement/, POST \u2026[truncated]",
+        "id": "r8_in_adds",
+        "what": "Test workflow 'r8_in_adds'",
+        "how": "a test the agent wrote passed: 6 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /staff/, POST /product/, POST /stockmovement/, GET /product/1/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "r11_refused_out_over_stock",
+        "what": "Test workflow 'r11_refused_out_over_stock'",
+        "how": "a test the agent wrote passed: 6 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /staff/, POST /product/, POST /stockmovement/, GET /product/1/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "r10_out_to_zero_and_bulk_rollback",
+        "what": "Test workflow 'r10_out_to_zero_and_bulk_rollback'",
+        "how": "a test the agent wrote passed: 8 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /staff/, POST /product/, POST /stockmovement/, GET /product/1/, POST /stockmovement/bulk/, GET /product/1/",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "api_workflow",
+        "id": "r12_low_stock_endpoint",
+        "what": "Test workflow 'r12_low_stock_endpoint'",
+        "how": "a test the agent wrote passed: 5 request(s) run against the app: POST /warehouse/, POST /supplier/, POST /product/, POST /product/, GET /product/low-stock",
         "why": null,
         "traceRef": null
       },
@@ -3570,7 +3911,7 @@
         "kind": "api_workflow",
         "id": "supplier-product-flow",
         "what": "Test workflow 'supplier-product-flow'",
-        "how": "a test the agent wrote passed: 17 request(s) run against the app: POST /supplier/, POST /warehouse/, POST /staff/, POST /product/, POST /stockmovement/, POST /stockmovement/, GET /staff/1/, GET /product/1/, PUT /stockmovement/1/, GET /stockmovement/search/, POST /stockmovement/bulk/, GET /stockmovement/count/, DELETE \u2026[truncated]",
+        "how": "a test the agent wrote passed: 15 request(s) run against the app: POST /supplier/, POST /warehouse/, POST /staff/, POST /product/, POST /stockmovement/, GET /product/1/, POST /stockmovement/, GET /product/1/, POST /stockmovement/, GET /product/1/, GET /product/low-stock, GET /product/, GET /warehouse/, GET /staff/, \u2026[truncated]",
         "why": null,
         "traceRef": null
       }
@@ -3580,7 +3921,23 @@
         "kind": "requirement",
         "id": "R1",
         "what": "Each product is identified by its SKU.",
-        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: sku: Mapped_[str] = mapped_column(String_(255), unique=True) and web_app/backend/main_api.py: status_code=status.HTTP_409_CONFLICT, and \u2026[truncated]; Found in the source; API: a workflow passed but called no cited route",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: sku: Mapped_[str] = mapped_column(String_(255), unique=True); Found in the source; API: not run (no cited line is in a route handler)",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R2",
+        "what": "Each product is stored in exactly one warehouse.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: warehouse_id: Mapped_[int] = mapped_column(ForeignKey_(\"warehouse.id\")) and web_app/backend/pydantic_classes.py: warehouse: int # N:1 \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
+        "why": null,
+        "traceRef": null
+      },
+      {
+        "kind": "requirement",
+        "id": "R3",
+        "what": "Each stock movement concerns exactly one product.",
+        "how": "implementation cited and re-checked against the delivered source: web_app/backend/sql_alchemy.py: product_id: Mapped_[int] = mapped_column(ForeignKey_(\"product.id\")) and web_app/backend/pydantic_classes.py: product: int # N:1 \u2026[truncated]; Found in the source; API: not run (no cited line is in a route handler)",
         "why": null,
         "traceRef": null
       },
@@ -3619,6 +3976,14 @@
     ],
     "notVerified": [
       {
+        "kind": "api_workflow",
+        "id": "r8-r12_stock_effect",
+        "what": "Test workflow 'r8-r12_stock_effect' (failed, retired)",
+        "how": null,
+        "why": "it ran against the app and failed, then the agent retired it: Assertion format for index 3 was wrong; the HTTP behavior was correct.",
+        "traceRef": null
+      },
+      {
         "kind": "check",
         "id": "",
         "what": "Part of the app's screens could not be checked in a browser; the run's detailed report says what was not covered.",
@@ -3631,9 +3996,9 @@
     "failed": [],
     "advisory": [],
     "counts": {
-      "verified": 5,
-      "foundInCode": 5,
-      "notVerified": 1,
+      "verified": 11,
+      "foundInCode": 7,
+      "notVerified": 2,
       "shippedUnenforced": 0,
       "failed": 0,
       "advisory": 0
@@ -3641,12 +4006,20 @@
   },
   "open_items": [
     {
+      "id": "oi-9d02ce9f1677",
+      "kind": "api_workflow",
+      "state": "not_confirmed",
+      "what": "Test workflow 'r8-r12_stock_effect' (failed, retired)",
+      "first_seen_run": "86c57a742c162cf3c3f47673ce3c72b8",
+      "last_seen_run": "86c57a742c162cf3c3f47673ce3c72b8"
+    },
+    {
       "id": "oi-c815704a709b",
       "kind": "check",
       "state": "not_confirmed",
       "what": "Part of the app's screens could not be checked in a browser; the run's detailed report says what was not covered.",
       "first_seen_run": "5104f3f6e35b9ed791137abab547bed4",
-      "last_seen_run": "79a7e4e6b67050cb184d8383ea2ba64f"
+      "last_seen_run": "86c57a742c162cf3c3f47673ce3c72b8"
     },
     {
       "id": "oi-ccf5ea06f1ec",

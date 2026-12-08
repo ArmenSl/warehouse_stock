@@ -130,6 +130,12 @@ def search_product(
     return results
 
 
+@router.get("/product/low-stock", response_model=None, tags=["Product"])
+def get_low_stock_product(database: Session = Depends(get_db)) -> list:
+    """List products at or below their reorder level (quantityInStock <= reorderLevel)."""
+    return database.query(Product).filter(Product.quantityInStock <= Product.reorderLevel).all()
+
+
 @router.get("/product/{product_id}/", response_model=None, tags=["Product"])
 async def get_product(product_id: int, database: Session = Depends(get_db)) -> Product:
     db_product = database.query(Product).filter(Product.id == product_id).first()
