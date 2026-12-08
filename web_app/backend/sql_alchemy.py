@@ -64,6 +64,19 @@ class MovementDirection(enum.Enum):
     IN = "IN"
     OUT = "OUT"
 
+class MovementReason(enum.Enum):
+    purchase = "purchase"
+    sale = "sale"
+    ret = "return"  # 'return' is a Python keyword; the stored VALUE is still "return"
+    adjustment = "adjustment"
+
+    @classmethod
+    def _missing_(cls, value):
+        # Accept the literal "return" even though the member is spelled `ret`.
+        if isinstance(value, str) and value == "return":
+            return cls.ret
+        return None
+
 
 # Tables definition for many-to-many relationships
 products = Table_(
@@ -99,6 +112,7 @@ class StockMovement(Base):
     date: Mapped_[dt_datetime] = mapped_column(DateTime_)
     quantity: Mapped_[int] = mapped_column(Integer_)
     direction: Mapped_[MovementDirection] = mapped_column(Enum(MovementDirection))
+    reason: Mapped_[MovementReason] = mapped_column(Enum(MovementReason, values_callable=lambda e: [m.value for m in e], native_enum=False))
     performedBy_id: Mapped_[int] = mapped_column(ForeignKey_("staff.id"))
     product_id: Mapped_[int] = mapped_column(ForeignKey_("product.id"))
 

@@ -14,6 +14,7 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 ## Enumerations
 
 - `MovementDirection`: "IN" | "OUT"
+- `MovementReason`: "purchase" | "sale" | "return" | "adjustment"
 
 ## Product
 
@@ -65,8 +66,8 @@ frontend's typed client `src/api/generated/client.ts`. Regenerating the backend 
 ## StockMovement
 
 - Primary key `id` (int); path parameter `stockmovement_id` (int).
-- Record (what reads return): `id` int, `date` datetime, `direction` "IN" | "OUT", `quantity` int, `performedBy_id` int, `product_id` int
-- `StockMovementCreate` (POST and PUT body; PUT replaces every field): `date` (datetime, required), `direction` ("IN" | "OUT", required), `quantity` (int, required), `performedBy` (int, required), `product` (int, required)
+- Record (what reads return): `id` int, `date` datetime, `direction` "IN" | "OUT", `quantity` int, `reason` "purchase" | "sale" | "return" | "adjustment", `performedBy_id` int, `product_id` int
+- `StockMovementCreate` (POST and PUT body; PUT replaces every field): `date` (datetime, required), `direction` ("IN" | "OUT", required), `quantity` (int, required), `reason` ("purchase" | "sale" | "return" | "adjustment", required), `performedBy` (int, required), `product` (int, required)
 - `?detailed=true` adds: `performedBy` Staff | null, `product` Product | null
 
 - `GET /stockmovement/`; query `detailed` bool = false -> `StockMovement[]` (a JSON array); with `?detailed=true` each record also carries its relations (see the class)

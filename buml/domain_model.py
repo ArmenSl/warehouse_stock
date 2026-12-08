@@ -22,6 +22,16 @@ MovementDirection: Enumeration = Enumeration(
     }
 )
 
+MovementReason: Enumeration = Enumeration(
+    name="MovementReason",
+    literals={
+            EnumerationLiteral(name="purchase"),
+			EnumerationLiteral(name="sale"),
+			EnumerationLiteral(name="return"),
+			EnumerationLiteral(name="adjustment")
+    }
+)
+
 # Classes
 Warehouse = Class(name="Warehouse")
 Product = Class(name="Product")
@@ -46,7 +56,8 @@ Product.attributes={Product_name, Product_quantityInStock, Product_reorderLevel,
 StockMovement_date: Property = Property(name="date", type=DateTimeType)
 StockMovement_quantity: Property = Property(name="quantity", type=IntegerType)
 StockMovement_direction: Property = Property(name="direction", type=MovementDirection)
-StockMovement.attributes={StockMovement_date, StockMovement_direction, StockMovement_quantity}
+StockMovement_reason: Property = Property(name="reason", type=MovementReason)
+StockMovement.attributes={StockMovement_date, StockMovement_direction, StockMovement_quantity, StockMovement_reason}
 
 # Staff class attributes and methods
 Staff_username: Property = Property(name="username", type=StringType)
@@ -108,7 +119,7 @@ Product_Supplier: BinaryAssociation = BinaryAssociation(
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Warehouse, Product, StockMovement, Staff, Supplier, MovementDirection},
+    types={Warehouse, Product, StockMovement, Staff, Supplier, MovementDirection, MovementReason},
     associations={warehouse, product, performedBy, warehouses, products, Product_Supplier},
     generalizations=set(),
     metadata=None

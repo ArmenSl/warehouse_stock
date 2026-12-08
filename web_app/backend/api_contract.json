@@ -30,6 +30,12 @@
     "MovementDirection": [
       "IN",
       "OUT"
+    ],
+    "MovementReason": [
+      "purchase",
+      "sale",
+      "return",
+      "adjustment"
     ]
   },
   "links": {},
@@ -382,6 +388,12 @@
           "nullable": false
         },
         {
+          "name": "reason",
+          "type": "MovementReason",
+          "many": false,
+          "nullable": false
+        },
+        {
           "name": "performedBy_id",
           "type": "int",
           "many": false,
@@ -412,6 +424,13 @@
         {
           "name": "quantity",
           "type": "int",
+          "many": false,
+          "nullable": false,
+          "required": true
+        },
+        {
+          "name": "reason",
+          "type": "MovementReason",
           "many": false,
           "nullable": false,
           "required": true

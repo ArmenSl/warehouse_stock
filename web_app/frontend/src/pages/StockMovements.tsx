@@ -137,6 +137,19 @@ const StockMovements: React.FC = () => {
                   "required": true
                 },
                 {
+                  "label": "Reason",
+                  "column_type": "field",
+                  "field": "reason",
+                  "type": "enum",
+                  "options": [
+                    "purchase",
+                    "sale",
+                    "return",
+                    "adjustment"
+                  ],
+                  "required": true
+                },
+                {
                   "label": "Product",
                   "column_type": "lookup",
                   "path": "product",
@@ -190,6 +203,21 @@ const StockMovements: React.FC = () => {
                   "options": [
                     "IN",
                     "OUT"
+                  ],
+                  "nullable": false
+                },
+                {
+                  "column_type": "field",
+                  "field": "reason",
+                  "label": "reason",
+                  "type": "enum",
+                  "required": true,
+                  "defaultValue": null,
+                  "options": [
+                    "purchase",
+                    "sale",
+                    "return",
+                    "adjustment"
                   ],
                   "nullable": false
                 },

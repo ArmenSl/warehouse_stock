@@ -22,6 +22,16 @@ MovementDirection: Enumeration = Enumeration(
     }
 )
 
+MovementReason: Enumeration = Enumeration(
+    name="MovementReason",
+    literals={
+            EnumerationLiteral(name="purchase"),
+			EnumerationLiteral(name="sale"),
+			EnumerationLiteral(name="return"),
+			EnumerationLiteral(name="adjustment")
+    }
+)
+
 # Classes
 Warehouse = Class(name="Warehouse")
 Product = Class(name="Product")
@@ -46,7 +56,8 @@ Product.attributes={Product_name, Product_quantityInStock, Product_reorderLevel,
 StockMovement_date: Property = Property(name="date", type=DateTimeType)
 StockMovement_quantity: Property = Property(name="quantity", type=IntegerType)
 StockMovement_direction: Property = Property(name="direction", type=MovementDirection)
-StockMovement.attributes={StockMovement_date, StockMovement_direction, StockMovement_quantity}
+StockMovement_reason: Property = Property(name="reason", type=MovementReason)
+StockMovement.attributes={StockMovement_date, StockMovement_direction, StockMovement_quantity, StockMovement_reason}
 
 # Staff class attributes and methods
 Staff_username: Property = Property(name="username", type=StringType)
@@ -108,7 +119,7 @@ Product_Supplier: BinaryAssociation = BinaryAssociation(
 # Domain Model
 domain_model = DomainModel(
     name="Class_Diagram",
-    types={Warehouse, Product, StockMovement, Staff, Supplier, MovementDirection},
+    types={Warehouse, Product, StockMovement, Staff, Supplier, MovementDirection, MovementReason},
     associations={warehouse, product, performedBy, warehouses, products, Product_Supplier},
     generalizations=set(),
     metadata=None
@@ -145,907 +156,113 @@ from besser.utilities.buml_code_builder.common import (
 
 # Module: GUI_Module
 
-# Screen: wrapper
-wrapper = Screen(name="wrapper", description="Dashboard", view_elements=set(), is_main_page=True, route_path="/dashboard", screen_size="Medium")
-wrapper_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_styling_pos = Position()
-wrapper_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_styling = Styling(size=wrapper_styling_size, position=wrapper_styling_pos, color=wrapper_styling_color)
-wrapper.styling = wrapper_styling
-wrapper.component_id = "page-dashboard"
-text = Text(
-    name="text",
+# Screen: i0axhm
+i0axhm = Screen(name="i0axhm", description="Products", view_elements=set(), route_path="/products", screen_size="Medium")
+i0axhm_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+i0axhm_styling_pos = Position()
+i0axhm_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+i0axhm_styling = Styling(size=i0axhm_styling_size, position=i0axhm_styling_pos, color=i0axhm_styling_color)
+i0axhm.styling = i0axhm_styling
+i0axhm.component_id = "page-products"
+ik995q = Text(
+    name="ik995q",
     content="StockBoard",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="ik995q",
+    display_order=0,
+    custom_attributes={"id": "ik995q"}
 )
-link = Link(
-    name="link",
+i2ix0i = Link(
+    name="i2ix0i",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i2ix0i",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i2ix0i"}
 )
-link_2 = Link(
-    name="link_2",
+im2we5 = Link(
+    name="im2we5",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="im2we5",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses", "id": "im2we5"}
 )
-link_3 = Link(
-    name="link_3",
-    description="Link element",
-    label="Products",
-    url="/products",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/products", "data-navigate-to": "products"}
-)
-link_4 = Link(
-    name="link_4",
-    description="Link element",
-    label="Stock Movements",
-    url="/stock-movements",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
-)
-link_5 = Link(
-    name="link_5",
-    description="Link element",
-    label="Staff",
-    url="/staff",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
-)
-link_6 = Link(
-    name="link_6",
-    description="Link element",
-    label="Suppliers",
-    url="/suppliers",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
-)
-component = ViewContainer(
-    name="Component",
-    description=" component",
-    view_elements={link, link_2, link_3, link_4, link_5, link_6},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component.layout = component_layout
-nav = ViewContainer(
-    name="nav",
-    description="nav container",
-    view_elements={text, component},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav.layout = nav_layout
-p = Text(
-    name="p",
-    content="StockBoard / workspace",
-    description="Text element",
-    tag_name="p",
-    display_order=0,
-    css_classes=["app-eyebrow"]
-)
-h1 = Text(
-    name="h1",
-    content="Operational overview",
-    description="Text element",
-    tag_name="h1",
-    display_order=1
-)
-p_2 = Text(
-    name="p_2",
-    content="Keep warehouses, inventory and stock activity in one clear view.",
-    description="Text element",
-    tag_name="p",
-    display_order=2
-)
-div_2 = ViewContainer(
-    name="div_2",
-    description="div container",
-    view_elements={p, h1, p_2},
-    component_id="container_div_2",
-    tag_name="div",
-    display_order=0
-)
-a = Link(
-    name="a",
-    description="Link element",
-    label="Open products →",
-    url="/products",
-    tag_name="a",
-    display_order=1,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/products"}
-)
-div = ViewContainer(
-    name="div",
-    description="div container",
-    view_elements={div_2, a},
-    component_id="container_div",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-banner"]
-)
-a_2 = Link(
-    name="a_2",
-    description="Link element",
-    label="Manage products",
-    url="/products",
-    tag_name="a",
-    display_order=0,
-    css_classes=["ds-btn", "ds-btn-primary"],
-    custom_attributes={"href": "/products"}
-)
-a_3 = Link(
-    name="a_3",
-    description="Link element",
-    label="Record a movement →",
-    url="/stock-movements",
-    tag_name="a",
-    display_order=1,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/stock-movements"}
-)
-div_3 = ViewContainer(
-    name="div_3",
-    description="div container",
-    view_elements={a_2, a_3},
-    component_id="container_div_3",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-actions"]
-)
-section = ViewContainer(
-    name="section",
-    description="section container",
-    view_elements={div, div_3},
-    component_id="container_section",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-intro"]
-)
-h2 = Text(
-    name="h2",
-    content="Warehouses",
-    description="Text element",
-    tag_name="h2",
-    display_order=0,
-    css_classes=["ds-heading"]
-)
-metric_card = MetricCard(
-    name="metric_card",
-    metric_title="Total warehouses",
-    format="number",
-    value_color="#2c3e50",
-    value_size=32,
-    show_trend=False,
-    positive_color="#27ae60",
-    negative_color="#e74c3c",
-    primary_color="#2c3e50",
-    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
-    display_order=0,
-    css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Total warehouses", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a", "aggregation": "count"}
-)
-metric_card_binding = None
-try:
-    metric_card_binding = build_data_binding(domain_model, "Warehouse", name="Total_warehouses_binding", aggregation="count")
-except NameError:
-    pass
-metric_card.data_binding = metric_card_binding
-a_4 = Link(
-    name="a_4",
-    description="Link element",
-    label="View warehouses →",
-    url="/warehouses",
-    tag_name="a",
-    display_order=1,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/warehouses"}
-)
-div_6 = ViewContainer(
-    name="div_6",
-    description="div container",
-    view_elements={metric_card, a_4},
-    component_id="container_div_6",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-div_5 = ViewContainer(
-    name="div_5",
-    description="div container",
-    view_elements={h2, div_6},
-    component_id="container_div_5",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-metrics", "app-metrics--fit-2"]
-)
-h2_2 = Text(
-    name="h2_2",
-    content="Products",
-    description="Text element",
-    tag_name="h2",
-    display_order=0,
-    css_classes=["ds-heading"]
-)
-metric_card_2 = MetricCard(
-    name="metric_card_2",
-    metric_title="Total products",
-    format="number",
-    value_color="#2c3e50",
-    value_size=32,
-    show_trend=False,
-    positive_color="#27ae60",
-    negative_color="#e74c3c",
-    primary_color="#2c3e50",
-    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
-    display_order=0,
-    css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "Total products", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "aggregation": "count"}
-)
-metric_card_2_binding = None
-try:
-    metric_card_2_binding = build_data_binding(domain_model, "Product", name="Total_products_binding", aggregation="count")
-except NameError:
-    pass
-metric_card_2.data_binding = metric_card_2_binding
-a_5 = Link(
-    name="a_5",
-    description="Link element",
-    label="View products →",
-    url="/products",
-    tag_name="a",
-    display_order=1,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/products"}
-)
-div_8 = ViewContainer(
-    name="div_8",
-    description="div container",
-    view_elements={metric_card_2, a_5},
-    component_id="container_div_8",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-div_7 = ViewContainer(
-    name="div_7",
-    description="div container",
-    view_elements={h2_2, div_8},
-    component_id="container_div_7",
-    tag_name="div",
-    display_order=1,
-    css_classes=["app-metrics", "app-metrics--fit-2"]
-)
-h2_3 = Text(
-    name="h2_3",
-    content="Units on hand",
-    description="Text element",
-    tag_name="h2",
-    display_order=0,
-    css_classes=["ds-heading"]
-)
-metric_card_3 = MetricCard(
-    name="metric_card_3",
-    metric_title="On-hand stock (units)",
-    format="number",
-    value_color="#2c3e50",
-    value_size=32,
-    show_trend=False,
-    positive_color="#27ae60",
-    negative_color="#e74c3c",
-    primary_color="#2c3e50",
-    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
-    display_order=0,
-    css_classes=["metric-card-component"],
-    custom_attributes={"metric-title": "On-hand stock (units)", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "format": "number", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "data-field": "530ef71e-b4f5-4efa-913c-9de531ff94b2", "aggregation": "sum"}
-)
-metric_card_3_binding = None
-try:
-    metric_card_3_binding = build_data_binding(domain_model, "Product", data_field="quantityInStock", name="On_hand_stock_units_binding", aggregation="sum")
-except NameError:
-    pass
-metric_card_3.data_binding = metric_card_3_binding
-a_6 = Link(
-    name="a_6",
-    description="Link element",
-    label="Review inventory →",
-    url="/products",
-    tag_name="a",
-    display_order=1,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/products"}
-)
-div_10 = ViewContainer(
-    name="div_10",
-    description="div container",
-    view_elements={metric_card_3, a_6},
-    component_id="container_div_10",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-div_9 = ViewContainer(
-    name="div_9",
-    description="div container",
-    view_elements={h2_3, div_10},
-    component_id="container_div_9",
-    tag_name="div",
-    display_order=2,
-    css_classes=["app-metrics", "app-metrics--fit-2"]
-)
-div_4 = ViewContainer(
-    name="div_4",
-    description="div container",
-    view_elements={div_5, div_7, div_9},
-    component_id="container_div_4",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-grid-3"]
-)
-section_2 = ViewContainer(
-    name="section_2",
-    description="section container",
-    view_elements={div_4},
-    component_id="container_section_2",
-    tag_name="section",
-    display_order=1,
-    css_classes=["ds-section"]
-)
-h2_4 = Text(
-    name="h2_4",
-    content="Stock movement by direction",
-    description="Text element",
-    tag_name="h2",
-    display_order=0,
-    css_classes=["ds-heading"]
-)
-p_3 = Text(
-    name="p_3",
-    content="Compare units received and dispatched across recorded movements.",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-note"]
-)
-units_moved_by_direction_series_0_binding = None
-try:
-    units_moved_by_direction_series_0_binding = build_data_binding(domain_model, "StockMovement", label_field="direction", data_field="quantity", name="StockMovementDataBinding", aggregation="sum")
-except NameError:
-    pass
-units_moved_by_direction_series_0_styling_size = Size()
-units_moved_by_direction_series_0_styling_pos = Position()
-units_moved_by_direction_series_0_styling_color = Color(background_color="#3498db", bar_color="#3498db", color_palette="default", primary_color="#3498db")
-units_moved_by_direction_series_0_styling = Styling(size=units_moved_by_direction_series_0_styling_size, position=units_moved_by_direction_series_0_styling_pos, color=units_moved_by_direction_series_0_styling_color)
-units_moved_by_direction_series_0 = Series(name="Quantity", label="Quantity", data_binding=units_moved_by_direction_series_0_binding, styling=units_moved_by_direction_series_0_styling)
-units_moved_by_direction = BarChart(
-    name="Units_moved_by_direction",
-    series=[units_moved_by_direction_series_0],
-    title="Units moved by direction",
-    bar_width=30,
-    orientation="vertical",
-    show_grid=True,
-    show_legend=True,
-    show_tooltip=True,
-    stacked=False,
-    animate=True,
-    legend_position="top",
-    grid_color="#e0e0e0",
-    bar_gap=4,
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    display_order=2,
-    css_classes=["bar-chart-component"],
-    custom_attributes={"chart-title": "Units moved by direction", "show-grid": "true", "show-legend": "true", "aggregation": "sum", "series": "[{\"name\": \"Quantity\", \"data-source\": \"951d7ba6-3ef3-4b37-b37b-9903314894d1\", \"color\": \"#3498db\", \"data\": [{\"name\": \"IN\", \"value\": 248, \"color\": null}, {\"name\": \"OUT\", \"value\": 137, \"color\": null}], \"label-field\": \"8c5a9cbf-73cf-4c04-8f46-4a8f51b159ab\", \"data-field\": \"f45a1a61-0325-4de8-98f6-10ee16eeb136\"}]", "bar-width": "30", "orientation": "vertical", "stacked": "false"}
-)
-div_11 = ViewContainer(
-    name="div_11",
-    description="div container",
-    view_elements={h2_4, p_3, units_moved_by_direction},
-    component_id="container_div_11",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-card"]
-)
-section_3 = ViewContainer(
-    name="section_3",
-    description="section container",
-    view_elements={div_11},
-    component_id="container_section_3",
-    tag_name="section",
-    display_order=2,
-    css_classes=["app-content"]
-)
-a_7 = Link(
-    name="a_7",
-    description="Link element",
-    label="View all products →",
-    url="/products",
-    tag_name="a",
-    display_order=0,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/products"}
-)
-div_12 = ViewContainer(
-    name="div_12",
-    description="div container",
-    view_elements={a_7},
-    component_id="container_div_12",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-section-head"]
-)
-table_product_dashboard_col_0 = FieldColumn(label="Sku", field=Product_sku)
-table_product_dashboard_col_1 = FieldColumn(label="Name", field=Product_name)
-table_product_dashboard_col_2 = FieldColumn(label="Quantity in stock", field=Product_quantityInStock)
-table_product_dashboard_col_3 = FieldColumn(label="Reorder level", field=Product_reorderLevel)
-table_product_dashboard = Table(
-    name="table_product_dashboard",
-    title="Inventory snapshot",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=False,
-    columns=[table_product_dashboard_col_0, table_product_dashboard_col_1, table_product_dashboard_col_2, table_product_dashboard_col_3],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-product-dashboard",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Inventory snapshot", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "false", "rows-per-page": "5", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "columns": "[{\"field\": \"sku\", \"label\": \"Sku\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantityInStock\", \"label\": \"Quantity in stock\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reorderLevel\", \"label\": \"Reorder level\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-product-dashboard", "data-method-buttons": ""}
-)
-table_product_dashboard_binding = None
-try:
-    table_product_dashboard_binding = build_data_binding(domain_model, "Product", name="ProductDataBinding")
-except NameError:
-    pass
-table_product_dashboard.data_binding = table_product_dashboard_binding
-div_13 = ViewContainer(
-    name="div_13",
-    description="div container",
-    view_elements={table_product_dashboard},
-    component_id="container_div_13",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-section_4 = ViewContainer(
-    name="section_4",
-    description="section container",
-    view_elements={div_12, div_13},
-    component_id="container_section_4",
-    tag_name="section",
-    display_order=3,
-    css_classes=["app-content"]
-)
-a_8 = Link(
-    name="a_8",
-    description="Link element",
-    label="View all movements →",
-    url="/stock-movements",
-    tag_name="a",
-    display_order=0,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/stock-movements"}
-)
-div_14 = ViewContainer(
-    name="div_14",
-    description="div container",
-    view_elements={a_8},
-    component_id="container_div_14",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-section-head"]
-)
-table_stockmovement_dashboard_col_0 = FieldColumn(label="Date", field=StockMovement_date)
-table_stockmovement_dashboard_col_1 = FieldColumn(label="Quantity", field=StockMovement_quantity)
-table_stockmovement_dashboard_col_2 = FieldColumn(label="Direction", field=StockMovement_direction)
-table_stockmovement_dashboard = Table(
-    name="table_stockmovement_dashboard",
-    title="Movement log",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=False,
-    columns=[table_stockmovement_dashboard_col_0, table_stockmovement_dashboard_col_1, table_stockmovement_dashboard_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-stockmovement-dashboard",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Movement log", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "false", "rows-per-page": "5", "data-source": "951d7ba6-3ef3-4b37-b37b-9903314894d1", "columns": "[{\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantity\", \"label\": \"Quantity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"direction\", \"label\": \"Direction\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-stockmovement-dashboard", "data-method-buttons": ""}
-)
-table_stockmovement_dashboard_binding = None
-try:
-    table_stockmovement_dashboard_binding = build_data_binding(domain_model, "StockMovement", name="StockMovementDataBinding")
-except NameError:
-    pass
-table_stockmovement_dashboard.data_binding = table_stockmovement_dashboard_binding
-div_15 = ViewContainer(
-    name="div_15",
-    description="div container",
-    view_elements={table_stockmovement_dashboard},
-    component_id="container_div_15",
-    tag_name="div",
-    display_order=1,
-    css_classes=["ds-card"]
-)
-section_5 = ViewContainer(
-    name="section_5",
-    description="section container",
-    view_elements={div_14, div_15},
-    component_id="container_section_5",
-    tag_name="section",
-    display_order=4,
-    css_classes=["app-content"]
-)
-main = ViewContainer(
-    name="main",
-    description="main container",
-    view_elements={section, section_2, section_3, section_4, section_5},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper.view_elements = {nav, main}
-
-
-# Screen: wrapper_2
-wrapper_2 = Screen(name="wrapper_2", description="Warehouses", view_elements=set(), route_path="/warehouses", screen_size="Medium")
-wrapper_2_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_2_styling_pos = Position()
-wrapper_2_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_2_styling = Styling(size=wrapper_2_styling_size, position=wrapper_2_styling_pos, color=wrapper_2_styling_color)
-wrapper_2.styling = wrapper_2_styling
-wrapper_2.component_id = "page-warehouses"
-text_2 = Text(
-    name="text_2",
-    content="StockBoard",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
-)
-link_7 = Link(
-    name="link_7",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_8 = Link(
-    name="link_8",
-    description="Link element",
-    label="Warehouses",
-    url="/warehouses",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
-)
-link_9 = Link(
-    name="link_9",
-    description="Link element",
-    label="Products",
-    url="/products",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=2,
-    custom_attributes={"href": "/products", "data-navigate-to": "products"}
-)
-link_10 = Link(
-    name="link_10",
-    description="Link element",
-    label="Stock Movements",
-    url="/stock-movements",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=3,
-    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
-)
-link_11 = Link(
-    name="link_11",
-    description="Link element",
-    label="Staff",
-    url="/staff",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=4,
-    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
-)
-link_12 = Link(
-    name="link_12",
-    description="Link element",
-    label="Suppliers",
-    url="/suppliers",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=5,
-    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
-)
-component_2 = ViewContainer(
-    name="Component_2",
-    description=" component",
-    view_elements={link_7, link_8, link_9, link_10, link_11, link_12},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
-)
-component_2_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_2.layout = component_2_layout
-nav_2 = ViewContainer(
-    name="nav_2",
-    description="nav container",
-    view_elements={text_2, component_2},
-    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_2",
-    tag_name="nav",
-    display_order=0,
-    css_classes=["assistant-nav-header"]
-)
-nav_2_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_2.layout = nav_2_layout
-a_9 = Link(
-    name="a_9",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard"}
-)
-span = Text(
-    name="span",
-    content="/ Warehouses",
-    description="Text element",
-    styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
-    tag_name="span",
-    display_order=1
-)
-div_16 = ViewContainer(
-    name="div_16",
-    description="div container",
-    view_elements={a_9, span},
-    component_id="container_div_16",
-    tag_name="div",
-    display_order=0,
-    css_classes=["app-crumb"]
-)
-p_4 = Text(
-    name="p_4",
-    content="Locations",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-eyebrow"]
-)
-h1_2 = Text(
-    name="h1_2",
-    content="Warehouses",
-    description="Text element",
-    tag_name="h1",
-    display_order=2
-)
-p_5 = Text(
-    name="p_5",
-    content="Manage the locations that hold your inventory. Select a row to edit its details.",
-    description="Text element",
-    tag_name="p",
-    display_order=3
-)
-a_10 = Link(
-    name="a_10",
-    description="Link element",
-    label="Browse products →",
-    url="/products",
-    tag_name="a",
-    display_order=0,
-    css_classes=["app-link"],
-    custom_attributes={"href": "/products"}
-)
-div_17 = ViewContainer(
-    name="div_17",
-    description="div container",
-    view_elements={a_10},
-    component_id="container_div_17",
-    tag_name="div",
-    display_order=4,
-    css_classes=["app-actions"]
-)
-section_6 = ViewContainer(
-    name="section_6",
-    description="section container",
-    view_elements={div_16, p_4, h1_2, p_5, div_17},
-    component_id="container_section_6",
-    tag_name="section",
-    display_order=0,
-    css_classes=["app-intro"]
-)
-table_warehouse_warehouses_col_0 = FieldColumn(label="Name", field=Warehouse_name)
-table_warehouse_warehouses_col_1 = FieldColumn(label="City", field=Warehouse_city)
-table_warehouse_warehouses = Table(
-    name="table_warehouse_warehouses",
-    title="Warehouse directory",
-    show_header=True,
-    striped_rows=False,
-    show_pagination=True,
-    rows_per_page=5,
-    action_buttons=True,
-    columns=[table_warehouse_warehouses_col_0, table_warehouse_warehouses_col_1],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
-    component_id="table-warehouse-warehouses",
-    display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Warehouse directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"city\", \"label\": \"City\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-warehouse-warehouses", "data-method-buttons": ""}
-)
-table_warehouse_warehouses_binding = None
-try:
-    table_warehouse_warehouses_binding = build_data_binding(domain_model, "Warehouse", name="WarehouseDataBinding")
-except NameError:
-    pass
-table_warehouse_warehouses.data_binding = table_warehouse_warehouses_binding
-div_18 = ViewContainer(
-    name="div_18",
-    description="div container",
-    view_elements={table_warehouse_warehouses},
-    component_id="container_div_18",
-    tag_name="div",
-    display_order=0,
-    css_classes=["ds-card"]
-)
-p_6 = Text(
-    name="p_6",
-    content="Use the table controls to add, edit or remove a warehouse. Review assigned products before removing a location.",
-    description="Text element",
-    tag_name="p",
-    display_order=1,
-    css_classes=["app-note"]
-)
-section_7 = ViewContainer(
-    name="section_7",
-    description="section container",
-    view_elements={div_18, p_6},
-    component_id="container_section_7",
-    tag_name="section",
-    display_order=1,
-    css_classes=["app-content"]
-)
-main_2 = ViewContainer(
-    name="main_2",
-    description="main container",
-    view_elements={section_6, section_7},
-    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_2",
-    tag_name="main",
-    display_order=1,
-    css_classes=["assistant-main"]
-)
-wrapper_2.view_elements = {nav_2, main_2}
-
-
-# Screen: wrapper_3
-wrapper_3 = Screen(name="wrapper_3", description="Products", view_elements=set(), route_path="/products", screen_size="Medium")
-wrapper_3_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_3_styling_pos = Position()
-wrapper_3_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_3_styling = Styling(size=wrapper_3_styling_size, position=wrapper_3_styling_pos, color=wrapper_3_styling_color)
-wrapper_3.styling = wrapper_3_styling
-wrapper_3.component_id = "page-products"
-text_3 = Text(
-    name="text_3",
-    content="StockBoard",
-    description="Text element",
-    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
-)
-link_13 = Link(
-    name="link_13",
-    description="Link element",
-    label="Dashboard",
-    url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
-)
-link_14 = Link(
-    name="link_14",
-    description="Link element",
-    label="Warehouses",
-    url="/warehouses",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
-    tag_name="a",
-    display_order=1,
-    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
-)
-link_15 = Link(
-    name="link_15",
+iwdkyk = Link(
+    name="iwdkyk",
     description="Link element",
     label="Products",
     url="/products",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="iwdkyk",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/products", "data-navigate-to": "products"}
+    custom_attributes={"href": "/products", "data-navigate-to": "products", "id": "iwdkyk"}
 )
-link_16 = Link(
-    name="link_16",
+imt05a = Link(
+    name="imt05a",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="imt05a",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements", "id": "imt05a"}
 )
-link_17 = Link(
-    name="link_17",
+i9gdwl = Link(
+    name="i9gdwl",
     description="Link element",
     label="Staff",
     url="/staff",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i9gdwl",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff", "id": "i9gdwl"}
 )
-link_18 = Link(
-    name="link_18",
+iopxaf = Link(
+    name="iopxaf",
     description="Link element",
     label="Suppliers",
     url="/suppliers",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iopxaf",
     tag_name="a",
     display_order=5,
-    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers", "id": "iopxaf"}
 )
-component_3 = ViewContainer(
-    name="Component_3",
+ib1ysi = ViewContainer(
+    name="ib1ysi",
     description=" component",
-    view_elements={link_13, link_14, link_15, link_16, link_17, link_18},
+    view_elements={i2ix0i, im2we5, iwdkyk, imt05a, i9gdwl, iopxaf},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="ib1ysi",
+    display_order=1,
+    custom_attributes={"id": "ib1ysi"}
 )
-component_3_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_3.layout = component_3_layout
-nav_3 = ViewContainer(
-    name="nav_3",
+ib1ysi_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+ib1ysi.layout = ib1ysi_layout
+iwjo3f = ViewContainer(
+    name="iwjo3f",
     description="nav container",
-    view_elements={text_3, component_3},
+    view_elements={ik995q, ib1ysi},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_3",
+    component_id="iwjo3f",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "iwjo3f"}
 )
-nav_3_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_3.layout = nav_3_layout
+iwjo3f_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+iwjo3f.layout = iwjo3f_layout
 a_11 = Link(
     name="a_11",
     description="Link element",
@@ -1055,20 +272,20 @@ a_11 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard"}
 )
-span_2 = Text(
-    name="span_2",
+i0yvsw = Text(
+    name="i0yvsw",
     content="/ Products",
     description="Text element",
     styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
+    component_id="i0yvsw",
     tag_name="span",
-    display_order=1
+    display_order=1,
+    custom_attributes={"id": "i0yvsw"}
 )
-div_19 = ViewContainer(
-    name="div_19",
-    description="div container",
-    view_elements={a_11, span_2},
-    component_id="container_div_19",
-    tag_name="div",
+component_19 = ViewContainer(
+    name="Component_19",
+    description=" component",
+    view_elements={a_11, i0yvsw},
     display_order=0,
     css_classes=["app-crumb"]
 )
@@ -1104,19 +321,17 @@ a_12 = Link(
     css_classes=["app-link"],
     custom_attributes={"href": "/stock-movements"}
 )
-div_20 = ViewContainer(
-    name="div_20",
-    description="div container",
+component_20 = ViewContainer(
+    name="Component_20",
+    description=" component",
     view_elements={a_12},
-    component_id="container_div_20",
-    tag_name="div",
     display_order=4,
     css_classes=["app-actions"]
 )
 section_8 = ViewContainer(
     name="section_8",
     description="section container",
-    view_elements={div_19, p_7, h1_3, p_8, div_20},
+    view_elements={component_19, p_7, h1_3, p_8, component_20},
     component_id="container_section_8",
     tag_name="section",
     display_order=0,
@@ -1130,17 +345,17 @@ table_product_products_col_4 = FieldColumn(label="Reorder level", field=Product_
 table_product_products = Table(
     name="table_product_products",
     title="Product inventory",
+    primary_color="#2c3e50",
     show_header=True,
     striped_rows=False,
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
     columns=[table_product_products_col_0, table_product_products_col_1, table_product_products_col_2, table_product_products_col_3, table_product_products_col_4],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
     component_id="table-product-products",
     display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Product inventory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "columns": "[{\"field\": \"sku\", \"label\": \"Sku\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"unitPrice\", \"label\": \"Unit price\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantityInStock\", \"label\": \"Quantity in stock\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reorderLevel\", \"label\": \"Reorder level\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-product-products", "data-method-buttons": ""}
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Product inventory", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"sku\", \"label\": \"Sku\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"unitPrice\", \"label\": \"Unit price\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantityInStock\", \"label\": \"Quantity in stock\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reorderLevel\", \"label\": \"Reorder level\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-product-products", "data-method-buttons": ""}
 )
 table_product_products_binding = None
 try:
@@ -1148,12 +363,10 @@ try:
 except NameError:
     pass
 table_product_products.data_binding = table_product_products_binding
-div_21 = ViewContainer(
-    name="div_21",
-    description="div container",
+component_21 = ViewContainer(
+    name="Component_21",
+    description=" component",
     view_elements={table_product_products},
-    component_id="container_div_21",
-    tag_name="div",
     display_order=0,
     css_classes=["ds-card"]
 )
@@ -1164,133 +377,385 @@ p_9 = Text(
     tag_name="p",
     display_order=0
 )
-div_22 = ViewContainer(
-    name="div_22",
-    description="div container",
+component_22 = ViewContainer(
+    name="Component_22",
+    description=" component",
     view_elements={p_9},
-    component_id="container_div_22",
-    tag_name="div",
     display_order=1,
     css_classes=["app-callout"]
 )
 section_9 = ViewContainer(
     name="section_9",
     description="section container",
-    view_elements={div_21, div_22},
+    view_elements={component_21, component_22},
     component_id="container_section_9",
     tag_name="section",
     display_order=1,
     css_classes=["app-content"]
 )
-main_3 = ViewContainer(
-    name="main_3",
+irlgnt = ViewContainer(
+    name="irlgnt",
     description="main container",
     view_elements={section_8, section_9},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_3",
+    component_id="irlgnt",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "irlgnt"}
 )
-wrapper_3.view_elements = {nav_3, main_3}
+i0axhm.view_elements = {iwjo3f, irlgnt}
 
 
-# Screen: wrapper_4
-wrapper_4 = Screen(name="wrapper_4", description="Stock Movements", view_elements=set(), route_path="/stock-movements", screen_size="Medium")
-wrapper_4_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_4_styling_pos = Position()
-wrapper_4_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_4_styling = Styling(size=wrapper_4_styling_size, position=wrapper_4_styling_pos, color=wrapper_4_styling_color)
-wrapper_4.styling = wrapper_4_styling
-wrapper_4.component_id = "page-stock-movements"
-text_4 = Text(
-    name="text_4",
+# Screen: impmv
+impmv = Screen(name="impmv", description="Warehouses", view_elements=set(), route_path="/warehouses", screen_size="Medium")
+impmv_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+impmv_styling_pos = Position()
+impmv_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+impmv_styling = Styling(size=impmv_styling_size, position=impmv_styling_pos, color=impmv_styling_color)
+impmv.styling = impmv_styling
+impmv.component_id = "page-warehouses"
+ik6k3 = Text(
+    name="ik6k3",
     content="StockBoard",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="ik6k3",
+    display_order=0,
+    custom_attributes={"id": "ik6k3"}
 )
-link_19 = Link(
-    name="link_19",
+i9u3s = Link(
+    name="i9u3s",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i9u3s",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i9u3s"}
 )
-link_20 = Link(
-    name="link_20",
+i60gu = Link(
+    name="i60gu",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="i60gu",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses", "id": "i60gu"}
 )
-link_21 = Link(
-    name="link_21",
+iocxk = Link(
+    name="iocxk",
     description="Link element",
     label="Products",
     url="/products",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iocxk",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/products", "data-navigate-to": "products"}
+    custom_attributes={"href": "/products", "data-navigate-to": "products", "id": "iocxk"}
 )
-link_22 = Link(
-    name="link_22",
+ii7c6 = Link(
+    name="ii7c6",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ii7c6",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements", "id": "ii7c6"}
 )
-link_23 = Link(
-    name="link_23",
+igrll = Link(
+    name="igrll",
     description="Link element",
     label="Staff",
     url="/staff",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="igrll",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff", "id": "igrll"}
 )
-link_24 = Link(
-    name="link_24",
+i4mb1 = Link(
+    name="i4mb1",
     description="Link element",
     label="Suppliers",
     url="/suppliers",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i4mb1",
     tag_name="a",
     display_order=5,
-    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers", "id": "i4mb1"}
 )
-component_4 = ViewContainer(
-    name="Component_4",
+icl4r = ViewContainer(
+    name="icl4r",
     description=" component",
-    view_elements={link_19, link_20, link_21, link_22, link_23, link_24},
+    view_elements={i9u3s, i60gu, iocxk, ii7c6, igrll, i4mb1},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="icl4r",
+    display_order=1,
+    custom_attributes={"id": "icl4r"}
 )
-component_4_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_4.layout = component_4_layout
-nav_4 = ViewContainer(
-    name="nav_4",
+icl4r_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+icl4r.layout = icl4r_layout
+iaxpl = ViewContainer(
+    name="iaxpl",
     description="nav container",
-    view_elements={text_4, component_4},
+    view_elements={ik6k3, icl4r},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_4",
+    component_id="iaxpl",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "iaxpl"}
 )
-nav_4_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_4.layout = nav_4_layout
+iaxpl_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+iaxpl.layout = iaxpl_layout
+a_9 = Link(
+    name="a_9",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard"}
+)
+iem4dd = Text(
+    name="iem4dd",
+    content="/ Warehouses",
+    description="Text element",
+    styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
+    component_id="iem4dd",
+    tag_name="span",
+    display_order=1,
+    custom_attributes={"id": "iem4dd"}
+)
+component_16 = ViewContainer(
+    name="Component_16",
+    description=" component",
+    view_elements={a_9, iem4dd},
+    display_order=0,
+    css_classes=["app-crumb"]
+)
+p_4 = Text(
+    name="p_4",
+    content="Locations",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-eyebrow"]
+)
+h1_2 = Text(
+    name="h1_2",
+    content="Warehouses",
+    description="Text element",
+    tag_name="h1",
+    display_order=2
+)
+p_5 = Text(
+    name="p_5",
+    content="Manage the locations that hold your inventory. Select a row to edit its details.",
+    description="Text element",
+    tag_name="p",
+    display_order=3
+)
+a_10 = Link(
+    name="a_10",
+    description="Link element",
+    label="Browse products →",
+    url="/products",
+    tag_name="a",
+    display_order=0,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/products"}
+)
+component_17 = ViewContainer(
+    name="Component_17",
+    description=" component",
+    view_elements={a_10},
+    display_order=4,
+    css_classes=["app-actions"]
+)
+section_6 = ViewContainer(
+    name="section_6",
+    description="section container",
+    view_elements={component_16, p_4, h1_2, p_5, component_17},
+    component_id="container_section_6",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-intro"]
+)
+table_warehouse_warehouses_col_0 = FieldColumn(label="Name", field=Warehouse_name)
+table_warehouse_warehouses_col_1 = FieldColumn(label="City", field=Warehouse_city)
+table_warehouse_warehouses = Table(
+    name="table_warehouse_warehouses",
+    title="Warehouse directory",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=True,
+    columns=[table_warehouse_warehouses_col_0, table_warehouse_warehouses_col_1],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-warehouse-warehouses",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Warehouse directory", "data-source": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"city\", \"label\": \"City\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-warehouse-warehouses", "data-method-buttons": ""}
+)
+table_warehouse_warehouses_binding = None
+try:
+    table_warehouse_warehouses_binding = build_data_binding(domain_model, "Warehouse", name="WarehouseDataBinding")
+except NameError:
+    pass
+table_warehouse_warehouses.data_binding = table_warehouse_warehouses_binding
+component_18 = ViewContainer(
+    name="Component_18",
+    description=" component",
+    view_elements={table_warehouse_warehouses},
+    display_order=0,
+    css_classes=["ds-card"]
+)
+p_6 = Text(
+    name="p_6",
+    content="Use the table controls to add, edit or remove a warehouse. Review assigned products before removing a location.",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-note"]
+)
+section_7 = ViewContainer(
+    name="section_7",
+    description="section container",
+    view_elements={component_18, p_6},
+    component_id="container_section_7",
+    tag_name="section",
+    display_order=1,
+    css_classes=["app-content"]
+)
+ihoo69 = ViewContainer(
+    name="ihoo69",
+    description="main container",
+    view_elements={section_6, section_7},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="ihoo69",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "ihoo69"}
+)
+impmv.view_elements = {iaxpl, ihoo69}
+
+
+# Screen: in7iqf
+in7iqf = Screen(name="in7iqf", description="Stock Movements", view_elements=set(), route_path="/stock-movements", screen_size="Medium")
+in7iqf_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+in7iqf_styling_pos = Position()
+in7iqf_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+in7iqf_styling = Styling(size=in7iqf_styling_size, position=in7iqf_styling_pos, color=in7iqf_styling_color)
+in7iqf.styling = in7iqf_styling
+in7iqf.component_id = "page-stock-movements"
+i4j1go = Text(
+    name="i4j1go",
+    content="StockBoard",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
+    component_id="i4j1go",
+    display_order=0,
+    custom_attributes={"id": "i4j1go"}
+)
+ilgbgl = Link(
+    name="ilgbgl",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ilgbgl",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "ilgbgl"}
+)
+irchcx = Link(
+    name="irchcx",
+    description="Link element",
+    label="Warehouses",
+    url="/warehouses",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="irchcx",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses", "id": "irchcx"}
+)
+isftkm = Link(
+    name="isftkm",
+    description="Link element",
+    label="Products",
+    url="/products",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="isftkm",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/products", "data-navigate-to": "products", "id": "isftkm"}
+)
+i348gg = Link(
+    name="i348gg",
+    description="Link element",
+    label="Stock Movements",
+    url="/stock-movements",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="i348gg",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements", "id": "i348gg"}
+)
+ifxacj = Link(
+    name="ifxacj",
+    description="Link element",
+    label="Staff",
+    url="/staff",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ifxacj",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff", "id": "ifxacj"}
+)
+ipbmra = Link(
+    name="ipbmra",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ipbmra",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers", "id": "ipbmra"}
+)
+i4thgu = ViewContainer(
+    name="i4thgu",
+    description=" component",
+    view_elements={ilgbgl, irchcx, isftkm, i348gg, ifxacj, ipbmra},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="i4thgu",
+    display_order=1,
+    custom_attributes={"id": "i4thgu"}
+)
+i4thgu_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+i4thgu.layout = i4thgu_layout
+iocph9 = ViewContainer(
+    name="iocph9",
+    description="nav container",
+    view_elements={i4j1go, i4thgu},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="iocph9",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "iocph9"}
+)
+iocph9_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+iocph9.layout = iocph9_layout
 a_13 = Link(
     name="a_13",
     description="Link element",
@@ -1300,20 +765,20 @@ a_13 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard"}
 )
-span_3 = Text(
-    name="span_3",
+inqwtf = Text(
+    name="inqwtf",
     content="/ Stock Movements",
     description="Text element",
     styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
+    component_id="inqwtf",
     tag_name="span",
-    display_order=1
+    display_order=1,
+    custom_attributes={"id": "inqwtf"}
 )
-div_23 = ViewContainer(
-    name="div_23",
-    description="div container",
-    view_elements={a_13, span_3},
-    component_id="container_div_23",
-    tag_name="div",
+component_23 = ViewContainer(
+    name="Component_23",
+    description=" component",
+    view_elements={a_13, inqwtf},
     display_order=0,
     css_classes=["app-crumb"]
 )
@@ -1349,19 +814,17 @@ a_14 = Link(
     css_classes=["app-link"],
     custom_attributes={"href": "/products"}
 )
-div_24 = ViewContainer(
-    name="div_24",
-    description="div container",
+component_24 = ViewContainer(
+    name="Component_24",
+    description=" component",
     view_elements={a_14},
-    component_id="container_div_24",
-    tag_name="div",
     display_order=4,
     css_classes=["app-actions"]
 )
 section_10 = ViewContainer(
     name="section_10",
     description="section container",
-    view_elements={div_23, p_10, h1_4, p_11, div_24},
+    view_elements={component_23, p_10, h1_4, p_11, component_24},
     component_id="container_section_10",
     tag_name="section",
     display_order=0,
@@ -1373,17 +836,17 @@ table_stockmovement_stock_movements_col_2 = FieldColumn(label="Direction", field
 table_stockmovement_stock_movements = Table(
     name="table_stockmovement_stock_movements",
     title="Movement records",
+    primary_color="#2c3e50",
     show_header=True,
     striped_rows=False,
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
     columns=[table_stockmovement_stock_movements_col_0, table_stockmovement_stock_movements_col_1, table_stockmovement_stock_movements_col_2],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
     component_id="table-stockmovement-stock-movements",
     display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Movement records", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "951d7ba6-3ef3-4b37-b37b-9903314894d1", "columns": "[{\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantity\", \"label\": \"Quantity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"direction\", \"label\": \"Direction\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-stockmovement-stock-movements", "data-method-buttons": ""}
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Movement records", "data-source": "951d7ba6-3ef3-4b37-b37b-9903314894d1", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantity\", \"label\": \"Quantity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"direction\", \"label\": \"Direction\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-stockmovement-stock-movements", "data-method-buttons": ""}
 )
 table_stockmovement_stock_movements_binding = None
 try:
@@ -1391,149 +854,157 @@ try:
 except NameError:
     pass
 table_stockmovement_stock_movements.data_binding = table_stockmovement_stock_movements_binding
-div_25 = ViewContainer(
-    name="div_25",
-    description="div container",
+component_25 = ViewContainer(
+    name="Component_25",
+    description=" component",
     view_elements={table_stockmovement_stock_movements},
-    component_id="container_div_25",
-    tag_name="div",
     display_order=0,
     css_classes=["ds-card"]
 )
 p_12 = Text(
     name="p_12",
-    content="IN records received units; OUT records dispatched units. Check available product stock before recording a dispatch.",
+    content="Each movement includes its reason: purchase, sale, return or adjustment. IN records received units; OUT records dispatched units. Check available product stock before recording a dispatch.",
     description="Text element",
     tag_name="p",
     display_order=0
 )
-div_26 = ViewContainer(
-    name="div_26",
-    description="div container",
+component_26 = ViewContainer(
+    name="Component_26",
+    description=" component",
     view_elements={p_12},
-    component_id="container_div_26",
-    tag_name="div",
     display_order=1,
     css_classes=["app-callout"]
 )
 section_11 = ViewContainer(
     name="section_11",
     description="section container",
-    view_elements={div_25, div_26},
+    view_elements={component_25, component_26},
     component_id="container_section_11",
     tag_name="section",
     display_order=1,
     css_classes=["app-content"]
 )
-main_4 = ViewContainer(
-    name="main_4",
+iuj7dq = ViewContainer(
+    name="iuj7dq",
     description="main container",
     view_elements={section_10, section_11},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_4",
+    component_id="iuj7dq",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "iuj7dq"}
 )
-wrapper_4.view_elements = {nav_4, main_4}
+in7iqf.view_elements = {iocph9, iuj7dq}
 
 
-# Screen: wrapper_5
-wrapper_5 = Screen(name="wrapper_5", description="Staff", view_elements=set(), route_path="/staff", screen_size="Medium")
-wrapper_5_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_5_styling_pos = Position()
-wrapper_5_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_5_styling = Styling(size=wrapper_5_styling_size, position=wrapper_5_styling_pos, color=wrapper_5_styling_color)
-wrapper_5.styling = wrapper_5_styling
-wrapper_5.component_id = "page-staff"
-text_5 = Text(
-    name="text_5",
+# Screen: inbsu7
+inbsu7 = Screen(name="inbsu7", description="Staff", view_elements=set(), route_path="/staff", screen_size="Medium")
+inbsu7_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+inbsu7_styling_pos = Position()
+inbsu7_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+inbsu7_styling = Styling(size=inbsu7_styling_size, position=inbsu7_styling_pos, color=inbsu7_styling_color)
+inbsu7.styling = inbsu7_styling
+inbsu7.component_id = "page-staff"
+ivxvlx = Text(
+    name="ivxvlx",
     content="StockBoard",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="ivxvlx",
+    display_order=0,
+    custom_attributes={"id": "ivxvlx"}
 )
-link_25 = Link(
-    name="link_25",
+i9tk1o = Link(
+    name="i9tk1o",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i9tk1o",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i9tk1o"}
 )
-link_26 = Link(
-    name="link_26",
+iexm6l = Link(
+    name="iexm6l",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iexm6l",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses", "id": "iexm6l"}
 )
-link_27 = Link(
-    name="link_27",
+iwh0ao = Link(
+    name="iwh0ao",
     description="Link element",
     label="Products",
     url="/products",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iwh0ao",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/products", "data-navigate-to": "products"}
+    custom_attributes={"href": "/products", "data-navigate-to": "products", "id": "iwh0ao"}
 )
-link_28 = Link(
-    name="link_28",
+iof6pv = Link(
+    name="iof6pv",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iof6pv",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements", "id": "iof6pv"}
 )
-link_29 = Link(
-    name="link_29",
+iqx0tg = Link(
+    name="iqx0tg",
     description="Link element",
     label="Staff",
     url="/staff",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="iqx0tg",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff", "id": "iqx0tg"}
 )
-link_30 = Link(
-    name="link_30",
+i54kqa = Link(
+    name="i54kqa",
     description="Link element",
     label="Suppliers",
     url="/suppliers",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i54kqa",
     tag_name="a",
     display_order=5,
-    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers", "id": "i54kqa"}
 )
-component_5 = ViewContainer(
-    name="Component_5",
+irtg7h = ViewContainer(
+    name="irtg7h",
     description=" component",
-    view_elements={link_25, link_26, link_27, link_28, link_29, link_30},
+    view_elements={i9tk1o, iexm6l, iwh0ao, iof6pv, iqx0tg, i54kqa},
     styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    component_id="irtg7h",
+    display_order=1,
+    custom_attributes={"id": "irtg7h"}
 )
-component_5_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_5.layout = component_5_layout
-nav_5 = ViewContainer(
-    name="nav_5",
+irtg7h_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+irtg7h.layout = irtg7h_layout
+ibghwz = ViewContainer(
+    name="ibghwz",
     description="nav container",
-    view_elements={text_5, component_5},
+    view_elements={ivxvlx, irtg7h},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_5",
+    component_id="ibghwz",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "ibghwz"}
 )
-nav_5_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_5.layout = nav_5_layout
+ibghwz_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+ibghwz.layout = ibghwz_layout
 a_15 = Link(
     name="a_15",
     description="Link element",
@@ -1543,20 +1014,20 @@ a_15 = Link(
     display_order=0,
     custom_attributes={"href": "/dashboard"}
 )
-span_4 = Text(
-    name="span_4",
+iiklcq = Text(
+    name="iiklcq",
     content="/ Staff",
     description="Text element",
     styling=Styling(size=Size(margin_left="0.25em"), color=Color(color_palette="default")),
+    component_id="iiklcq",
     tag_name="span",
-    display_order=1
+    display_order=1,
+    custom_attributes={"id": "iiklcq"}
 )
-div_27 = ViewContainer(
-    name="div_27",
-    description="div container",
-    view_elements={a_15, span_4},
-    component_id="container_div_27",
-    tag_name="div",
+component_27 = ViewContainer(
+    name="Component_27",
+    description=" component",
+    view_elements={a_15, iiklcq},
     display_order=0,
     css_classes=["app-crumb"]
 )
@@ -1592,19 +1063,17 @@ a_16 = Link(
     css_classes=["app-link"],
     custom_attributes={"href": "/warehouses"}
 )
-div_28 = ViewContainer(
-    name="div_28",
-    description="div container",
+component_28 = ViewContainer(
+    name="Component_28",
+    description=" component",
     view_elements={a_16},
-    component_id="container_div_28",
-    tag_name="div",
     display_order=4,
     css_classes=["app-actions"]
 )
 section_12 = ViewContainer(
     name="section_12",
     description="section container",
-    view_elements={div_27, p_13, h1_5, p_14, div_28},
+    view_elements={component_27, p_13, h1_5, p_14, component_28},
     component_id="container_section_12",
     tag_name="section",
     display_order=0,
@@ -1617,17 +1086,17 @@ table_staff_staff_col_3 = FieldColumn(label="Role", field=Staff_role)
 table_staff_staff = Table(
     name="table_staff_staff",
     title="Staff directory",
+    primary_color="#2c3e50",
     show_header=True,
     striped_rows=False,
     show_pagination=True,
     rows_per_page=5,
     action_buttons=True,
     columns=[table_staff_staff_col_0, table_staff_staff_col_1, table_staff_staff_col_2, table_staff_staff_col_3],
-    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
     component_id="table-staff-staff",
     display_order=0,
-    css_classes=["table-component"],
-    custom_attributes={"chart-title": "Staff directory", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "action-buttons": "true", "rows-per-page": "5", "data-source": "c02063fa-779e-421d-9e62-8623c4508dd5", "columns": "[{\"field\": \"username\", \"label\": \"Username\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"fullName\", \"label\": \"Full name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"role\", \"label\": \"Role\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-staff-staff", "data-method-buttons": ""}
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Staff directory", "data-source": "c02063fa-779e-421d-9e62-8623c4508dd5", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "true", "columns": "[{\"field\": \"username\", \"label\": \"Username\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"fullName\", \"label\": \"Full name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"email\", \"label\": \"Email\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"role\", \"label\": \"Role\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-staff-staff", "data-method-buttons": ""}
 )
 table_staff_staff_binding = None
 try:
@@ -1635,12 +1104,10 @@ try:
 except NameError:
     pass
 table_staff_staff.data_binding = table_staff_staff_binding
-div_29 = ViewContainer(
-    name="div_29",
-    description="div container",
+component_29 = ViewContainer(
+    name="Component_29",
+    description=" component",
     view_elements={table_staff_staff},
-    component_id="container_div_29",
-    tag_name="div",
     display_order=0,
     css_classes=["ds-card"]
 )
@@ -1655,121 +1122,690 @@ p_15 = Text(
 section_13 = ViewContainer(
     name="section_13",
     description="section container",
-    view_elements={div_29, p_15},
+    view_elements={component_29, p_15},
     component_id="container_section_13",
     tag_name="section",
     display_order=1,
     css_classes=["app-content"]
 )
-main_5 = ViewContainer(
-    name="main_5",
+img2gj = ViewContainer(
+    name="img2gj",
     description="main container",
     view_elements={section_12, section_13},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_5",
+    component_id="img2gj",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "img2gj"}
 )
-wrapper_5.view_elements = {nav_5, main_5}
+inbsu7.view_elements = {ibghwz, img2gj}
 
 
-# Screen: wrapper_6
-wrapper_6 = Screen(name="wrapper_6", description="Suppliers", view_elements=set(), route_path="/suppliers", screen_size="Medium")
-wrapper_6_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
-wrapper_6_styling_pos = Position()
-wrapper_6_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
-wrapper_6_styling = Styling(size=wrapper_6_styling_size, position=wrapper_6_styling_pos, color=wrapper_6_styling_color)
-wrapper_6.styling = wrapper_6_styling
-wrapper_6.component_id = "page-suppliers"
-text_6 = Text(
-    name="text_6",
+# Screen: ipbei
+ipbei = Screen(name="ipbei", description="Dashboard", view_elements=set(), is_main_page=True, route_path="/dashboard", screen_size="Medium")
+ipbei_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+ipbei_styling_pos = Position()
+ipbei_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+ipbei_styling = Styling(size=ipbei_styling_size, position=ipbei_styling_pos, color=ipbei_styling_color)
+ipbei.styling = ipbei_styling
+ipbei.component_id = "page-dashboard"
+i1t04 = Text(
+    name="i1t04",
     content="StockBoard",
     description="Text element",
     styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
-    display_order=0
+    component_id="i1t04",
+    display_order=0,
+    custom_attributes={"id": "i1t04"}
 )
-link_31 = Link(
-    name="link_31",
+i8f5l = Link(
+    name="i8f5l",
     description="Link element",
     label="Dashboard",
     url="/dashboard",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="i8f5l",
     tag_name="a",
     display_order=0,
-    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard"}
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i8f5l"}
 )
-link_32 = Link(
-    name="link_32",
+i56up = Link(
+    name="i56up",
     description="Link element",
     label="Warehouses",
     url="/warehouses",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i56up",
     tag_name="a",
     display_order=1,
-    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses"}
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses", "id": "i56up"}
 )
-link_33 = Link(
-    name="link_33",
+i5pyi = Link(
+    name="i5pyi",
     description="Link element",
     label="Products",
     url="/products",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i5pyi",
     tag_name="a",
     display_order=2,
-    custom_attributes={"href": "/products", "data-navigate-to": "products"}
+    custom_attributes={"href": "/products", "data-navigate-to": "products", "id": "i5pyi"}
 )
-link_34 = Link(
-    name="link_34",
+ich19 = Link(
+    name="ich19",
     description="Link element",
     label="Stock Movements",
     url="/stock-movements",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ich19",
     tag_name="a",
     display_order=3,
-    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements"}
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements", "id": "ich19"}
 )
-link_35 = Link(
-    name="link_35",
+itshd = Link(
+    name="itshd",
     description="Link element",
     label="Staff",
     url="/staff",
     styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="itshd",
     tag_name="a",
     display_order=4,
-    custom_attributes={"href": "/staff", "data-navigate-to": "staff"}
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff", "id": "itshd"}
 )
-link_36 = Link(
-    name="link_36",
+ik74d = Link(
+    name="ik74d",
     description="Link element",
     label="Suppliers",
     url="/suppliers",
-    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="ik74d",
     tag_name="a",
     display_order=5,
-    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers"}
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers", "id": "ik74d"}
+)
+i56mn = ViewContainer(
+    name="i56mn",
+    description=" component",
+    view_elements={i8f5l, i56up, i5pyi, ich19, itshd, ik74d},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="i56mn",
+    display_order=1,
+    custom_attributes={"id": "i56mn"}
+)
+i56mn_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+i56mn.layout = i56mn_layout
+ia3xj = ViewContainer(
+    name="ia3xj",
+    description="nav container",
+    view_elements={i1t04, i56mn},
+    styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
+    component_id="ia3xj",
+    tag_name="nav",
+    display_order=0,
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "ia3xj"}
+)
+ia3xj_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+ia3xj.layout = ia3xj_layout
+p = Text(
+    name="p",
+    content="StockBoard / workspace",
+    description="Text element",
+    tag_name="p",
+    display_order=0,
+    css_classes=["app-eyebrow"]
+)
+h1 = Text(
+    name="h1",
+    content="Operational overview",
+    description="Text element",
+    tag_name="h1",
+    display_order=1
+)
+p_2 = Text(
+    name="p_2",
+    content="Keep warehouses, inventory and stock activity in one clear view.",
+    description="Text element",
+    tag_name="p",
+    display_order=2
+)
+component_2 = ViewContainer(
+    name="Component_2",
+    description=" component",
+    view_elements={p, h1, p_2},
+    display_order=0
+)
+a = Link(
+    name="a",
+    description="Link element",
+    label="Open products →",
+    url="/products",
+    tag_name="a",
+    display_order=1,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/products"}
+)
+component = ViewContainer(
+    name="Component",
+    description=" component",
+    view_elements={component_2, a},
+    display_order=0,
+    css_classes=["app-banner"]
+)
+a_2 = Link(
+    name="a_2",
+    description="Link element",
+    label="Manage products",
+    url="/products",
+    tag_name="a",
+    display_order=0,
+    css_classes=["ds-btn", "ds-btn-primary"],
+    custom_attributes={"href": "/products"}
+)
+a_3 = Link(
+    name="a_3",
+    description="Link element",
+    label="Record a movement →",
+    url="/stock-movements",
+    tag_name="a",
+    display_order=1,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/stock-movements"}
+)
+component_3 = ViewContainer(
+    name="Component_3",
+    description=" component",
+    view_elements={a_2, a_3},
+    display_order=1,
+    css_classes=["app-actions"]
+)
+section = ViewContainer(
+    name="section",
+    description="section container",
+    view_elements={component, component_3},
+    component_id="container_section",
+    tag_name="section",
+    display_order=0,
+    css_classes=["app-intro"]
+)
+h2 = Text(
+    name="h2",
+    content="Warehouses",
+    description="Text element",
+    tag_name="h2",
+    display_order=0,
+    css_classes=["ds-heading"]
+)
+itgtl = MetricCard(
+    name="itgtl",
+    metric_title="Total warehouses",
+    format="number",
+    value_color="#2c3e50",
+    value_size=32,
+    show_trend=False,
+    positive_color="#27ae60",
+    negative_color="#e74c3c",
+    primary_color="#2c3e50",
+    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="itgtl",
+    display_order=0,
+    css_classes=["metric-card-component"],
+    custom_attributes={"metric-title": "Total warehouses", "data-source": "c870d00f-48dc-46f8-8cdb-7afd6e62f34a", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "itgtl"}
+)
+itgtl_binding = None
+try:
+    itgtl_binding = build_data_binding(domain_model, "Warehouse", name="Total_warehouses_binding", aggregation="count")
+except NameError:
+    pass
+itgtl.data_binding = itgtl_binding
+a_4 = Link(
+    name="a_4",
+    description="Link element",
+    label="View warehouses →",
+    url="/warehouses",
+    tag_name="a",
+    display_order=1,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/warehouses"}
 )
 component_6 = ViewContainer(
     name="Component_6",
     description=" component",
-    view_elements={link_31, link_32, link_33, link_34, link_35, link_36},
-    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
-    display_order=1
+    view_elements={itgtl, a_4},
+    display_order=1,
+    css_classes=["ds-card"]
 )
-component_6_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
-component_6.layout = component_6_layout
-nav_6 = ViewContainer(
-    name="nav_6",
+component_5 = ViewContainer(
+    name="Component_5",
+    description=" component",
+    view_elements={h2, component_6},
+    display_order=0,
+    css_classes=["app-metrics", "app-metrics--fit-2"]
+)
+h2_2 = Text(
+    name="h2_2",
+    content="Products",
+    description="Text element",
+    tag_name="h2",
+    display_order=0,
+    css_classes=["ds-heading"]
+)
+i8h8s = MetricCard(
+    name="i8h8s",
+    metric_title="Total products",
+    format="number",
+    value_color="#2c3e50",
+    value_size=32,
+    show_trend=False,
+    positive_color="#27ae60",
+    negative_color="#e74c3c",
+    primary_color="#2c3e50",
+    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="i8h8s",
+    display_order=0,
+    css_classes=["metric-card-component"],
+    custom_attributes={"metric-title": "Total products", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "data-field": "", "aggregation": "count", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "i8h8s"}
+)
+i8h8s_binding = None
+try:
+    i8h8s_binding = build_data_binding(domain_model, "Product", name="Total_products_binding", aggregation="count")
+except NameError:
+    pass
+i8h8s.data_binding = i8h8s_binding
+a_5 = Link(
+    name="a_5",
+    description="Link element",
+    label="View products →",
+    url="/products",
+    tag_name="a",
+    display_order=1,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/products"}
+)
+component_8 = ViewContainer(
+    name="Component_8",
+    description=" component",
+    view_elements={i8h8s, a_5},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+component_7 = ViewContainer(
+    name="Component_7",
+    description=" component",
+    view_elements={h2_2, component_8},
+    display_order=1,
+    css_classes=["app-metrics", "app-metrics--fit-2"]
+)
+h2_3 = Text(
+    name="h2_3",
+    content="Units on hand",
+    description="Text element",
+    tag_name="h2",
+    display_order=0,
+    css_classes=["ds-heading"]
+)
+iz0uf = MetricCard(
+    name="iz0uf",
+    metric_title="On-hand stock (units)",
+    format="number",
+    value_color="#2c3e50",
+    value_size=32,
+    show_trend=False,
+    positive_color="#27ae60",
+    negative_color="#e74c3c",
+    primary_color="#2c3e50",
+    styling=Styling(size=Size(width="100%", margin="8px 0", min_height="140px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default")),
+    component_id="iz0uf",
+    display_order=0,
+    css_classes=["metric-card-component"],
+    custom_attributes={"metric-title": "On-hand stock (units)", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "data-field": "530ef71e-b4f5-4efa-913c-9de531ff94b2", "aggregation": "sum", "data-endpoint": "", "format": "number", "value-color": "#2c3e50", "value-size": "32", "show-trend": "false", "positive-color": "#27ae60", "negative-color": "#e74c3c", "id": "iz0uf"}
+)
+iz0uf_binding = None
+try:
+    iz0uf_binding = build_data_binding(domain_model, "Product", data_field="quantityInStock", name="On_hand_stock_units_binding", aggregation="sum")
+except NameError:
+    pass
+iz0uf.data_binding = iz0uf_binding
+a_6 = Link(
+    name="a_6",
+    description="Link element",
+    label="Review inventory →",
+    url="/products",
+    tag_name="a",
+    display_order=1,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/products"}
+)
+component_10 = ViewContainer(
+    name="Component_10",
+    description=" component",
+    view_elements={iz0uf, a_6},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+component_9 = ViewContainer(
+    name="Component_9",
+    description=" component",
+    view_elements={h2_3, component_10},
+    display_order=2,
+    css_classes=["app-metrics", "app-metrics--fit-2"]
+)
+component_4 = ViewContainer(
+    name="Component_4",
+    description=" component",
+    view_elements={component_5, component_7, component_9},
+    display_order=0,
+    css_classes=["ds-grid-3"]
+)
+section_2 = ViewContainer(
+    name="section_2",
+    description="section container",
+    view_elements={component_4},
+    component_id="container_section_2",
+    tag_name="section",
+    display_order=1,
+    css_classes=["ds-section"]
+)
+h2_4 = Text(
+    name="h2_4",
+    content="Stock movement by direction",
+    description="Text element",
+    tag_name="h2",
+    display_order=0,
+    css_classes=["ds-heading"]
+)
+p_3 = Text(
+    name="p_3",
+    content="Compare units received and dispatched across recorded movements.",
+    description="Text element",
+    tag_name="p",
+    display_order=1,
+    css_classes=["app-note"]
+)
+ir8y6_series_0_binding = None
+try:
+    ir8y6_series_0_binding = build_data_binding(domain_model, "StockMovement", label_field="direction", data_field="quantity", name="StockMovementDataBinding", aggregation="sum")
+except NameError:
+    pass
+ir8y6_series_0_styling_size = Size()
+ir8y6_series_0_styling_pos = Position()
+ir8y6_series_0_styling_color = Color(background_color="#3498db", bar_color="#3498db", color_palette="default", primary_color="#3498db")
+ir8y6_series_0_styling = Styling(size=ir8y6_series_0_styling_size, position=ir8y6_series_0_styling_pos, color=ir8y6_series_0_styling_color)
+ir8y6_series_0 = Series(name="Quantity", label="Quantity", data_binding=ir8y6_series_0_binding, styling=ir8y6_series_0_styling)
+ir8y6 = BarChart(
+    name="ir8y6",
+    series=[ir8y6_series_0],
+    title="Units moved by direction",
+    bar_width=30,
+    orientation="vertical",
+    show_grid=True,
+    show_legend=True,
+    show_tooltip=True,
+    stacked=False,
+    animate=True,
+    legend_position="top",
+    grid_color="#e0e0e0",
+    bar_gap=4,
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="400px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", border_radius="12px")),
+    component_id="ir8y6",
+    display_order=2,
+    css_classes=["bar-chart-component"],
+    custom_attributes={"chart-title": "Units moved by direction", "data-endpoint": "", "bar-width": "30", "orientation": "vertical", "show-grid": "true", "show-legend": "true", "stacked": "false", "series": "[{\"name\": \"Quantity\", \"data-source\": \"951d7ba6-3ef3-4b37-b37b-9903314894d1\", \"color\": \"#3498db\", \"data\": [{\"name\": \"IN\", \"value\": 248, \"color\": null}, {\"name\": \"OUT\", \"value\": 137, \"color\": null}], \"label-field\": \"8c5a9cbf-73cf-4c04-8f46-4a8f51b159ab\", \"data-field\": \"f45a1a61-0325-4de8-98f6-10ee16eeb136\"}]", "aggregation": "sum", "id": "ir8y6"}
+)
+component_11 = ViewContainer(
+    name="Component_11",
+    description=" component",
+    view_elements={h2_4, p_3, ir8y6},
+    display_order=0,
+    css_classes=["ds-card"]
+)
+section_3 = ViewContainer(
+    name="section_3",
+    description="section container",
+    view_elements={component_11},
+    component_id="container_section_3",
+    tag_name="section",
+    display_order=2,
+    css_classes=["app-content"]
+)
+a_7 = Link(
+    name="a_7",
+    description="Link element",
+    label="View all products →",
+    url="/products",
+    tag_name="a",
+    display_order=0,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/products"}
+)
+component_12 = ViewContainer(
+    name="Component_12",
+    description=" component",
+    view_elements={a_7},
+    display_order=0,
+    css_classes=["app-section-head"]
+)
+table_product_dashboard_col_0 = FieldColumn(label="Sku", field=Product_sku)
+table_product_dashboard_col_1 = FieldColumn(label="Name", field=Product_name)
+table_product_dashboard_col_2 = FieldColumn(label="Quantity in stock", field=Product_quantityInStock)
+table_product_dashboard_col_3 = FieldColumn(label="Reorder level", field=Product_reorderLevel)
+table_product_dashboard = Table(
+    name="table_product_dashboard",
+    title="Inventory snapshot",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=False,
+    columns=[table_product_dashboard_col_0, table_product_dashboard_col_1, table_product_dashboard_col_2, table_product_dashboard_col_3],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-product-dashboard",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Inventory snapshot", "data-source": "02198da4-eb1c-4592-bb67-3b3d655a0913", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "false", "columns": "[{\"field\": \"sku\", \"label\": \"Sku\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"name\", \"label\": \"Name\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantityInStock\", \"label\": \"Quantity in stock\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"reorderLevel\", \"label\": \"Reorder level\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-product-dashboard", "data-method-buttons": ""}
+)
+table_product_dashboard_binding = None
+try:
+    table_product_dashboard_binding = build_data_binding(domain_model, "Product", name="ProductDataBinding")
+except NameError:
+    pass
+table_product_dashboard.data_binding = table_product_dashboard_binding
+component_13 = ViewContainer(
+    name="Component_13",
+    description=" component",
+    view_elements={table_product_dashboard},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+section_4 = ViewContainer(
+    name="section_4",
+    description="section container",
+    view_elements={component_12, component_13},
+    component_id="container_section_4",
+    tag_name="section",
+    display_order=3,
+    css_classes=["app-content"]
+)
+a_8 = Link(
+    name="a_8",
+    description="Link element",
+    label="View all movements →",
+    url="/stock-movements",
+    tag_name="a",
+    display_order=0,
+    css_classes=["app-link"],
+    custom_attributes={"href": "/stock-movements"}
+)
+component_14 = ViewContainer(
+    name="Component_14",
+    description=" component",
+    view_elements={a_8},
+    display_order=0,
+    css_classes=["app-section-head"]
+)
+table_stockmovement_dashboard_col_0 = FieldColumn(label="Date", field=StockMovement_date)
+table_stockmovement_dashboard_col_1 = FieldColumn(label="Quantity", field=StockMovement_quantity)
+table_stockmovement_dashboard_col_2 = FieldColumn(label="Direction", field=StockMovement_direction)
+table_stockmovement_dashboard = Table(
+    name="table_stockmovement_dashboard",
+    title="Movement log",
+    primary_color="#2c3e50",
+    show_header=True,
+    striped_rows=False,
+    show_pagination=True,
+    rows_per_page=5,
+    action_buttons=False,
+    columns=[table_stockmovement_dashboard_col_0, table_stockmovement_dashboard_col_1, table_stockmovement_dashboard_col_2],
+    styling=Styling(size=Size(width="100%", margin="12px 0", min_height="300px", unit_size=UnitSize.PERCENTAGE), color=Color(color_palette="default", primary_color="#2c3e50", border_radius="12px")),
+    component_id="table-stockmovement-dashboard",
+    display_order=0,
+    custom_attributes={"chart-color": "#2c3e50", "chart-title": "Movement log", "data-source": "951d7ba6-3ef3-4b37-b37b-9903314894d1", "show-header": "true", "striped-rows": "false", "show-pagination": "true", "rows-per-page": "5", "action-buttons": "false", "columns": "[{\"field\": \"date\", \"label\": \"Date\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"quantity\", \"label\": \"Quantity\", \"columnType\": \"field\", \"_expanded\": false}, {\"field\": \"direction\", \"label\": \"Direction\", \"columnType\": \"field\", \"_expanded\": false}]", "id": "table-stockmovement-dashboard", "data-method-buttons": ""}
+)
+table_stockmovement_dashboard_binding = None
+try:
+    table_stockmovement_dashboard_binding = build_data_binding(domain_model, "StockMovement", name="StockMovementDataBinding")
+except NameError:
+    pass
+table_stockmovement_dashboard.data_binding = table_stockmovement_dashboard_binding
+component_15 = ViewContainer(
+    name="Component_15",
+    description=" component",
+    view_elements={table_stockmovement_dashboard},
+    display_order=1,
+    css_classes=["ds-card"]
+)
+section_5 = ViewContainer(
+    name="section_5",
+    description="section container",
+    view_elements={component_14, component_15},
+    component_id="container_section_5",
+    tag_name="section",
+    display_order=4,
+    css_classes=["app-content"]
+)
+i1l0f = ViewContainer(
+    name="i1l0f",
+    description="main container",
+    view_elements={section, section_2, section_3, section_4, section_5},
+    styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
+    component_id="i1l0f",
+    tag_name="main",
+    display_order=1,
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "i1l0f"}
+)
+ipbei.view_elements = {ia3xj, i1l0f}
+
+
+# Screen: iqoteq
+iqoteq = Screen(name="iqoteq", description="Suppliers", view_elements=set(), route_path="/suppliers", screen_size="Medium")
+iqoteq_styling_size = Size(font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif", min_height="100vh")
+iqoteq_styling_pos = Position()
+iqoteq_styling_color = Color(background_color="#eef1f0", text_color="#1f2933", color_palette="default")
+iqoteq_styling = Styling(size=iqoteq_styling_size, position=iqoteq_styling_pos, color=iqoteq_styling_color)
+iqoteq.styling = iqoteq_styling
+iqoteq.component_id = "page-suppliers"
+ime84j = Text(
+    name="ime84j",
+    content="StockBoard",
+    description="Text element",
+    styling=Styling(size=Size(font_size="1.25rem", font_weight="700", letter_spacing="-0.01em"), color=Color(text_color="#1f2933", color_palette="default")),
+    component_id="ime84j",
+    display_order=0,
+    custom_attributes={"id": "ime84j"}
+)
+i4l8ca = Link(
+    name="i4l8ca",
+    description="Link element",
+    label="Dashboard",
+    url="/dashboard",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i4l8ca",
+    tag_name="a",
+    display_order=0,
+    custom_attributes={"href": "/dashboard", "data-navigate-to": "dashboard", "id": "i4l8ca"}
+)
+i45nur = Link(
+    name="i45nur",
+    description="Link element",
+    label="Warehouses",
+    url="/warehouses",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i45nur",
+    tag_name="a",
+    display_order=1,
+    custom_attributes={"href": "/warehouses", "data-navigate-to": "warehouses", "id": "i45nur"}
+)
+i8fcsu = Link(
+    name="i8fcsu",
+    description="Link element",
+    label="Products",
+    url="/products",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i8fcsu",
+    tag_name="a",
+    display_order=2,
+    custom_attributes={"href": "/products", "data-navigate-to": "products", "id": "i8fcsu"}
+)
+i92eky = Link(
+    name="i92eky",
+    description="Link element",
+    label="Stock Movements",
+    url="/stock-movements",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="i92eky",
+    tag_name="a",
+    display_order=3,
+    custom_attributes={"href": "/stock-movements", "data-navigate-to": "stock-movements", "id": "i92eky"}
+)
+iua114 = Link(
+    name="iua114",
+    description="Link element",
+    label="Staff",
+    url="/staff",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="500", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="transparent", text_color="#5f6c66", color_palette="default", border_radius="4px")),
+    component_id="iua114",
+    tag_name="a",
+    display_order=4,
+    custom_attributes={"href": "/staff", "data-navigate-to": "staff", "id": "iua114"}
+)
+iomozo = Link(
+    name="iomozo",
+    description="Link element",
+    label="Suppliers",
+    url="/suppliers",
+    styling=Styling(size=Size(padding="8px 16px", font_size="0.9rem", font_weight="600", text_decoration="none"), position=Position(transition="all 0.2s"), color=Color(background_color="rgba(14, 92, 67, 0.1)", text_color="#0e5c43", color_palette="default", border_radius="4px")),
+    component_id="iomozo",
+    tag_name="a",
+    display_order=5,
+    custom_attributes={"href": "/suppliers", "data-navigate-to": "suppliers", "id": "iomozo"}
+)
+idwkvj = ViewContainer(
+    name="idwkvj",
+    description=" component",
+    view_elements={i4l8ca, i45nur, i8fcsu, i92eky, iua114, iomozo},
+    styling=Styling(position=Position(display="flex"), color=Color(color_palette="default"), layout=Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")),
+    component_id="idwkvj",
+    display_order=1,
+    custom_attributes={"id": "idwkvj"}
+)
+idwkvj_layout = Layout(layout_type=LayoutType.FLEX, align_items="center", gap="4px")
+idwkvj.layout = idwkvj_layout
+id4jgw = ViewContainer(
+    name="id4jgw",
     description="nav container",
-    view_elements={text_6, component_6},
+    view_elements={ime84j, idwkvj},
     styling=Styling(size=Size(height="64px", padding="0 32px", font_family="\'Inter\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif"), position=Position(p_type=PositionType.STICKY, top="0", z_index=50, display="flex"), color=Color(background_color="#ffffff", color_palette="default", border_bottom="1px solid #d3d9d6", box_shadow="0 1px 3px rgba(0,0,0,0.06)"), layout=Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")),
-    component_id="container_nav_6",
+    component_id="id4jgw",
     tag_name="nav",
     display_order=0,
-    css_classes=["assistant-nav-header"]
+    css_classes=["assistant-nav-header"],
+    custom_attributes={"id": "id4jgw"}
 )
-nav_6_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
-nav_6.layout = nav_6_layout
+id4jgw_layout = Layout(layout_type=LayoutType.FLEX, justify_content="space-between", align_items="center")
+id4jgw.layout = id4jgw_layout
 h1_6 = Text(
     name="h1_6",
     content="Suppliers",
@@ -1954,39 +1990,38 @@ table = ViewContainer(
     display_order=0,
     css_classes=["ds-table"]
 )
-div_30 = ViewContainer(
-    name="div_30",
-    description="div container",
+component_30 = ViewContainer(
+    name="Component_30",
+    description=" component",
     view_elements={table},
-    component_id="container_div_30",
-    tag_name="div",
     display_order=2,
     css_classes=["ds-card"]
 )
 section_14 = ViewContainer(
     name="section_14",
     description="section container",
-    view_elements={h1_6, p_16, div_30},
+    view_elements={h1_6, p_16, component_30},
     component_id="container_section_14",
     tag_name="section",
     display_order=0,
     css_classes=["ds-section"]
 )
-main_6 = ViewContainer(
-    name="main_6",
+i1p1n7 = ViewContainer(
+    name="i1p1n7",
     description="main container",
     view_elements={section_14},
     styling=Styling(size=Size(padding="24px 16px", margin="0 auto", max_width="1200px"), color=Color(color_palette="default")),
-    component_id="container_main_6",
+    component_id="i1p1n7",
     tag_name="main",
     display_order=1,
-    css_classes=["assistant-main"]
+    css_classes=["assistant-main"],
+    custom_attributes={"id": "i1p1n7"}
 )
-wrapper_6.view_elements = {nav_6, main_6}
+iqoteq.view_elements = {id4jgw, i1p1n7}
 
 gui_module = Module(
     name="GUI_Module",
-    screens={wrapper, wrapper_2, wrapper_3, wrapper_4, wrapper_5, wrapper_6}
+    screens={i0axhm, impmv, in7iqf, inbsu7, ipbei, iqoteq}
 )
 
 # GUI Model

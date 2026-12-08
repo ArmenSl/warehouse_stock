@@ -8,6 +8,7 @@
 // already a class or enumeration of the model gets a number (`TaskCreate2`).
 
 export type MovementDirection = "IN" | "OUT";
+export type MovementReason = "purchase" | "sale" | "return" | "adjustment";
 /** Product as every read returns it. */
 export interface Product {
   id: number;
@@ -91,6 +92,7 @@ export interface StockMovement {
   date: string;
   direction: MovementDirection;
   quantity: number;
+  reason: MovementReason;
   performedBy_id: number;
   product_id: number;
 }
@@ -100,6 +102,7 @@ export interface StockMovementCreate {
   date: string;
   direction: MovementDirection;
   quantity: number;
+  reason: MovementReason;
   performedBy: number;
   product: number;
 }

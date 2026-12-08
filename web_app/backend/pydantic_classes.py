@@ -12,6 +12,19 @@ class MovementDirection(Enum):
     IN = "IN"
     OUT = "OUT"
 
+class MovementReason(Enum):
+    purchase = "purchase"
+    sale = "sale"
+    ret = "return"  # 'return' is a Python keyword; the stored VALUE is still "return"
+    adjustment = "adjustment"
+
+    @classmethod
+    def _missing_(cls, value):
+        # Accept the literal "return" even though the member is spelled `ret`.
+        if isinstance(value, str) and value == "return":
+            return cls.ret
+        return None
+
 ############################################
 # Classes are defined here
 ############################################
@@ -49,6 +62,7 @@ class StockMovementCreate(BaseModel):
     date: datetime
     direction: MovementDirection
     quantity: int
+    reason: MovementReason
     performedBy: int  # N:1 Relationship (mandatory)
     product: int  # N:1 Relationship (mandatory)
 

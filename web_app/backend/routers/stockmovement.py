@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.orm import joinedload
 from pydantic_classes import *
 from sql_alchemy import *
+from sql_alchemy import MovementReason, MovementDirection
 from database import get_db, integrity_error_detail
 from bal_stdlib import *
 
@@ -74,6 +75,7 @@ def get_paginated_stockmovement(skip: int = 0, limit: int = 100, detailed: bool 
 @router.get("/stockmovement/search/", response_model=None, tags=["StockMovement"])
 def search_stockmovement(
     quantity: int = None,
+    reason: str = None,
     database: Session = Depends(get_db)
 ) -> list:
     """Search StockMovement entities by attributes"""
@@ -81,6 +83,13 @@ def search_stockmovement(
 
     if quantity is not None:
         query = query.filter(StockMovement.quantity == quantity)
+
+    if reason:
+        try:
+            reason_value = MovementReason(reason).value
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid reason; must be one of: purchase, sale, return, adjustment")
+        query = query.filter(StockMovement.reason == MovementReason(reason))
 
     results = query.all()
     return results
@@ -116,7 +125,13 @@ async def create_stockmovement(stockmovement_data: StockMovementCreate, database
         raise HTTPException(status_code=400, detail="Product ID is required")
 
     db_stockmovement = StockMovement(
-        date=stockmovement_data.date,        direction=stockmovement_data.direction.name,        quantity=stockmovement_data.quantity,        performedBy_id=stockmovement_data.performedBy,        product_id=stockmovement_data.product        )
+        date=stockmovement_data.date,
+        direction=stockmovement_data.direction.name,
+        quantity=stockmovement_data.quantity,
+        reason=stockmovement_data.reason.value if stockmovement_data.reason is not None else None,
+        performedBy_id=stockmovement_data.performedBy,
+        product_id=stockmovement_data.product,
+    )
 
     database.add(db_stockmovement)
     database.flush()
@@ -146,7 +161,13 @@ async def bulk_create_stockmovement(items: list[StockMovementCreate], database: 
                 raise ValueError("Product ID is required")
 
             db_stockmovement = StockMovement(
-                date=item_data.date,                direction=item_data.direction.name,                quantity=item_data.quantity,                performedBy_id=item_data.performedBy,                product_id=item_data.product            )
+                date=item_data.date,
+                direction=item_data.direction.name,
+                quantity=item_data.quantity,
+                reason=item_data.reason.value if item_data.reason is not None else None,
+                performedBy_id=item_data.performedBy,
+                product_id=item_data.product,
+            )
             database.add(db_stockmovement)
             database.flush()  # Get ID without committing
             created_items.append(db_stockmovement.id)
@@ -204,6 +225,7 @@ async def update_stockmovement(stockmovement_id: int, stockmovement_data: StockM
     setattr(db_stockmovement, 'date', stockmovement_data.date)
     setattr(db_stockmovement, 'direction', stockmovement_data.direction.name)
     setattr(db_stockmovement, 'quantity', stockmovement_data.quantity)
+    setattr(db_stockmovement, 'reason', stockmovement_data.reason.value if stockmovement_data.reason is not None else None)
     if stockmovement_data.performedBy is not None:
         related_performedBy = database.query(Staff).filter(Staff.id == stockmovement_data.performedBy).first()
         if not related_performedBy:
